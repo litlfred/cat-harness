@@ -159,6 +159,28 @@ Review it before you use it: a term the more authoritative layer has fixed is
 not re-translated, and a term with no fixed form in any layer is a decision
 you make once, here, not again in every block.
 
+**Defined terms are translated first, in every document** (owner,
+2026-11-28: *"translations .pot files need to be generated for defined terms.
+they are priority for translation in any document. then used for translation
+of narrative text"*). A document's defined terms are the `defines[]` of its
+blocks, which the glossary builder turns into the document's own
+`folio-glossary/v1` scheme in the directory the instance declares with the
+`glossary` graph typology. So, for each locale:
+
+1. Regenerate the scheme and its template (`build-glossary.ts <paper-dir>`,
+   then `bun run cat glossary:pot`), giving
+   `translations/<locale>/glossary/<instance>--<scheme>.pot`.
+2. Translate that catalogue, and review it, **before any narrative `.pot` of
+   the document**. It is the smallest catalogue and every other one depends on
+   it.
+3. Translate the narrative with it as fixed terminology. Where a narrative
+   block uses a defined term in sense, its translation is the term's
+   `msgstr`, and `translation:glossary:check` (step 7) holds it there.
+
+A narrative catalogue translated before its document's term catalogue is
+re-checked against the term catalogue once that lands, and every
+`not-fixed-rendering` finding is fixed in the narrative, not in the term.
+
 ### 3. Translate
 
 Translate with the term base open. Options, in order of preference:
