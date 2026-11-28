@@ -27,6 +27,7 @@
     "integration-watch",
     "integration-watcher",
     "issue-working",
+    "language-expectations",
     "lean-cache-manager",
     "merge-conflict-patterns",
     "merge-manager-watcher",

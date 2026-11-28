@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_266 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_267 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (16)
 
@@ -253,7 +253,7 @@ _266 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`upload-routes`](library/skills/library-core/upload-routes.md) | How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the… |
 | [`uploads-watch`](library/skills/library-core/uploads-watch.md) | Notice what has landed in the acquisition queue, and tell an arrival from a backlog. |
 
-**`sdlc/skills/sdlc-core/`** (65) (opt-in `cat-harness.sdlc`)
+**`sdlc/skills/sdlc-core/`** (66) (opt-in `cat-harness.sdlc`)
 
 | Skill | What it is for |
 |---|---|
@@ -281,6 +281,7 @@ _266 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `integration-watch` | Dispatcher for the `/integration-watch` slash command. |
 | `integration-watcher` | Abstract parent skill for domain-specific **integration watchers**. |
 | `issue-working` | Working a tracked issue — announce the branch when you create it rather than when you finish, and re-check the issue for new AND edited comments while you work. |
+| `language-expectations` | What code in each language this harness uses must pass before it merges, which linter and formatter judge it, and which of their rules block today and which are reported and ratcheted. |
 | `lean-cache-manager` | The merge manager's Lean sub-lane: own the Lake cache branch and its addon overlays, run direct Lean verification (`lean` against the restored cache, plus `#print axioms`) for threads that have no… |
 | `merge-conflict-patterns` | Merge the base branch in and resolve, without a person, only the conflicts a DECLARED pattern covers — generated files, generated README regions, QA sidecars — then prove the result with the gate set. |
 | `merge-manager-watcher` | The merge manager agent's watch loop: what wakes it, how often it looks, how it tells whether it is the active merge manager, what it reads each time, which process each reading sends it to (merge… |
@@ -311,7 +312,7 @@ _266 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `session-intent` | Session-start intent declaration + session-end results recording, against the work plan's goals (milestone work items) and their open work items. |
 | `signing` | What any signature in the harness must answer, whatever it covers: who signs, what bytes are signed, which signature suites are accepted and who decides that, where the key is kept, which route… |
 | `specification-management` | Governs the lifecycle, syntax, and traceability of specifications and requirements across the harness. |
-| `stalled-agent-triage` | Triage incoming work from stalled agents. |
+| `stalled-agent-triage` | Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. |
 | `swarm-management` | Decide whether to run parallel agents at all, and if so how many, at which model level, against which decomposition. |
 | `swarm-monitor` | Supervises any active multi-agent swarm bound to a parent Swarm Work Item (`epic` or `milestone` in `beans`) on event-driven wakeups and a 2-to-4-minute fallback timer: maintains measurable exit… |
 | `test-data-sets` | Curating fixed (committed, cited, SME-reviewed) and generated (template + params + seed recipe, never stored materialised) test data sets in separately declared graph directories, with… |
