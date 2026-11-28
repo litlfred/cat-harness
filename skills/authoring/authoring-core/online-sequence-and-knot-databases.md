@@ -15,7 +15,7 @@ satisfies:
 # Online sequence, knot-census, and number-theory database lookup
 
 > Skill id: `online-sequence-and-knot-databases` · Package: `authoring-core`
-> Processes: [`processes/content/evidence-gathering-and-provenance.bpmn`](../../../processes/content/evidence-gathering-and-provenance.bpmn) (`Process_EvidenceGatheringAndProvenance`), [`sdlc/processes/research-delegation-and-niche-routing.bpmn`](../../../sdlc/processes/research-delegation-and-niche-routing.bpmn) (`Process_ResearchDelegationAndNicheRouting`)
+> Processes: [`processes/content/evidence-gathering-and-provenance.bpmn`](../../../processes/content/evidence-gathering-and-provenance.bpmn) (`Process_EvidenceGatheringAndProvenance`), `sdlc/processes/research-delegation-and-niche-routing.bpmn` (`Process_ResearchDelegationAndNicheRouting`, in the opt-in `sdlc` group, so not linked)
 
 Whenever computational or mathematical research produces an integer sequence, a
 tower of rational series coefficients, a recurring prime-factor denominator
