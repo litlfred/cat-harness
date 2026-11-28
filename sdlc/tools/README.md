@@ -26,6 +26,7 @@ Part of [C@T Harness](../../README.md) 0.1.0, declared as `sdlc-tools`, holding 
 | [`ci-sweeps/`](ci-sweeps/) | _nothing declares what this holds_ | |
 | [`gates-merged/`](gates-merged/) | _nothing declares what this holds_ | |
 | [`judge-tree/`](judge-tree/) | _nothing declares what this holds_ | |
+| [`lint-report/`](lint-report/) | _nothing declares what this holds_ | |
 | [`merge-leftover/`](merge-leftover/) | _nothing declares what this holds_ | |
 | [`merge-overlap/`](merge-overlap/) | _nothing declares what this holds_ | |
 | [`merge-train/`](merge-train/) | _nothing declares what this holds_ | |

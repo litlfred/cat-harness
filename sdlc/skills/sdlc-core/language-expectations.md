@@ -22,15 +22,15 @@ The rollout runs in three steps, and each rule below sits at one of them:
 3. **Ratchet.** The rule has a committed count. A PR fails only when it
    raises that count, and the rule is promoted to must-pass once it reaches 0.
 
-The counts are in `cat-harness-tools/.github/lint-baseline.json`, measured by
+The counts are in the tools layer's `.github/lint-baseline.json`, measured by
 `bun run cat lint:report`.
 
 ## What each language must meet
 
 | Language | Tool and config | Must pass now | Reported, then ratcheted |
 |---|---|---|---|
-| TypeScript | eslint (`cat-harness-tools/eslint.config.mjs`) and `tsc --noEmit` | Both, at 0 errors, on the platform layers. A folio opts in to the hard gate once its own count reaches 0. | A folio's eslint count, until it reaches 0. |
-| Python | ruff, with the one shared `cat-harness-tools/ruff.toml` | E9, F63, F7, F82, F401, F403 (the `select` in `ruff.toml`). | The rest of the classic set: E4, E7 and the rest of F. A folio triages its F821 (undefined name) first, then F401. `ruff format` applies to new files only. |
+| TypeScript | eslint (the tools layer's `eslint.config.mjs`) and `tsc --noEmit` | Both, at 0 errors, on the platform layers. A folio opts in to the hard gate once its own count reaches 0. | A folio's eslint count, until it reaches 0. |
+| Python | ruff, with the one shared `ruff.toml` of the tools layer | E9, F63, F7, F82, F401, F403 (the `select` in `ruff.toml`). | The rest of the classic set: E4, E7 and the rest of F. A folio triages its F821 (undefined name) first, then F401. `ruff format` applies to new files only. |
 | Rust | clippy with `[workspace.lints]`, and rustfmt | The deny-by-default clippy lints, once a folio has fixed the errors it has today (qou had 8 on 2026-11-28). | Each crate moves to `-D warnings` once its warning count is 0. rustfmt is enforced per crate after a one-time format PR. |
 | Lean | the sorry/axiom guard, `lake exe runLinter`, `lake exe lint-style`, lean-best-practices-lint | No new `sorry` or `axiom`, and no bare `import Mathlib` in `content/**` or `folio/*/lean/` (the index's `hygiene` job). | runLinter through an aggregator module that imports the whole library (a root module that imports nothing checks nothing), lint-style, and critical best-practice findings. Order: community libraries to 0 critical, then MathlibExt `docBlame` and `unusedArguments`, then `weak.linter.mathlibStandardSet`. |
 | Shell | shellcheck | `shellcheck -S error`. | Warnings and below. |
