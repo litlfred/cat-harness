@@ -214,6 +214,13 @@ nav.fa-nav.fa-nav-tip-hold:hover:not(:has(:focus-visible)):not(:has(.fa-nav-open
   width: var(--fa-nav-collapsed, 3.5rem);
   flex-wrap: wrap;
 }
-body:has(nav.fa-nav.fa-nav-tip-hold:hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked))) {
+/* The page holds still too. Written with every `:has()` at the top of the
+ * selector: a `:has()` inside another `:has()` is invalid CSS, and a browser
+ * DROPS the whole rule rather than ignoring that part. The first version
+ * nested them, so the rule never applied: the page slid over to the open
+ * width while the rail stayed shut, and the gap showed the page background
+ * (owner, 2026-11-28: "AKWARD ui on opening navbar"; measured on the QOU
+ * page: the rail 56px, the page padded 264px). */
+body:has(nav.fa-nav.fa-nav-tip-hold:hover):not(:has(nav.fa-nav :focus-visible)):not(:has(.fa-nav-open:checked)) {
   padding-inline-start: var(--fa-nav-collapsed, 3.5rem);
 }
