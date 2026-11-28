@@ -193,6 +193,11 @@ Author fast unit tests in the tools layer's `test/` or whole-checkout integratio
 - Test invalid inputs and error handling.
 - Verify with `bun test <tools-layer>/test/<tool>.test.ts` or `bun test <tools-layer>/test/coordinator/<test>.test.ts`.
 
+Then lint and typecheck it. A tool is not done while either is red:
+- `bun run cat lint` (eslint, with the tools layer's config) and `tsc --noEmit -p tsconfig.json` in the tools layer. Both must be at 0.
+- A tool written in another language is held to that language's linter: ruff with the shared `ruff.toml` for Python, `shellcheck -S error` for shell, `cargo fmt --check` and clippy for a crate. Which rules must pass and which are only reported is in `language-expectations`.
+- Lint only the files the tool adds or changes. Never reformat files you did not touch.
+
 ### Step 6: Validate Reachability and Skill Coverage
 
 Run verification gates:

@@ -32,6 +32,16 @@ follow them: `AGENTS.md` (and the `CLAUDE.md`, `GEMINI.md` and
 `code_style.*`, `CONTRIBUTING.md`, `.editorconfig`, and the linter and
 formatter configs. Where they disagree with your habit, they win.
 
+Then run the configured linter and formatter on the files you touched, and
+only on those: `eslint` and `tsc` for TypeScript, `ruff check` with the shared
+`ruff.toml` for Python, `shellcheck -S error` for shell, `actionlint` for
+workflows, and `cargo fmt --check` and `clippy` for the crate you changed.
+[`language-expectations`](language-expectations.md) says which rules must
+pass and which are only reported. **Never reformat a file you did not touch**,
+and never run a formatter over a whole tree as part of an unrelated change.
+The reformat would bury the change under lines nobody asked for (§1). A
+one-time format of a whole crate or tree is its own PR.
+
 ## 3. No HTML tags in Markdown
 
 Write Markdown with Markdown: headings, lists, tables, links and code

@@ -22,7 +22,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 
 ### Do all of — Every job, in parallel (`GW_Fork`)
 
-- Work every branch; none is optional. Branches: → `Task_Hygiene` (Import hygiene (HARD) and advisories (WARN-ONLY)), → `Task_E2E` (End-to-end + accessibility (HARD)), → `Task_QaWorkingCopy` (QA working copy, built once (NOT A GATE))
+- Work every branch; none is optional. Branches: → `Task_Hygiene` (Import hygiene (HARD) and advisories (WARN-ONLY)), → `Task_E2E` (End-to-end + accessibility (HARD)), → `Task_QaWorkingCopy` (QA working copy, built once (NOT A GATE)), → `Task_LintReport` (Per-language lint counts (REPORT, NOT A GATE))
 - The engine passes through this gateway itself; there is nothing to record here.
 
 ### 2. Import hygiene (HARD) and advisories (WARN-ONLY) (`Task_Hygiene`)
@@ -49,6 +49,14 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Record it: `workflow_complete` with `node: "Task_QaWorkingCopy"`.
 - next: → `GW_Readers` (Every reader of the QA tree)
 
+### 5. Per-language lint counts (REPORT, NOT A GATE) (`Task_LintReport`)
+
+- Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
+- Skill: `language-expectations`.
+- What: Counts each layer's lint findings per language, and decides nothing.
+- Record it: `workflow_complete` with `node: "Task_LintReport"`.
+- next: → `End_LintReported` (Lint counts recorded (never a gate))
+
 ### Wait for all — `GW_Join`
 
 - Continue only when every one of the 6 incoming branches is done; the engine passes through itself.
@@ -59,6 +67,10 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Work every branch; none is optional. Branches: → `Task_TypeScript` (TypeScript: lint, types and tests (HARD)), → `Task_RepositoryGates` (Repository gates (HARD)), → `Task_SkillChain` (Skill-registration chain (UNMASKED)), → `Task_UnrunGates` (Registered gates that never run (HARD))
 - The engine passes through this gateway itself; there is nothing to record here.
 
+## Done — Lint counts recorded (never a gate) (`End_LintReported`)
+
+- The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
+
 ### Decide — Any HARD gate red? (`GW_Hard`)
 
 - Asked once every parallel gate has joined: did any gate marked HARD fail?
@@ -66,7 +78,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
   - «no» → `End_Pass` (Mergeable)
   - «yes» → `End_Fail` (Blocked)
 
-### 5. TypeScript: lint, types and tests (HARD) (`Task_TypeScript`)
+### 6. TypeScript: lint, types and tests (HARD) (`Task_TypeScript`)
 
 - Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
 - Skill: `platform-gates`.
@@ -74,7 +86,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Record it: `workflow_complete` with `node: "Task_TypeScript"`.
 - next: → `GW_Join`
 
-### 6. Repository gates (HARD) (`Task_RepositoryGates`)
+### 7. Repository gates (HARD) (`Task_RepositoryGates`)
 
 - Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
 - Skill: `platform-gates`.
@@ -82,7 +94,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Record it: `workflow_complete` with `node: "Task_RepositoryGates"`.
 - next: → `Fork_RepositoryGates`
 
-### 7. Skill-registration chain (UNMASKED) (`Task_SkillChain`)
+### 8. Skill-registration chain (UNMASKED) (`Task_SkillChain`)
 
 - Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
 - Skill: `platform-gates`.
@@ -90,7 +102,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Record it: `workflow_complete` with `node: "Task_SkillChain"`.
 - next: → `GW_Join`
 
-### 8. Registered gates that never run (HARD) (`Task_UnrunGates`)
+### 9. Registered gates that never run (HARD) (`Task_UnrunGates`)
 
 - Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
 - Skill: `platform-gates`.
@@ -111,7 +123,7 @@ The gates a change must pass before it can merge: the jobs of the code-quality w
 - Work every branch; none is optional. Branches: → `GW_Join`, → `Task_QaPublish` (Publish QA results (not a gate))
 - The engine passes through this gateway itself; there is nothing to record here.
 
-### 9. Publish QA results (not a gate) (`Task_QaPublish`)
+### 10. Publish QA results (not a gate) (`Task_QaPublish`)
 
 - Who: the `CI/CD Pipeline` lane (role `build-pipeline`).
 - Skill: `qa-reports`.

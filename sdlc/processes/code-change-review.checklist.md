@@ -50,7 +50,7 @@ Getting a change to the PLATFORM from "this is needed" to merged: claim the work
 ### 4. Run the platform's own gates (`Task_RunGates`)
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
-- Skill: `platform-gates`.
+- Skill: `platform-gates`, `language-expectations`.
 - What: Before pushing, not after CI says so.
 - Record it: `workflow_complete` with `node: "Task_RunGates"`.
 - next: → `Task_CommitAndOpenPR` (Commit, push, open the PR)

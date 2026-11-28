@@ -184,7 +184,16 @@ artefact and runs in `bun test`. The mechanism is in
    changed none of them. `index.lock.json` / `index.config.json` →
    `lock:coherence:check` (agreement and freshness) and `mount:remote:check`;
    `.github/workflows/` → `check:workflow-pins`; a `.ts` file → the typecheck.
-   Never the full tier. A red check refuses the push: fix it, since CI would
+   Then the per-language linters, on the changed files only: `.py` → ruff with
+   the shared `ruff.toml` (its must-pass set); `.sh` → `shellcheck -S error`;
+   a workflow → actionlint 1.7.12 or later; `.rs` → `cargo fmt --check` for
+   each crate a changed file is in. These four are ADVISORY: their findings
+   are printed and never refuse the push. A linter that is not installed is
+   skipped with a one-line note and never fetched
+   ([`language-expectations`](language-expectations.md)). Read the findings
+   for the files you touched and fix them. This list is `planFor` and
+   `lintPlanFor` in `precheck.ts`, so when you change the script, change this
+   step in the same PR. Never the full tier. A red check refuses the push: fix it, since CI would
    fail on it and email the owner. Without bun, a `cat` runner or
    `node_modules`, or when a check could not determine or ran past its time,
    it says so in one line and the push goes. Run it before pushing with
