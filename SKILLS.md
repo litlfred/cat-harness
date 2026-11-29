@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_268 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_269 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (17)
 
@@ -39,7 +39,7 @@ _268 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`evidence-appraisal`](skills/authoring/content-lifecycle/evidence-appraisal.md) | Evidence Appraisal |
 | [`feedback-deep-links`](skills/authoring/content-lifecycle/feedback-deep-links.md) | The deep-link rule for every request for feedback, review, sign-off or acceptance on something rendered: carry the staging preview, one deep link per changed page with the same page on main, pages… |
 
-**`skills/conduct/conduct-core/`** (20)
+**`skills/conduct/conduct-core/`** (21)
 
 | Skill | What it is for |
 |---|---|
@@ -57,6 +57,7 @@ _268 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`interaction-modality`](skills/conduct/conduct-core/interaction-modality.md) | Establish how to talk to the person in front of you before deciding what to say — audio, ordinary chat, selectable options for limited hand function, large-type for low vision, plain language — and… |
 | [`opening-brief`](skills/conduct/conduct-core/opening-brief.md) | Brief a work item or a topic BEFORE touching anything: what you are doing and why it is worth doing, what you already know and with what provenance, how you plan to do it and what would falsify the… |
 | [`repo-conversion`](skills/conduct/conduct-core/repo-conversion.md) | Lay folio-assistant over a repository that already exists, without losing or silently moving what is in it. |
+| [`report-substance`](skills/conduct/conduct-core/report-substance.md) | What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. |
 | [`retry-backoff`](skills/conduct/conduct-core/retry-backoff.md) | Every error gets a falling-off retry rate — each wait doubles, with jitter. |
 | [`symbiotic-interaction`](skills/conduct/conduct-core/symbiotic-interaction.md) | Recognize and respond to the three epistemic registers of author input — Socratic steer (known-answer correction), honest gap (flagged unknown), and intuition seed (tenuous cross-domain… |
 | [`untrusted-input`](skills/conduct/conduct-core/untrusted-input.md) | Keep attacker-controlled values out of program text — in GitHub Actions, in command lines, in anything that is parsed before it runs. |
