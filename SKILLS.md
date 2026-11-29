@@ -4,9 +4,9 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_261 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_269 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/authoring/authoring-core/`** (14)
+**`skills/authoring/authoring-core/`** (17)
 
 | Skill | What it is for |
 |---|---|
@@ -14,9 +14,12 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`content-graph`](skills/authoring/authoring-core/content-graph.md) | Editorial graph analysis skill — builds a content graph from uses[], interprets, proofs, and examples relationships; builds a chapter/section topology graph; and applies heuristics to identify… |
 | [`content-profiles`](skills/authoring/authoring-core/content-profiles.md) | Adapters and profiles are different axes and conflating them is costly. |
 | [`editor`](skills/authoring/authoring-core/editor.md) | Editor Skill |
+| [`evidence-gathering-and-provenance`](skills/authoring/authoring-core/evidence-gathering-and-provenance.md) | Five-step research, scholarly retrieval, Knowledge Graph ingestion, relevancy assessment, and authoring-provenance workflow required of research and authoring agents: decompose topic areas and… |
 | [`evidence-review`](skills/authoring/authoring-core/evidence-review.md) | Evidence review as an instance of untainted verification — the separation of the appraising party from the drafting party, what recurring surveillance in a living guideline shares with a stale QA… |
 | [`md-authoring`](skills/authoring/authoring-core/md-authoring.md) | Markdown Authoring Conventions |
+| [`negative-voice-and-audience-review`](skills/authoring/authoring-core/negative-voice-and-audience-review.md) | Review narrative content blocks for negative-voice hygiene (zero agent-to-author, agent-to-editor, or agent-to-coder discussions), warn against agent audit updates in prose, verify author's voice… |
 | [`one-voice-style-guide`](skills/authoring/authoring-core/one-voice-style-guide.md) | Author voice profile and narrative style guide. |
+| [`online-sequence-and-knot-databases`](skills/authoring/authoring-core/online-sequence-and-knot-databases.md) | Mandatory online integer-sequence, knot/link-census, number-theory, and high-precision constant-recognition lookup protocol (OEIS JSON API, KnotInfo / LinkInfo / SnapPy / Regina, LMFDB, and >= 80… |
 | [`review-heatmap`](skills/authoring/authoring-core/review-heatmap.md) | The review page's heat map: a section-by-metric table that tells a reviewer of a large document where to look first. |
 | [`scientific-accuracy`](skills/authoring/authoring-core/scientific-accuracy.md) | Scientific Accuracy Skill |
 | [`technical-documentation`](skills/authoring/authoring-core/technical-documentation.md) | Write and review technical documentation of standards, software and knowledge assets as an SDO writes. |
@@ -36,7 +39,7 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`evidence-appraisal`](skills/authoring/content-lifecycle/evidence-appraisal.md) | Evidence Appraisal |
 | [`feedback-deep-links`](skills/authoring/content-lifecycle/feedback-deep-links.md) | The deep-link rule for every request for feedback, review, sign-off or acceptance on something rendered: carry the staging preview, one deep link per changed page with the same page on main, pages… |
 
-**`skills/conduct/conduct-core/`** (20)
+**`skills/conduct/conduct-core/`** (21)
 
 | Skill | What it is for |
 |---|---|
@@ -54,6 +57,7 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`interaction-modality`](skills/conduct/conduct-core/interaction-modality.md) | Establish how to talk to the person in front of you before deciding what to say — audio, ordinary chat, selectable options for limited hand function, large-type for low vision, plain language — and… |
 | [`opening-brief`](skills/conduct/conduct-core/opening-brief.md) | Brief a work item or a topic BEFORE touching anything: what you are doing and why it is worth doing, what you already know and with what provenance, how you plan to do it and what would falsify the… |
 | [`repo-conversion`](skills/conduct/conduct-core/repo-conversion.md) | Lay folio-assistant over a repository that already exists, without losing or silently moving what is in it. |
+| [`report-substance`](skills/conduct/conduct-core/report-substance.md) | What a report to a person must carry, however short it is: the claim with its number, the evidence, the implications and the options. |
 | [`retry-backoff`](skills/conduct/conduct-core/retry-backoff.md) | Every error gets a falling-off retry rate — each wait doubles, with jitter. |
 | [`symbiotic-interaction`](skills/conduct/conduct-core/symbiotic-interaction.md) | Recognize and respond to the three epistemic registers of author input — Socratic steer (known-answer correction), honest gap (flagged unknown), and intuition seed (tenuous cross-domain… |
 | [`untrusted-input`](skills/conduct/conduct-core/untrusted-input.md) | Keep attacker-controlled values out of program text — in GitHub Actions, in command lines, in anything that is parsed before it runs. |
@@ -251,7 +255,7 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`upload-routes`](library/skills/library-core/upload-routes.md) | How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the… |
 | [`uploads-watch`](library/skills/library-core/uploads-watch.md) | Notice what has landed in the acquisition queue, and tell an arrival from a backlog. |
 
-**`sdlc/skills/sdlc-core/`** (62) (opt-in `cat-harness.sdlc`)
+**`sdlc/skills/sdlc-core/`** (66) (opt-in `cat-harness.sdlc`)
 
 | Skill | What it is for |
 |---|---|
@@ -279,6 +283,8 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `integration-watch` | Dispatcher for the `/integration-watch` slash command. |
 | `integration-watcher` | Abstract parent skill for domain-specific **integration watchers**. |
 | `issue-working` | Working a tracked issue — announce the branch when you create it rather than when you finish, and re-check the issue for new AND edited comments while you work. |
+| `language-expectations` | What code in each language this harness uses must pass before it merges, which linter and formatter judge it, and which of their rules block today and which are reported and ratcheted. |
+| `lean-cache-manager` | The merge manager's Lean sub-lane: own the Lake cache branch and its addon overlays, run direct Lean verification (`lean` against the restored cache, plus `#print axioms`) for threads that have no… |
 | `merge-conflict-patterns` | Merge the base branch in and resolve, without a person, only the conflicts a DECLARED pattern covers — generated files, generated README regions, QA sidecars — then prove the result with the gate set. |
 | `merge-manager-watcher` | The merge manager agent's watch loop: what wakes it, how often it looks, how it tells whether it is the active merge manager, what it reads each time, which process each reading sends it to (merge… |
 | `merge-queue` | Order the ready PRs and land them as a train: read each PR's live facts, let the reprioritisation table place it, merge the members together, run the gate set on the combination, and on red… |
@@ -301,12 +307,14 @@ _261 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `release-epic-planning` | Plan and track releases using work item epics. |
 | `release-lifecycle` | Governs the release lifecycle: semver policy, draft/named releases, changelogs, release gating, and the relationship between feature branches, PRs, work items, and releases. |
 | `rendered-impact` | The list of rendered files a Change Set alters, and how a reviewer approves against it. |
+| `repo-cache-manager` | The merge manager's sub-lane for every repository cache other than Lean: LaTeX/PDF build caches, FHIR AST branches, generated-artefact and render caches, CI step caches. |
+| `research-manager` | Run research as a managed portfolio of alternatives: when a goal has more than one way forward, put every alternative on a research-path card with its cost, risk and commitment and one recommended,… |
 | `saturation-meta-merge` | When the CI runners have been full for a long time, drain a repository's ready PRs in one step: hold the swarm, cancel the queued PR runs, stack every admitted PR onto one meta-merge branch with… |
 | `secrets` | Adding, rotating and revoking the credentials the harness's automation needs, one mechanism at a time, with the exact GitHub UI path for each step. |
 | `session-intent` | Session-start intent declaration + session-end results recording, against the work plan's goals (milestone work items) and their open work items. |
 | `signing` | What any signature in the harness must answer, whatever it covers: who signs, what bytes are signed, which signature suites are accepted and who decides that, where the key is kept, which route… |
 | `specification-management` | Governs the lifecycle, syntax, and traceability of specifications and requirements across the harness. |
-| `stalled-agent-triage` | Triage incoming work from stalled agents. |
+| `stalled-agent-triage` | Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. |
 | `swarm-management` | Decide whether to run parallel agents at all, and if so how many, at which model level, against which decomposition. |
 | `swarm-monitor` | Supervises any active multi-agent swarm bound to a parent Swarm Work Item (`epic` or `milestone` in `beans`) on event-driven wakeups and a 2-to-4-minute fallback timer: maintains measurable exit… |
 | `test-data-sets` | Curating fixed (committed, cited, SME-reviewed) and generated (template + params + seed recipe, never stored materialised) test data sets in separately declared graph directories, with… |

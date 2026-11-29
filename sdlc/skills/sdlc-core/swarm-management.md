@@ -6,6 +6,9 @@ description: >
   one background agent — a swarm spends the author's tokens and the decision
   is theirs.
 consulted: true
+satisfies:
+  - "req:agent-workflow#foreground-nonblocking-delegation"
+  - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
 ---
 
 # Swarm management
@@ -134,6 +137,84 @@ Every spawned subagent or sibling worker starts with a **blank conversation cont
 
 - **When spawning a Merge Steward (`merge-manager` / [`dispatch-agent`](dispatch-agent.md) §1b Template A):** explicitly require reading target-repo `AGENTS.md` + `.claude/skills/local/*.md` first, `beans show <epic-id>`, [`merge-manager-watcher`](merge-manager-watcher.md) (`Process_MergeManagerWatch` + `swarm-epic-sync` handover refresh every sweep), [`merge-queue`](merge-queue.md) (`Process_MergeTrain` for `>= 2` ready PRs in **any** repo — CI train or local `merge-train/<base>-<n>` `4–8` PR stack using `merge:overlap` on `authoredPaths`, single regen + single `Task_LocalGates` run, and `Process_MergeRefusal` culprit-only hand-back), [`merge-to-main`](merge-to-main.md) (`Process_MergeToMain` + `verify-merge-replay`, never `--delete-branch`), [`merge-conflict-patterns`](merge-conflict-patterns.md), and [`swarm-monitor`](swarm-monitor.md).
 - **When spawning ANY Authoring / Proof / Prose / Compute Sibling ([`dispatch-agent`](dispatch-agent.md) §1b Template B):** explicitly require reading (a) target-repo `.claude/skills/local/*.md` & `AGENTS.md` FIRST, (b) [`continual-progress`](../../../skills/conduct/conduct-core/continual-progress.md) (early draft PR, continuous push, zero unticked `- [ ]` at ready), (c) [`integration-watcher/idle-backlog.md`](integration-watcher/idle-backlog.md) & `work-plan/skills/work-plan/idle-backlog.md` (opt-in `cat-harness.work-plan` — pull non-compute-heavy `idle-backlog` work items while waiting on single-core compute; zero passive sleep timers, zero `git checkout` mid-build), (d) [`merge-request.bpmn`](../../processes/merge-request.bpmn) & [`merge-queue`](merge-queue.md) §"Handing a PR to the queue — the sibling session's side" (**never self-merge**; apply `ready-to-merge` / `needs-repin`, post signed `ready: <full 40-hex head sha>`, and send the six-line merge request to the active `merge-steward`), and (e) [`interaction-modality`](../../../skills/conduct/conduct-core/interaction-modality.md), [`hand-back-to-discussion`](../../../skills/conduct/conduct-core/hand-back-to-discussion.md), [`one-voice-style-guide`](../../../skills/authoring/authoring-core/one-voice-style-guide.md), and repo-specific path/branch fences.
+
+## Swarm lanes: research, merge, caches (owner, 2026-11-27)
+
+A swarm has three standing lanes besides its workers. Each is a skill:
+
+- **Research manager** ([`research-manager`](research-manager.md)): when the
+  goal has more than one way forward, every alternative goes on a
+  `New research path` card with cost, risk and commitment and one
+  recommended; a prioritisation picks what is pursued; each chosen path gets
+  a bean and a sibling; rejected paths are recorded in the bean. Stalled
+  children are prodded; children paused on a usage limit are reported, not
+  prodded.
+- **Merge manager** ([`merge-manager-watcher`](merge-manager-watcher.md)
+  §"Operating rules (owner, 2026-11-27)"): siblings send PR number and full
+  head SHA and never self-merge; the KG JSON-LD publication check is the only
+  red pre-merge gate and all other QA runs after the merge; merges run under
+  time-boxed merge grants, and a repository outside a grant needs the
+  owner's card.
+- **Cache managers**, sub-lanes of the merge manager:
+  [`lean-cache-manager`](lean-cache-manager.md) (Lake cache branch and
+  overlays, direct Lean verification for threads without Lean, toolchain
+  and Mathlib pin drift) and [`repo-cache-manager`](repo-cache-manager.md)
+  (LaTeX/PDF, FHIR AST, generated-artefact caches).
+
+Every worker brief also carries: questions only on cards, beans as the
+tracker, no repository secrets, no second non-constructive axiom, and no
+unverified external report used as a source (`req:agent-workflow`,
+`req:content-lifecycle`).
+
+## Foreground non-blocking delegation & research-agent niche continuity (`STRICT`)
+
+Two orchestration rules govern every discussion coordinator and research queue
+([`sdlc/processes/research-delegation-and-niche-routing.bpmn`](../../processes/research-delegation-and-niche-routing.bpmn),
+`Process_ResearchDelegationAndNicheRouting`):
+
+### 1. Foreground non-blocking discussion (`> ~15–20 s`)
+
+Even during interactive foreground discussion, **never block the foreground turn
+on any multi-step lookup, proof check, corpus sweep, or analysis exceeding
+`~15–20 s`** ([`req:agent-workflow#foreground-nonblocking-delegation`](../../../skills/requirements/agent-workflow.json),
+[`turn-reporting`](turn-reporting.md)). Dispatch a background research or
+analysis agent immediately so the foreground turn returns at once and stays open
+for user input. In that immediate dispatch reply, state:
+
+- **(a) What is being investigated** in the background (scope, files/sources, and target specialist);
+- **(b) Expected duration (ETA)**;
+- **(c) Potential outcomes and their implications** for the design, proof, or work plan; and
+- **(d) Any upfront clarification card** (`🟡` + full chat mirror followed by the tappable card per [`interaction-modality`](../../../skills/conduct/conduct-core/interaction-modality.md)), then update the user promptly as soon as the agent reports back.
+
+### 2. Deep niche continuity & deliberate cross-fertilization
+
+When maintaining a queue or pool of active research agents
+([`req:agent-workflow#research-niche-continuity-and-cross-fertilization`](../../../skills/requirements/agent-workflow.json),
+[`research-manager`](research-manager.md)):
+
+- **Keep research agents specialized by deep niche.** Rather than spawning cold
+  one-off agents for every follow-up question, keep active research agents alive
+  within deep mathematical or technical niches so each specialist accumulates
+  domain vocabulary, theorem and lemma inventory, ingested corpus locators, and
+  negative-result memory. Route related follow-up questions in that domain to
+  the **same** niche specialist (`SendMessage` / resuming that specialist's
+  thread).
+- **Fan out deliberate cross-fertilization queries across interfaces.** When a
+  user question or an agent's finding hints at a bridge between niches (for
+  example, hyperbolic tessellations and geodesic flows $\leftrightarrow$ twisted
+  torsion determinants and Stokes factors $\leftrightarrow$ non-commutative
+  fluid transport), dispatch the bridging question to **multiple** niche
+  specialists in parallel so independent domain perspectives test whether a
+  concrete theorem or structural connection emerges, then synthesize agreements,
+  dictionary translations, and tensions for the user.
+- **Ground every topic in the Knowledge Graph.** Every research agent executes
+  [`evidence-gathering-and-provenance`](../../../skills/authoring/authoring-core/evidence-gathering-and-provenance.md)
+  (`Process_EvidenceGatheringAndProvenance`): decomposing topic areas,
+  shortlisting needed papers and datasets, querying accessible scholarly and
+  data APIs (Crossref/DOI, arXiv, PubMed, InspireHEP, OpenAlex, Semantic
+  Scholar, Google Scholar), ingesting into declared KG subgraphs, assessing
+  relevancy and claim boundaries, and recording authoring provenance notes and
+  formal citations.
 
 ## While it runs
 

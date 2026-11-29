@@ -305,13 +305,13 @@ declared (`scripts/index-render.ts`).*
 
 <!-- skills:index:begin -->
 
-_261 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_269 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 | Directory | Skills |
 |---|---|
-| [`skills/authoring/authoring-core/`](skills/authoring/authoring-core/) | 14 |
+| [`skills/authoring/authoring-core/`](skills/authoring/authoring-core/) | 17 |
 | [`skills/authoring/content-lifecycle/`](skills/authoring/content-lifecycle/) | 6 |
-| [`skills/conduct/conduct-core/`](skills/conduct/conduct-core/) | 20 |
+| [`skills/conduct/conduct-core/`](skills/conduct/conduct-core/) | 21 |
 | [`skills/conduct/security/`](skills/conduct/security/) | 4 |
 | [`skills/kg/graph-management/`](skills/kg/graph-management/) | 7 |
 | [`skills/kg/kg-core/`](skills/kg/kg-core/) | 29 |
@@ -325,7 +325,7 @@ _261 skills in 22 directories. The full list, with what each skill is for, is in
 | [`skills/ui/ui-core/`](skills/ui/ui-core/) | 22 |
 | [`library/skills/large-datasets/`](library/skills/large-datasets/) | 5 |
 | [`library/skills/library-core/`](library/skills/library-core/) | 14 |
-| `sdlc/skills/sdlc-core/` (opt-in `cat-harness.sdlc`) | 62 |
+| `sdlc/skills/sdlc-core/` (opt-in `cat-harness.sdlc`) | 66 |
 | `sdlc/skills/spec-kit/` (opt-in `cat-harness.sdlc`) | 3 |
 | `work-plan/skills/work-plan/` (opt-in `cat-harness.work-plan`) | 8 |
 | `editorial/skills/editorial-audits/` (opt-in `cat-harness.editorial`) | 10 |

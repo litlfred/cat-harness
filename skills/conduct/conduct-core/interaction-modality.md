@@ -4,6 +4,7 @@ description: Establish how to talk to the person in front of you before deciding
 user_invocable: true
 satisfies:
   - "req:agent-workflow#context-before-question"
+  - "req:agent-workflow#foreground-nonblocking-delegation"
 graph-typologies:
   - interaction
 ---
@@ -50,6 +51,19 @@ the card.
 - a request for a typed reply (*"answer 1y 2n"*, *"reply A or B"*): the owner
   has very limited hand function, and typing is the cost this rule removes;
 - a pointer instead of the question (*"see the card"*, *"see the issue"*).
+- a question in prose with no card after it: in a project with many threads
+  it is lost ([`req:agent-workflow#question-on-a-card`](../../requirements/agent-workflow.json));
+- closing a thread, session or task while a question is open, or a closing
+  summary that ends on a question
+  ([`req:agent-workflow#no-close-with-open-question`](../../requirements/agent-workflow.json));
+- follow-up research directions named only in prose: each is a card option
+  labelled `New research path: <name>`
+  ([`req:agent-workflow#research-paths-on-a-card`](../../requirements/agent-workflow.json)).
+
+**Commands for the owner** are one paste-ready line, relative to
+`~/space_cats` and with the branch switch first:
+`reset; cd ~/space_cats/<repo> && git fetch && git switch <branch> && git pull && <command>`
+(`memory/interaction.json`, `users.litlfred.commands`).
 
 If no card tool exists in this host, post the numbered options in chat, say
 the card tool is unavailable, and keep each answer to a single short choice.
@@ -457,6 +471,32 @@ Before any question, all five:
 And the negative rule: **do not ask a question whose answer you could look up.**
 Every fact `getting-started` reads from the filesystem is a question not asked.
 This is the largest accessibility win available, and it is invisible.
+
+### 4.2a Foreground non-blocking discussion & immediate delegation (> ~15–20 s) (STRICT)
+
+Even in foreground discussion mode, **never block the foreground turn on multi-step
+exploration, deep corpus search, proof checking, or analysis that takes longer
+than a brief single-step lookup (`> ~15–20 s`)**
+([`req:agent-workflow#foreground-nonblocking-delegation`](../../requirements/agent-workflow.json),
+`turn-reporting` and `dispatch-agent` in opt-in `cat-harness.sdlc`). Blocking
+the foreground chat locks out a person who may want to steer, add context, or
+pivot while the investigation runs.
+
+Instead, dispatch a background research or analysis agent immediately and end
+the foreground turn right away with a four-part dispatch brief:
+
+1. **What is being investigated** in the background (exact question, files or
+   sources, and which specialist agent holds it);
+2. **Expected duration (ETA)** in wall-clock time;
+3. **Potential outcomes and their implications** — what each plausible result
+   changes for the design, proof, or work plan;
+4. **Any upfront clarification card** if a choice from the person can narrow or
+   redirect the work now — written in full in chat prose first (prefixed with
+   `🟡` when waiting on input, ≤ 4 options, `(Recommended)` first, stated
+   default on silence) and followed immediately by the tappable card.
+
+When the background agent reports back, synthesize and present the result and
+its implications promptly in the foreground chat.
 
 ### 4.3 After the answer — a ruling is a skill edit, not just an applied answer
 

@@ -134,6 +134,19 @@
       "@id": "sdlc/skills/sdlc-core/agent-handoff.md#provenance-9",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
+      "cat-harness:section": "8. Bidirectional Relay Continuity: Write-Ahead Checkpointing & Returning Re-Entry",
+      "prov:value": "Owner directive (2026-11-28): keep the active stability/coordination epic continuously write-ahead checkpointed at dispatch time (without mutating claimed child beans) and require returning or takeover agents to reconcile remote commits, open/draft PRs, active/stalled work items, and local worktrees non-destructively (quarantining unpushed commits on wip/reentry-* when superseded) before resuming.",
+      "cat-harness:refs": [
+        "2026-11-28"
+      ],
+      "dcterms:date": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "@id": "sdlc/skills/sdlc-core/agent-handoff.md#provenance-10",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "0. The handoff envelope — every agent-to-agent handoff opens with it",
       "prov:value": "Owner (litlfred), 2026-11-25: \"improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc.\"",
       "cat-harness:refs": []
