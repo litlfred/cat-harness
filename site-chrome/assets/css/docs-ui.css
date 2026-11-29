@@ -9804,3 +9804,13 @@ a.fa-block-kind:hover, a.fa-block-kind:focus-visible { text-decoration: underlin
  * tab, so the glass is never out of reach. The handle stays in the page for
  * the icon to click. */
 html:has(.fa-nav-icons .fa-nav-folio) body > .fa-glass-handle { display: none !important; }
+
+/* NO SIDEWAYS SCROLL — owner, 2026-11-29: *"lots of overhang on right, you
+ * can scroll left right but shouldnt be able to"*. Measured on the qou
+ * document at 1300px: the page was 1441px wide, every pixel of the overhang
+ * from display maths left as `<pre><code class="math-display">` source, whose
+ * `pre` let its line run past the column. A wide block now scrolls inside its
+ * own box, and the window never scrolls sideways. `clip`, not `hidden`, so the
+ * root does not become a second scroll container and sticky bars still stick. */
+html { overflow-x: clip; }
+.main-content pre { max-width: 100%; overflow-x: auto; }

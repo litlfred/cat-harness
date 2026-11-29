@@ -1256,6 +1256,58 @@
     hot = h;
     if (hot) hot.classList.add("fa-hot");
   });
+  // ── A TITLE IS ITS OWN ANCHOR ───────────────────────────────────────────
+  // Owner, 2026-11-29: a title like "Conjecture Topological mass formula
+  // (Archimedean)", clicked, scrolls its block to just below the top of the
+  // window, clear of the DRAFT band and the top bar, and the address bar
+  // takes the anchored link; "general rule", so for every content block and
+  // node kind, and for section headings too.
+  //
+  // A block is `<p><a id="X"></a><a class="fa-block-kind">Kind</a>
+  // <strong>Title.</strong> …`: its title is the first <strong> of a
+  // paragraph that opens with an empty `a[id]`. The kind keeps its own link
+  // (every block of that kind). A heading is any h2–h6 with an id.
+  const TITLE_CSS = "html.fa-bp .main-content :is(h2,h3,h4,h5,h6)[id],html.fa-bp .main-content p>a[id]:first-child~strong:first-of-type{cursor:pointer}";
+  const titleTarget = (t) => {
+    if (!t || !t.closest || t.closest("a, button, input, textarea, select, .fa-block-panel, nav, .side-bar")) return null;
+    const h = t.closest(".main-content :is(h2,h3,h4,h5,h6)[id]");
+    if (h) return { id: h.id, el: h };
+    const st = t.closest(".main-content p > strong");
+    if (!st) return null;
+    const p = st.parentElement, a = p.firstElementChild;
+    if (!a || a.tagName !== "A" || !a.id || a.textContent.trim() || p.querySelector(":scope > strong") !== st) return null;
+    return { id: a.id, el: p };
+  };
+  // The bars fixed or stuck to the top of the window, stacked: the DRAFT
+  // band at 0, the site bar under it, and so on down while each starts where
+  // the last ends. A band is wide and is not a full-height layer.
+  const topChrome = () => {
+    const bars = [];
+    for (const e of document.body ? document.body.querySelectorAll("*") : []) {
+      const pos = getComputedStyle(e).position;
+      if (pos !== "fixed" && pos !== "sticky") continue;
+      if (e.closest(".main-content")) continue;
+      const r = e.getBoundingClientRect();
+      if (r.bottom <= 0 || r.height > window.innerHeight * 0.4 || r.width < window.innerWidth * 0.5) continue;
+      bars.push(r);
+    }
+    bars.sort((a, b) => a.top - b.top);
+    let bottom = 0;
+    for (const r of bars) if (r.top <= bottom + 1) bottom = Math.max(bottom, r.bottom);
+    return bottom;
+  };
+  document.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (window.getSelection && String(window.getSelection()).length) return; // selecting text, not navigating
+    const hit = titleTarget(e.target);
+    if (!hit) return;
+    const url = location.href.replace(/#.*$/, "") + "#" + encodeURIComponent(hit.id).replace(/%3A/g, ":").replace(/%2F/g, "/");
+    try { history.pushState(null, "", url); } catch { /* the scroll still happens */ }
+    const top = window.scrollY + hit.el.getBoundingClientRect().top - topChrome() - 8;
+    // Instant: a smooth scroll down a long document stops short while lazy
+    // content above it still settles (page-layout.js, dth-hrh).
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  });
   // Named on first approach, so a lazily filled page's 🔗 is named too.
   document.addEventListener("pointerover", (e) => {
     const a = e.target.closest && e.target.closest(".main-content a.anchor-heading");
@@ -1302,7 +1354,7 @@
   if (typeof document.documentElement === "object" && document.documentElement && document.documentElement.classList) {
     document.documentElement.classList.add("fa-bp");
     if (!document.getElementById("fa-bp-link-css")) {
-      const st = el("style", { id: "fa-bp-link-css", textContent: LINK_CSS });
+      const st = el("style", { id: "fa-bp-link-css", textContent: LINK_CSS + TITLE_CSS });
       (document.head || document.documentElement).append(st);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { sectionBoxes(); icons(); });
