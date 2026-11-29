@@ -1230,12 +1230,10 @@
     /* No `☰` to clear any more (#1757): the avatar above is the control. */
     padding-top: 0.25rem;
   }
-  .side-bar:hover > .fa-nav-icons,
-  .side-bar:focus-within > .fa-nav-icons,
-  .side-bar:has(.fa-nav-open:checked) > .fa-nav-icons {
-    width: var(--fa-nav-open);
-    flex-wrap: nowrap;
-  }
+  /* AND IT STAYS A COLUMN WHEN THE BAR OPENS — owner, 2026-11-29: *"dont
+   * need animation horiz/verical flippin on bottom icon tray anymore"*. The
+   * row used to lie flat on open; the pin (`navbar-row.js`) and every other
+   * icon now stay where they were under the pointer. */
   /* The row keeps clearing the ☰ while the bar is open by hover or focus,
      because the ☰ is still shown then; it only moves up once PINNED, when the
      ☰ is hidden. Lifting it on hover put the ☰ on top of the first icon
