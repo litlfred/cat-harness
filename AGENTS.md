@@ -305,13 +305,13 @@ declared (`scripts/index-render.ts`).*
 
 <!-- skills:index:begin -->
 
-_268 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_269 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 | Directory | Skills |
 |---|---|
 | [`skills/authoring/authoring-core/`](skills/authoring/authoring-core/) | 17 |
 | [`skills/authoring/content-lifecycle/`](skills/authoring/content-lifecycle/) | 6 |
-| [`skills/conduct/conduct-core/`](skills/conduct/conduct-core/) | 20 |
+| [`skills/conduct/conduct-core/`](skills/conduct/conduct-core/) | 21 |
 | [`skills/conduct/security/`](skills/conduct/security/) | 4 |
 | [`skills/kg/graph-management/`](skills/kg/graph-management/) | 7 |
 | [`skills/kg/kg-core/`](skills/kg/kg-core/) | 29 |

@@ -48,7 +48,7 @@ The opening half of every bean's life: check before you create, find out whose i
 - Skill: `bean-coordination`.
 - What: Idempotent.
 - Record it: `workflow_complete` with `node: "Open_Claim"`.
-- next: → `Open_Claimed` (Claimed — caller works it)
+- next: → `Open_PushBranch` (Push the branch and note where it is)
 
 ### 4. Leave it alone (coordinate instead) (`Open_LeaveAlone`)
 
@@ -58,10 +58,18 @@ The opening half of every bean's life: check before you create, find out whose i
 - Record it: `workflow_complete` with `node: "Open_LeaveAlone"`.
 - next: → `Open_NotYours` (Not yours — caller stops)
 
-## Done — Claimed — caller works it (`Open_Claimed`)
+### 5. Push the branch and note where it is (`Open_PushBranch`)
+
+- Who: the `Agent (this session)` lane (role `authoring-agent`).
+- Skill: `bean-coordination`.
+- What: Straight after the claim, before any work: push the feature branch (`git push -u origin <branch>`), even with nothing on it but the claim, and note on the bean where the work lives: the branch, and the PR once there is one.
+- Record it: `workflow_complete` with `node: "Open_PushBranch"`.
+- next: → `Open_Claimed` (Claimed — caller works it)
+
+## Done — Not yours — caller stops (`Open_NotYours`)
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-## Done — Not yours — caller stops (`Open_NotYours`)
+## Done — Claimed — caller works it (`Open_Claimed`)
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.

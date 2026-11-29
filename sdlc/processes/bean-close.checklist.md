@@ -10,6 +10,14 @@ The closing half of every bean's life: end it in a state that says why.
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_BeanClose"` and the subject this run is about; keep the instance id it returns.
+- next: → `Close_OutcomePR` (Open the PR that states the outcomes)
+
+### 1. Open the PR that states the outcomes (`Close_OutcomePR`)
+
+- Who: the `Agent (this session)` lane (role `authoring-agent`).
+- Skill: `session-intent`.
+- What: Once the work has results, open the PR for its branch (or update the one already open), and say in its body what came out: what was confirmed, what was refuted or did not work, and what is left.
+- Record it: `workflow_complete` with `node: "Close_OutcomePR"`.
 - next: → `Close_Outcome` (Outcome?)
 
 ### Decide — Outcome? (`Close_Outcome`)
@@ -20,7 +28,7 @@ The closing half of every bean's life: end it in a state that says why.
   - «not wanted» → `Close_Scrap` (Scrap with reasons NEVER delete)
   - «blocked» → `Close_RecordBlocker` (Record the blocker and hand back)
 
-### 1. Complete (no unchecked todos left) (`Close_Complete`)
+### 2. Complete (no unchecked todos left) (`Close_Complete`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.
@@ -28,7 +36,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Record it: `workflow_complete` with `node: "Close_Complete"`.
 - next: → `Close_Archive` (Archive the bean (completed or scrapped))
 
-### 2. Scrap with reasons NEVER delete (`Close_Scrap`)
+### 3. Scrap with reasons NEVER delete (`Close_Scrap`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.
@@ -36,7 +44,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Record it: `workflow_complete` with `node: "Close_Scrap"`.
 - next: → `Close_Archive` (Archive the bean (completed or scrapped))
 
-### 3. Record the blocker and hand back (`Close_RecordBlocker`)
+### 4. Record the blocker and hand back (`Close_RecordBlocker`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
@@ -44,7 +52,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Record it: `workflow_complete` with `node: "Close_RecordBlocker"`.
 - next: → `Close_HandedBack` (Blocked — handed back)
 
-### 4. Archive the bean (completed or scrapped) (`Close_Archive`)
+### 5. Archive the bean (completed or scrapped) (`Close_Archive`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.
