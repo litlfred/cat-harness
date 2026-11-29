@@ -12,6 +12,7 @@
       "note": "Very limited hand function. Every question is to be answerable by selecting: numbered options, four or fewer, the recommended one first and marked, and a stated default that the work proceeds on if no answer comes. Free text always available, never required. Every question is written in full in the chat (context, every option, recommendation) AND then offered as a tappable card; never a card alone, never a typed reply like 1y 2n. Canonical rule: skills/conduct/conduct-core/interaction-modality.md, the box at the top.",
       "source": "stated by the user",
       "commands": "Give every shell command relative to ~/space_cats, with a fetch and branch switch first, ready to paste as one line: reset; cd ~/space_cats/<repo> && git fetch && git switch <branch> && git pull && <command>",
+      "prOpening": "automatic",
       "preferences": [
         "Mathematician, not physicist: empirical predictions and measured values never enter a formal proof (req:content-lifecycle#no-measured-values-in-proofs). Physics appears only where a model quantity is compared with measurement.",
         "Short answers cut ceremony, never content: the claim with its number, the evidence, the implications and the options always reach the person (skill report-substance).",
@@ -29,6 +30,8 @@
   },
   "default": {
     "profiles": [],
-    "note": "Nobody has said anything: ordinary chat, with selectable options wherever there is a genuine choice. That is not a concession to anyone — it is a better question than an open one, and costs the user who would rather type nothing at all."
+    "note": "Nobody has said anything: ordinary chat, with selectable options wherever there is a genuine choice. That is not a concession to anyone — it is a better question than an open one, and costs the user who would rather type nothing at all.",
+    "prOpening": "confirm",
+    "_prOpening_comment": "How an agent opens the outcome PR at Close_OutcomePR (sdlc/processes/bean-close.bpmn). `automatic`: push and open it as a draft without asking. `confirm`: state the outcomes and ask before opening. Per author, read from the person the work is for; nobody on record means `confirm`. A repository rule that says ask first wins over `automatic`; a confirmation-waiver of gate `pr-open` lifts either until it expires."
   }
 }

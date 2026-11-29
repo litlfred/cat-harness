@@ -44,6 +44,7 @@ A bean is never deleted. A scrapped bean stops the next agent re-entering a dead
       <bpmn:lane id="Lane_Agent" name="Agent (this session)" partitionElementRef="authoring-agent">
         <bpmn:documentation>Closes only the bean its caller opened and claimed — Process_BeanOpen already sent someone else's to its sibling — and picks one of three recorded endings for it.</bpmn:documentation>
         <bpmn:flowNodeRef>Close_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Close_OutcomePR</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Close_Outcome</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Close_Complete</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Close_Scrap</bpmn:flowNodeRef>
@@ -55,6 +56,14 @@ A bean is never deleted. A scrapped bean stops the next agent re-entering a dead
     </bpmn:laneSet>
 
     <bpmn:startEvent id="Close_Start" name="The caller's work&#10;has stopped"/>
+
+    <bpmn:task id="Close_OutcomePR" name="Open the PR that&#10;states the outcomes">
+      <bpmn:documentation>Once the work has results, open the PR for its branch (or update the one already open), and say in its body what came out: what was confirmed, what was refuted or did not work, and what is left. A negative result is an outcome and goes in the PR the same as a positive one; a branch whose results live only in a session's context is lost when the session ends. Whether to open it without asking is the AUTHOR's preference, read from `prOpening` in the `interaction` node (`memory/interaction.json`): `automatic` opens it as a draft; `confirm`, or no entry, states the outcomes to the person and asks first (`interaction-modality`). A repository rule that says ask first wins over `automatic`, and a `pr-open` waiver (`confirmation-waiver`) lifts either until it expires. Work with no branch records its outcome on the bean instead.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="session-intent"/>
+        <cat-harness.processes:bean op="note"/>
+      </bpmn:extensionElements>
+    </bpmn:task>
 
     <bpmn:exclusiveGateway id="Close_Outcome" name="Outcome?">
       <bpmn:documentation>The performer's judgement on the work the caller did, and one of three recorded endings. `done`: complete it only when no todo is unchecked, with a summary of what changed. `not wanted`: set it `scrapped` with a 'Reasons for Scrapping' section — never delete. `blocked`: record what it waits on with `--blocked-by`, say what would unblock it, and return it to `todo`, because an in-progress bean nobody is progressing reads as active work. The caller's end event usually says which: an end named for success is `done`, one named for a refusal or a decline is `not wanted`, one named for an undetermined answer is `blocked`.</bpmn:documentation>
@@ -107,7 +116,8 @@ archived: the work is still wanted.</bpmn:documentation>
     <bpmn:endEvent id="Close_Archived" name="Recorded&#10;and archived"/>
     <bpmn:endEvent id="Close_HandedBack" name="Blocked —&#10;handed back"/>
 
-    <bpmn:sequenceFlow id="BC_1" sourceRef="Close_Start" targetRef="Close_Outcome"/>
+    <bpmn:sequenceFlow id="BC_1" sourceRef="Close_Start" targetRef="Close_OutcomePR"/>
+    <bpmn:sequenceFlow id="BC_9" sourceRef="Close_OutcomePR" targetRef="Close_Outcome"/>
     <bpmn:sequenceFlow id="BC_2" name="done" sourceRef="Close_Outcome" targetRef="Close_Complete"/>
     <bpmn:sequenceFlow id="BC_3" name="not wanted" sourceRef="Close_Outcome" targetRef="Close_Scrap"/>
     <bpmn:sequenceFlow id="BC_4" name="blocked" sourceRef="Close_Outcome" targetRef="Close_RecordBlocker"/>
@@ -120,75 +130,82 @@ archived: the work is still wanted.</bpmn:documentation>
   <bpmndi:BPMNDiagram id="BPMNDiagram_BeanClose">
     <bpmndi:BPMNPlane id="BPMNPlane_BeanClose" bpmnElement="Process_BeanClose">
       <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true">
-        <dc:Bounds x="160" y="30" width="790" height="490" />
+        <dc:Bounds x="160" y="30" width="940" height="490" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Start_di" bpmnElement="Close_Start">
         <dc:Bounds x="216" y="252" width="36" height="36" />
         <bpmndi:BPMNLabel><dc:Bounds x="196" y="293" width="80" height="36" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Close_OutcomePR_di" bpmnElement="Close_OutcomePR">
+        <dc:Bounds x="282" y="210" width="120" height="120" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Outcome_di" bpmnElement="Close_Outcome" isMarkerVisible="true">
-        <dc:Bounds x="282" y="245" width="50" height="50" />
-        <bpmndi:BPMNLabel><dc:Bounds x="226" y="214" width="60" height="18" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="432" y="245" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="427" y="214" width="60" height="18" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Complete_di" bpmnElement="Close_Complete">
-        <dc:Bounds x="422" y="50" width="120" height="120" />
+        <dc:Bounds x="572" y="50" width="120" height="120" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Scrap_di" bpmnElement="Close_Scrap">
-        <dc:Bounds x="422" y="210" width="120" height="120" />
+        <dc:Bounds x="572" y="210" width="120" height="120" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_RecordBlocker_di" bpmnElement="Close_RecordBlocker">
-        <dc:Bounds x="422" y="370" width="120" height="120" />
+        <dc:Bounds x="572" y="370" width="120" height="120" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Archive_di" bpmnElement="Close_Archive">
-        <dc:Bounds x="602" y="130" width="120" height="120" />
+        <dc:Bounds x="752" y="130" width="120" height="120" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_Archived_di" bpmnElement="Close_Archived">
-        <dc:Bounds x="802" y="172" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="845" y="172" width="90" height="36" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="952" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="995" y="172" width="90" height="36" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Close_HandedBack_di" bpmnElement="Close_HandedBack">
-        <dc:Bounds x="802" y="412" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="845" y="412" width="90" height="36" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="952" y="412" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="995" y="412" width="90" height="36" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BC_1_di" bpmnElement="BC_1">
         <di:waypoint x="252" y="270" />
         <di:waypoint x="282" y="270" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BC_9_di" bpmnElement="BC_9">
+        <di:waypoint x="402" y="270" />
+        <di:waypoint x="432" y="270" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_2_di" bpmnElement="BC_2">
-        <di:waypoint x="307" y="245" />
-        <di:waypoint x="307" y="110" />
-        <di:waypoint x="422" y="110" />
-        <bpmndi:BPMNLabel><dc:Bounds x="312" y="170" width="40" height="18" /></bpmndi:BPMNLabel>
+        <di:waypoint x="457" y="245" />
+        <di:waypoint x="457" y="110" />
+        <di:waypoint x="572" y="110" />
+        <bpmndi:BPMNLabel><dc:Bounds x="462" y="170" width="40" height="18" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_3_di" bpmnElement="BC_3">
-        <di:waypoint x="332" y="270" />
-        <di:waypoint x="422" y="270" />
-        <bpmndi:BPMNLabel><dc:Bounds x="340" y="250" width="78" height="18" /></bpmndi:BPMNLabel>
+        <di:waypoint x="482" y="270" />
+        <di:waypoint x="572" y="270" />
+        <bpmndi:BPMNLabel><dc:Bounds x="490" y="250" width="78" height="18" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_4_di" bpmnElement="BC_4">
-        <di:waypoint x="307" y="295" />
-        <di:waypoint x="307" y="430" />
-        <di:waypoint x="422" y="430" />
-        <bpmndi:BPMNLabel><dc:Bounds x="312" y="360" width="55" height="18" /></bpmndi:BPMNLabel>
+        <di:waypoint x="457" y="295" />
+        <di:waypoint x="457" y="430" />
+        <di:waypoint x="572" y="430" />
+        <bpmndi:BPMNLabel><dc:Bounds x="462" y="360" width="55" height="18" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_5_di" bpmnElement="BC_5">
-        <di:waypoint x="542" y="110" />
-        <di:waypoint x="662" y="110" />
-        <di:waypoint x="662" y="130" />
+        <di:waypoint x="692" y="110" />
+        <di:waypoint x="812" y="110" />
+        <di:waypoint x="812" y="130" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_6_di" bpmnElement="BC_6">
-        <di:waypoint x="542" y="270" />
-        <di:waypoint x="572" y="270" />
-        <di:waypoint x="572" y="190" />
-        <di:waypoint x="602" y="190" />
+        <di:waypoint x="692" y="270" />
+        <di:waypoint x="722" y="270" />
+        <di:waypoint x="722" y="190" />
+        <di:waypoint x="752" y="190" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_7_di" bpmnElement="BC_7">
-        <di:waypoint x="722" y="190" />
-        <di:waypoint x="802" y="190" />
+        <di:waypoint x="872" y="190" />
+        <di:waypoint x="952" y="190" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BC_8_di" bpmnElement="BC_8">
-        <di:waypoint x="542" y="430" />
-        <di:waypoint x="802" y="430" />
+        <di:waypoint x="692" y="430" />
+        <di:waypoint x="952" y="430" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

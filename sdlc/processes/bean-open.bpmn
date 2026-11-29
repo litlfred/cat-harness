@@ -50,6 +50,7 @@ The caller's own gateway reads which end this reached. `Claimed` means the bean 
         <bpmn:flowNodeRef>Open_Create</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Open_Owner</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Open_Claim</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_PushBranch</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Open_Claimed</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Sibling" name="Sibling session or human (not yours to close)" partitionElementRef="sibling-session">
@@ -105,6 +106,14 @@ this process (`check:bean-calls`).</bpmn:documentation>
       </bpmn:extensionElements>
     </bpmn:task>
 
+    <bpmn:task id="Open_PushBranch" name="Push the branch and&#10;note where it is">
+      <bpmn:documentation>Straight after the claim, before any work: push the feature branch (`git push -u origin &lt;branch&gt;`), even with nothing on it but the claim, and note on the bean where the work lives: the branch, and the PR once there is one. A claim that names a branch only this machine has is a claim nobody can pick up: when this session stalls, a sibling finds the bean in progress and nothing to continue from. The note goes through `bun run cat beans:note &lt;id&gt;`. A bean worked with no branch (a read-only answer, a measurement) notes that instead.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="bean-coordination"/>
+        <cat-harness.processes:bean op="note"/>
+      </bpmn:extensionElements>
+    </bpmn:task>
+
     <bpmn:endEvent id="Open_Claimed" name="Claimed —&#10;caller works it"/>
 
     <bpmn:sequenceFlow id="BO_1" sourceRef="Open_Start" targetRef="Open_CheckExists"/>
@@ -115,13 +124,14 @@ this process (`check:bean-calls`).</bpmn:documentation>
     <bpmn:sequenceFlow id="BO_6" sourceRef="Open_LeaveAlone" targetRef="Open_NotYours"/>
     <bpmn:sequenceFlow id="BO_7" name="mine / unclaimed" sourceRef="Open_Owner" targetRef="Open_Claim"/>
     <bpmn:sequenceFlow id="BO_8" sourceRef="Open_Create" targetRef="Open_Claim"/>
-    <bpmn:sequenceFlow id="BO_9" sourceRef="Open_Claim" targetRef="Open_Claimed"/>
+    <bpmn:sequenceFlow id="BO_9" sourceRef="Open_Claim" targetRef="Open_PushBranch"/>
+    <bpmn:sequenceFlow id="BO_10" sourceRef="Open_PushBranch" targetRef="Open_Claimed"/>
   </bpmn:process>
 
   <bpmndi:BPMNDiagram id="BPMNDiagram_BeanOpen">
     <bpmndi:BPMNPlane id="BPMNPlane_BeanOpen" bpmnElement="Process_BeanOpen">
-      <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true"><dc:Bounds x="160" y="80" width="900" height="300" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Sibling_di" bpmnElement="Lane_Sibling" isHorizontal="true"><dc:Bounds x="160" y="380" width="900" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true"><dc:Bounds x="160" y="80" width="1080" height="300" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sibling_di" bpmnElement="Lane_Sibling" isHorizontal="true"><dc:Bounds x="160" y="380" width="1080" height="160" /></bpmndi:BPMNShape>
 
       <bpmndi:BPMNShape id="Open_Start_di" bpmnElement="Open_Start"><dc:Bounds x="220" y="190" width="36" height="36" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Open_CheckExists_di" bpmnElement="Open_CheckExists"><dc:Bounds x="315" y="148" width="120" height="120" /></bpmndi:BPMNShape>
@@ -133,7 +143,8 @@ this process (`check:bean-calls`).</bpmn:documentation>
         
       <bpmndi:BPMNLabel><dc:Bounds x="674" y="307" width="90" height="35" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Open_Claim_di" bpmnElement="Open_Claim"><dc:Bounds x="795" y="148" width="120" height="120" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Open_Claimed_di" bpmnElement="Open_Claimed"><dc:Bounds x="980" y="190" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Open_PushBranch_di" bpmnElement="Open_PushBranch"><dc:Bounds x="965" y="148" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Open_Claimed_di" bpmnElement="Open_Claimed"><dc:Bounds x="1150" y="190" width="36" height="36" /></bpmndi:BPMNShape>
 
       <bpmndi:BPMNShape id="Open_LeaveAlone_di" bpmnElement="Open_LeaveAlone"><dc:Bounds x="640" y="395" width="120" height="120" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Open_NotYours_di" bpmnElement="Open_NotYours"><dc:Bounds x="840" y="437" width="36" height="36" /></bpmndi:BPMNShape>
@@ -176,7 +187,11 @@ this process (`check:bean-calls`).</bpmn:documentation>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BO_9_di" bpmnElement="BO_9">
         <di:waypoint x="915" y="208" />
-        <di:waypoint x="980" y="208" />
+        <di:waypoint x="965" y="208" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BO_10_di" bpmnElement="BO_10">
+        <di:waypoint x="1085" y="208" />
+        <di:waypoint x="1150" y="208" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

@@ -104,6 +104,12 @@ A claim goes through `beans:claim`, not `beans update`: it reads the default
 branch first, refuses a work item somebody else holds, and records a holder note the
 next session's check can read. `beans update` writes no such note.
 
+Then push the branch at once (`git push -u origin <branch>`), even with
+nothing on it but the claim, and note on the work item where the work lives:
+the branch, and the PR once it exists. A branch only your machine has cannot
+be picked up when your session stalls. This is `Open_PushBranch` in
+[`bean-open`](../../processes/bean-open.bpmn).
+
 Then append a note to its body saying what you intend and where you got to.
 The work item is the durable record a sibling reads; there is no separate session
 log to keep in step with it.
@@ -177,7 +183,14 @@ objects carry it, and they answer different questions:
 - the failure *signature* — what made the wrong answer look right — becomes a
   `trap` node in the `memory` graph ([`agent-memory`](../../../skills/conduct/conduct-core/agent-memory.md)).
 
-### 3. Update the PR body
+### 3. Open the PR, and update its body
+
+Once the work has results, open the PR for the branch if none is open yet, and
+state the outcomes in it, negative ones included: what did not work is a
+result the next session needs as much as what did. Whether you open it without
+asking is the author's `prOpening` preference in `memory/interaction.json`
+(`automatic` or `confirm`; no entry means `confirm`). This is
+`Close_OutcomePR` in [`bean-close`](../../processes/bean-close.bpmn).
 
 Replace the placeholder `## Session results` section with:
 
@@ -187,6 +200,7 @@ Replace the placeholder `## Session results` section with:
 - Completed: <list>
 - Partial: <list with where to pick up>
 - New tasks added: <list>
+- Negative results: <what was tried and did not work, and why>
 - Retractions: <list of any prior-claim retractions>
 - Open question for user: <if any>
 ```
