@@ -502,7 +502,18 @@
       }
     }
     btn.addEventListener("click", function (e) {
-      set(!isOpen());
+      var opening = !isOpen();
+      set(opening);
+      // Closing shuts the bar NOW, under the pointer; hover opens it again
+      // only once the pointer has left (owner, 2026-11-29: "just need to move
+      // out / not hover to trigger collapse which is confusing").
+      if (!opening && bar.matches(":hover")) {
+        bar.classList.add("fa-nav-shut-hold");
+        bar.addEventListener("pointerleave", function off() {
+          bar.classList.remove("fa-nav-shut-hold");
+          bar.removeEventListener("pointerleave", off);
+        });
+      } else bar.classList.remove("fa-nav-shut-hold");
       // A POINTER press drops focus, as the QR icon's does: the bar also
       // opens on focus, and a focused pin would hold open the bar it closed.
       if (e.detail > 0) btn.blur();

@@ -32,10 +32,10 @@
  * clips every child at its collapsed width rather than reflowing them
  * (`navbarCss`), so the row wraps to one icon per line.
  *
- * ONE ICON PER LINE IN EVERY STATE — owner, 2026-11-29: *"dont need
- * animation horiz/verical flippin on bottom icon tray anymore"*. The row used
- * to lie flat once the rail opened; it now stays the column it is at rest,
- * so nothing under the pointer moves when the bar opens or closes. */
+ * ONE ICON PER LINE AT REST — owner, 2026-11-29: *"dont need animation
+ * horiz/verical flippin on bottom icon tray anymore"*; then, the same day,
+ * *"icon tray should be horinzontal in LHS navbar"*: open, the row lies flat
+ * (the rule below), with no animation between the two. */
 nav.fa-nav .fa-nav-in > .fa-nav-icons {
   /* Border-box HERE, not inherited: the rail lands in somebody else's page,
      and a page that leaves `content-box` would add the row's 16px of padding
@@ -44,6 +44,15 @@ nav.fa-nav .fa-nav-in > .fa-nav-icons {
   width: var(--fa-nav-collapsed, 3.5rem);
   flex-wrap: wrap;
   flex: 0 0 auto;
+}
+/* FLAT WHEN THE RAIL IS OPEN — owner, 2026-11-29: *"icon tray should be
+ * horizontal in LHS navbar"*. At rest the strip is one icon wide, so the row
+ * stays a column there; open, it lies in one line across the bar. No
+ * transition: the row changes with the bar, it does not animate between the
+ * two (the earlier ruling against the horizontal/vertical flip animation). */
+nav.fa-nav:is(:hover, :has(:focus-visible), :has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
+  width: 100%;
+  flex-wrap: nowrap;
 }
 /* The rail styles EVERY link in it as a nav row — `.fa-nav a{padding:8px
  * 12px;gap:8px}` (`navbarCss`) — so the row's four LINK slots inherited 24px
@@ -201,11 +210,15 @@ button.fa-nav-icon {
  * rail's foot (owner, 2026-11-13) a pointer arriving on an icon widened the
  * rail and laid the row flat, moving the icon out from under it before the
  * click landed. `navbar-row.js` sets `.fa-nav-tip-hold` while the pointer is
- * in the row's resting box; the rail stays at rest until it leaves. */
-nav.fa-nav.fa-nav-tip-hold:hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
+ * in the row's resting box; the rail stays at rest until it leaves.
+ * `.fa-nav-shut-hold` is the same hold after the pin [>] closes the bar under
+ * the pointer (owner, 2026-11-29: "just need to move out / not hover to
+ * trigger collapse which is confusing"): the bar shuts on the click, and
+ * hovering opens it again only after the pointer has left. */
+nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
   width: var(--fa-nav-collapsed, 3.5rem);
 }
-nav.fa-nav.fa-nav-tip-hold:hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
+nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
   width: var(--fa-nav-collapsed, 3.5rem);
   flex-wrap: wrap;
 }
@@ -216,7 +229,7 @@ nav.fa-nav.fa-nav-tip-hold:hover:not(:has(:focus-visible)):not(:has(.fa-nav-open
  * width while the rail stayed shut, and the gap showed the page background
  * (owner, 2026-11-28: "AKWARD ui on opening navbar"; measured on the QOU
  * page: the rail 56px, the page padded 264px). */
-body:has(nav.fa-nav.fa-nav-tip-hold:hover):not(:has(nav.fa-nav :focus-visible)):not(:has(.fa-nav-open:checked)) {
+body:has(nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover):not(:has(nav.fa-nav :focus-visible)):not(:has(.fa-nav-open:checked)) {
   padding-inline-start: var(--fa-nav-collapsed, 3.5rem);
 }
 
@@ -237,15 +250,15 @@ html[dir="rtl"] .fa-nav-pin[aria-pressed="true"] svg { transform: none; }
  * and keyboard focus still opens it, so nothing becomes unreachable. */
 @media (min-width: 1064px) {
   :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)),
-  :root[data-fa-nav-pin="closed"] nav.fa-nav.fa-nav-tip-hold:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
     width: var(--fa-nav-collapsed, 3.5rem);
   }
   :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-label, .fa-glass-handle__label),
-  :root[data-fa-nav-pin="closed"] nav.fa-nav.fa-nav-tip-hold:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-label, .fa-glass-handle__label) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-label, .fa-glass-handle__label) {
     opacity: 0;
   }
   :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-twisty, .fa-nav-action, .fa-nav-resize),
-  :root[data-fa-nav-pin="closed"] nav.fa-nav.fa-nav-tip-hold:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-twisty, .fa-nav-action, .fa-nav-resize) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) :is(.fa-nav-twisty, .fa-nav-action, .fa-nav-resize) {
     display: none;
   }
   :root[data-fa-nav-pin="closed"] body:not(:has(.fa-nav-open:checked)) {
@@ -253,7 +266,7 @@ html[dir="rtl"] .fa-nav-pin[aria-pressed="true"] svg { transform: none; }
   }
   /* The tooltips beside the strip, not beside the open width. */
   :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) [data-fa-tip]::after,
-  :root[data-fa-nav-pin="closed"] nav.fa-nav.fa-nav-tip-hold:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) [data-fa-tip]::after {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) [data-fa-tip]::after {
     inset-inline-start: calc(var(--fa-nav-collapsed, 3.5rem) + 8px);
   }
 }
