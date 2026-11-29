@@ -160,7 +160,7 @@
       "label": "Narrative blocks speak in the author's voice to their subject-matter audience, carry zero internal meta-discussions or agent audit updates, and cite empirical and observatory values through typed KG source overlays",
       "conformance": "SHALL",
       "requirement": "Every published narrative content block SHALL be written in the author's voice addressed to the reader audience set by its enclosing subject matter (`Paper/Document -> Chapter -> Section -> Block` `audience`, such as `physicist`, `mathematician`, `digital-health-technician`, or `clinical-practitioner`). Narrative prose and block titles SHALL NOT contain agent-to-author, agent-to-editor, or agent-to-coder internal meta-discussions (`voice-no-internal-discussion`), and QA SHALL warn (`voice-agent-audit-update`) whenever prose narrates agent audit updates rather than timeless domain claims. Every reference SHALL be associated to a KG node kind, empirical measurements extracted from papers and general datasets from trusted data observatories SHALL be overlaid as typed KG node kinds onto their single content source node (`library/<slug>/`) while preserving Dublin Core and CSL-JSON bibliographic records, and narrative reviews SHALL verify both register and empirical reference consistency.",
-      "actors": ["author", "editor", "reviewer", "narrative-reviewer"],
+      "actors": ["author", "reviewer", "content-reviewer"],
       "dependsOn": ["evidence-gathering-and-authoring-provenance"],
       "successCriteria": [
         {
