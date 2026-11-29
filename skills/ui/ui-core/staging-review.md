@@ -23,7 +23,7 @@ feature branch. This is part of every review or feedback session involving
 visual content.
 
 URLs tell the reviewer where to look. The captured, measured pair that goes
-with them is `before-after-preview` (opt-in `cat-harness.sdlc`).
+with them is [`before-after-preview`](before-after-preview.md).
 
 ## The deep-link rule — every request for feedback
 
@@ -79,7 +79,7 @@ not dropped.
    the reviewer (sent as images where the surface allows it), not only
    linked. A link asks the reviewer to do the comparison; a pair does it
    for them. How to make a fair pair is
-   `before-after-preview` (opt-in `cat-harness.sdlc`). If a pair could not be
+   [`before-after-preview`](before-after-preview.md). If a pair could not be
    made, say which and why — that is part 5, not a silent gap.
 5. **What could not be checked**, per the three states below.
 
@@ -443,7 +443,7 @@ at the top applies to every block:
 |---|---|---|---|
 | **Word diff of the source** | the Markdown with removed words struck and added words marked: exactly what the author typed | any kind not listed below | the block's prose |
 | **Inline, as rendered** | the block as a reader sees it now, with the change marked in place | `prose`, `remark`, `definition`, `example` | the block's prose |
-| **Pictures, before and after** | a picture of the block on each side, the changed pixels marked, and the share changed in words (`visual-diff` (opt-in `cat-harness.sdlc`)) | `table`, `figure`, `diagram`, `equation`, `simulator` | `visual-diff.json` from the `folio-block-screenshots` Tool |
+| **Pictures, before and after** | a picture of the block on each side, the changed pixels marked, and the share changed in words ([`visual-diff`](visual-diff.md)) | `table`, `figure`, `diagram`, `equation`, `simulator` | `visual-diff.json` from the `folio-block-screenshots` Tool |
 | **Side by side** | `main` and the preview next to each other, each scrolled to the block | the same kinds, as the second choice when a build published no pictures | a page on either side |
 
 - **Where the data comes from.** The ChangeSet step's `--text-out` writes

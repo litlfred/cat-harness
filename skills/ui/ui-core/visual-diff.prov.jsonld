@@ -8,32 +8,32 @@
   "dcterms:description": "Provenance moved out of the narrative of visual-diff.md: who decided, when, and under which work item or proposal. The document keeps the rules and their reasons; this log is rendered in its footer.",
   "@graph": [
     {
-      "@id": "sdlc/skills/sdlc-core/visual-diff.md",
+      "@id": "skills/ui/ui-core/visual-diff.md",
       "@type": "prov:Entity",
       "prov:wasInfluencedBy": [
         {
-          "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-1"
+          "@id": "skills/ui/ui-core/visual-diff.md#provenance-1"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-2"
+          "@id": "skills/ui/ui-core/visual-diff.md#provenance-2"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-3"
+          "@id": "skills/ui/ui-core/visual-diff.md#provenance-3"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-4"
+          "@id": "skills/ui/ui-core/visual-diff.md#provenance-4"
         }
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-1",
+      "@id": "skills/ui/ui-core/visual-diff.md#provenance-1",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "bean",
       "cat-harness:section": "Visual diff — see a figure change",
       "prov:value": "> Skill id: `visual-diff` · Package: `sdlc-core` · Bean: `0rxe` · Epic: `q4jm`"
     },
     {
-      "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-2",
+      "@id": "skills/ui/ui-core/visual-diff.md#provenance-2",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "date",
       "cat-harness:section": "The owner's rulings this follows",
@@ -46,14 +46,14 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-3",
+      "@id": "skills/ui/ui-core/visual-diff.md#provenance-3",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "The owner's rulings this follows",
       "prov:value": "- **No new dependency.** Asked between a library and none, the owner took\n  the Tool route."
     },
     {
-      "@id": "sdlc/skills/sdlc-core/visual-diff.md#provenance-4",
+      "@id": "skills/ui/ui-core/visual-diff.md#provenance-4",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "bean",
       "cat-harness:section": "Where it runs in the processes",

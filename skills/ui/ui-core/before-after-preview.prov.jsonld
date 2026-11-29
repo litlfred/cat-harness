@@ -8,46 +8,46 @@
   "dcterms:description": "Provenance moved out of the narrative of before-after-preview.md: who decided, when, and under which work item or proposal. The document keeps the rules and their reasons; this log is rendered in its footer.",
   "@graph": [
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md",
+      "@id": "skills/ui/ui-core/before-after-preview.md",
       "@type": "prov:Entity",
       "prov:wasInfluencedBy": [
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-1"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-1"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-2"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-2"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-3"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-3"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-4"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-4"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-5"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-5"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-6"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-6"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-7"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-7"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-8"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-8"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-9"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-9"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-10"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-10"
         },
         {
-          "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-11"
+          "@id": "skills/ui/ui-core/before-after-preview.md#provenance-11"
         }
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-1",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-1",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "bean",
       "cat-harness:section": "/before-after-preview — show the reviewer the change, not a description of it",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-2",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-2",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "/before-after-preview — show the reviewer the change, not a description of it",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-3",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-3",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "How this sits beside its neighbours",
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-4",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-4",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "The rule",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-5",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-5",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "issue",
       "cat-harness:section": "2. Stable capture — load everything, then check the two shots line up",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-6",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-6",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "pr",
       "cat-harness:section": "3. Measure, don't just show",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-7",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-7",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "bean",
       "cat-harness:section": "5. Honest status — one line, at the top",
@@ -130,14 +130,14 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-8",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-8",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "owner-decision",
       "cat-harness:section": "6. Publishing — a private page, updated in place",
       "prov:value": "A preview\n  without alt text cannot be used by a reviewer with a screen reader, and the\n  owner is one of this platform's reviewers with access needs."
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-9",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-9",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "issue",
       "cat-harness:section": "6. Publishing — a private page, updated in place",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-10",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-10",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "pr",
       "cat-harness:section": "Docs site (Jekyll, just-the-docs)",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "@id": "sdlc/skills/sdlc-core/before-after-preview.md#provenance-11",
+      "@id": "skills/ui/ui-core/before-after-preview.md#provenance-11",
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "bean",
       "cat-harness:section": "FHIR IGs (sushi, IG Publisher)",

@@ -199,12 +199,13 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`theme-art-intake`](skills/ui/theming/theme-art-intake.md) | Accept or refuse a set of three theme/avatar layouts arriving through document ingestion, with a named reason for every refusal. |
 | [`theming`](skills/ui/theming/theming.md) | The map of this subgraph: theming is split on PIPELINE STAGE first — intake, declaration, generation, contrast — with producer/consumer as the direction each stage faces, and per-artefact… |
 
-**`skills/ui/ui-core/`** (22)
+**`skills/ui/ui-core/`** (24)
 
 | Skill | What it is for |
 |---|---|
 | [`archimate-models`](skills/ui/ui-core/archimate-models.md) | ArchiMate models as knowledge-graph content: how a layer declares the Archi models it holds, what the `archimate` subgraph gives every model, view, element and relationship (an IRI, a thin page, and… |
 | [`auto-docs`](skills/ui/ui-core/auto-docs.md) | Derived documentation for a sub-graph — what the handler emits, what it deliberately does not, and the obligation on whoever authors a harness's docs: summarise what the index lists, by reusing it… |
+| [`before-after-preview`](skills/ui/ui-core/before-after-preview.md) | Make a reviewer-facing BEFORE/AFTER preview of a change to anything that is rendered — a docs site, a paper's PDF, a FHIR IG, a slide deck, a website — and put it where the review and feedback… |
 | [`board-diagram-interchange`](skills/ui/ui-core/board-diagram-interchange.md) | A board is a DIAGRAM OF a folio, not a container of one. |
 | [`board-windows`](skills/ui/ui-core/board-windows.md) | Everything starts as its avatar; opening projects a window onto the board. |
 | [`docs-generation`](skills/ui/ui-core/docs-generation.md) | How a checkout of this harness generates and publishes its docs site: regenerating derived references, composing the docs layers and each layer's site into one Jekyll source, building it with… |
@@ -222,6 +223,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`staging-review`](skills/ui/ui-core/staging-review.md) | Staging preview and before/after comparison for content review. |
 | [`theme-ui-review`](skills/ui/ui-core/theme-ui-review.md) | Review graphical assets AS THEY ARE INGESTED, in the context of the website or app design they are for — accessibility, branding, languages — to determine what the assets and the UI will be. |
 | [`ui-accessibility`](skills/ui/ui-core/ui-accessibility.md) | Every user interface this project produces must be operable by keyboard, legible at measured contrast, and comfortable to hit. |
+| [`visual-diff`](skills/ui/ui-core/visual-diff.md) | Pictures of a changed figure, diagram or table, before and after, and how much of it changed. |
 | [`web-apps`](skills/ui/ui-core/web-apps.md) | Interactive web apps as knowledge-graph content: a layer holds an app's source in a directory of kind `web-app` (one `web-app.json`), its UI strings go through the harness's translation process like… |
 | [`wireframe-design-review`](skills/ui/ui-core/wireframe-design-review.md) | Design a user interface (a page, a visualiser, a navbar) by the WireGen methodology: a written design intent, at least two mid-fidelity HTML candidates, each with a web AND a mobile layout,… |
 | [`wireframe-viewport-check`](skills/ui/ui-core/wireframe-viewport-check.md) | Render wireframe candidates at a web viewport (1280x800) and a mobile viewport (390x844), and record, per candidate and viewport, a pass or fail entry with a note for each mechanical criterion:… |
@@ -255,14 +257,13 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`upload-routes`](library/skills/library-core/upload-routes.md) | How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the… |
 | [`uploads-watch`](library/skills/library-core/uploads-watch.md) | Notice what has landed in the acquisition queue, and tell an arrival from a backlog. |
 
-**`sdlc/skills/sdlc-core/`** (66) (opt-in `cat-harness.sdlc`)
+**`sdlc/skills/sdlc-core/`** (64) (opt-in `cat-harness.sdlc`)
 
 | Skill | What it is for |
 |---|---|
 | `activity-log` | Activity log — what an agent did, kept out of the graph |
 | `adversarial-code-review` | Review a pull request an agent touched by building the strongest case that it is wrong, unsafe, or not what it claims, and record the verdict where the merge gate reads it: one `merge-review/v1`… |
 | `agent-handoff` | Governs handing ONE task to an agent in another environment — a local agent with network the cloud session lacks, a sibling on a different machine, anything that cannot read the coordinator's… |
-| `before-after-preview` | Make a reviewer-facing BEFORE/AFTER preview of a change to anything that is rendered — a docs site, a paper's PDF, a FHIR IG, a slide deck, a website — and put it where the review and feedback… |
 | `benchmarking-mode` | Benchmarking output is a synthesized report across models and configurations, deliberately excluded from declared knowledge-graph typologies. |
 | `blocked-build-dependencies` | A build or a model download fails from an agent container. |
 | `branch-archaeology` | Classify every remote branch against the default branch (merged, landed by squash or cherry-pick, partially landed, unlanded, undetermined) by commit ancestry, patch-id and merge-tree, not by… |
@@ -322,7 +323,6 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `test-plan-execution` | Run a `test-plan/v1` against a system under test and take it to a certification decision — the five lanes of `test-plan-execution.bpmn` (requester, tester, untainted checker, certifier, attestation… |
 | `turn-reporting` | Say which work item you are on, every turn — the opening and closing report formats, the rules that make a report worth reading (two sentences and a link per work item, every mention), and the… |
 | `two-phase-move` | Move a path that other layers link to without making the order of their re-pins matter: the moving layer declares the move and keeps answering at the old path for a window, the dependent layers… |
-| `visual-diff` | Pictures of a changed figure, diagram or table, before and after, and how much of it changed. |
 | `watch` | Background-watch a branch (default origin/main) or a GitHub PR for new activity while you work, and on every event report whether to integrate / whether it conflicts with the current branch /… |
 | `where-a-proposal-goes` | Where a proposal goes — `docs/proposals/` |
 

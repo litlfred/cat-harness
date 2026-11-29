@@ -16,12 +16,12 @@ user_invocable: true
 
 # /before-after-preview — show the reviewer the change, not a description of it
 
-> Skill id: `before-after-preview` · Package: `sdlc-core` · Worked example: the
+> Skill id: `before-after-preview` · Package: `ui-core` · Worked example: the
 > Folio tab
 
-[`continual-progress`](../../../skills/conduct/conduct-core/continual-progress.md) holds that **a human cannot
+[`continual-progress`](../../conduct/conduct-core/continual-progress.md) holds that **a human cannot
 assess a rendered artefact from a description of it.**
-[`rendered-verification`](../../../skills/ui/ui-core/rendered-verification.md) adds that the agent that
+[`rendered-verification`](rendered-verification.md) adds that the agent that
 wrote the change cannot either. This skill is about **what goes to the
 reviewer**: a before/after preview that is a fair comparison, carries a number,
 and can be read without opening anything else. It covers every content type
@@ -33,9 +33,9 @@ This skill does not replace any of these. It tells you which one to use.
 
 | skill | what it answers | use it for |
 |---|---|---|
-| [`rendered-verification`](../../../skills/ui/ui-core/rendered-verification.md) | *does it work?* — the agent checks in a browser | the tools: computed style, hit tests, `pageerror`, and asserting that the page actually loaded its styles |
+| [`rendered-verification`](rendered-verification.md) | *does it work?* — the agent checks in a browser | the tools: computed style, hit tests, `pageerror`, and asserting that the page actually loaded its styles |
 | [`visual-diff`](visual-diff.md) | *how much of this figure changed?* | automatic pixel pictures of changed blocks on a folio's review page |
-| [`staging-review`](../../../skills/ui/ui-core/staging-review.md) | *where do I look?* | the before (main) and after (staging) URL pairs, and what to review at each |
+| [`staging-review`](staging-review.md) | *where do I look?* | the before (main) and after (staging) URL pairs, and what to review at each |
 | **this skill** | *is the reviewer's comparison fair, measured and findable?* | the preview itself, for any content type, and where it fits in the processes |
 
 If the change is a folio block and the staging job already made its pictures,
@@ -46,10 +46,10 @@ behaviour on scroll, a PDF page, an IG page, a slide.
 `branches/<slug>/` previews and rotates the least recently updated off, so a link in a preview can 404 days later
 while the PR is still open. The next push to the branch re-stages it. Where the
 comparison must outlive that, publish the captures themselves (§6) rather than
-only the staging URL. Detail: [`staging-review`](../../../skills/ui/ui-core/staging-review.md) §"The cap".
+only the staging URL. Detail: [`staging-review`](staging-review.md) §"The cap".
 
 **Which pages to picture.** For a Change Set, the pages come from its
-rendered list (skill [`rendered-impact`](rendered-impact.md)), so the "k of n
+rendered list (skill `rendered-impact` (opt-in `cat-harness.sdlc`)), so the "k of n
 pages changed" count is the list's count, not one made by hand. Its
 `unconfirmed` content pages (bytes unchanged, content loaded in the browser)
 are exactly the ones a screenshot settles.
@@ -75,7 +75,7 @@ silently.
 **Build only the cone.** For any rendered kind, the "after" build need only
 cover what the change can reach: its own files, its generator's import closure,
 and what is derived from those. That is the general rule, written once in
-[`feature-staging`](../../../skills/ui/ui-core/feature-staging.md) §7. Anything the cone leaves out is
+[`feature-staging`](feature-staging.md) §7. Anything the cone leaves out is
 identical to the "before" by construction, so leaving it out loses no
 comparison.
 
@@ -352,11 +352,11 @@ their documentation and carry no ref.
 - **PR body:** the preview link and the status line, near the top. Also any
   count that settles the question.
 - **Issue comment:** each round's summary on the issue carries the same link
-  ([`issue-working`](issue-working.md)).
+  (`issue-working`, opt-in `cat-harness.sdlc`).
 - Update the page in place, so both links stay current.
 
 **Asking the reviewer.** The question follows
-[`interaction-modality`](../../../skills/conduct/conduct-core/interaction-modality.md):
+[`interaction-modality`](../../conduct/conduct-core/interaction-modality.md):
 context first, then options, then the recommendation, then the question. The
 choices are **structured and easy to select**, because some reviewers find
 typing hard. Put the preview link and the counts in the context, so the
@@ -380,7 +380,7 @@ merges. Merging still needs the explicit confirmation the processes require.
 - On a folio, a comment tagged `block: <label>` on the PR becomes a
   `review-comment/1.0.0` todo (`review-comments`).
 - Feedback on published content goes through
-  [`content-feedback`](../../../skills/authoring/content-lifecycle/content-feedback.md).
+  [`content-feedback`](../../authoring/content-lifecycle/content-feedback.md).
 - The next round's preview answers each item. Take the same pair again and
   update the count.
 

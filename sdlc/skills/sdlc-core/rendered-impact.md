@@ -92,8 +92,8 @@ names none above it.
   the preview and to `main`'s copy of the page.
 - **Read**: at *Compare main vs staging*, the reviewer opens every file on
   the review list, not only the pages the author mentions. Use
-  [`before-after-preview`](before-after-preview.md) for the pairs, and
-  [`visual-diff`](visual-diff.md) for figures.
+  [`before-after-preview`](../../../skills/ui/ui-core/before-after-preview.md) for the pairs, and
+  [`visual-diff`](../../../skills/ui/ui-core/visual-diff.md) for figures.
 - **Measure**: the staging job diffs its build against `main`'s published
   site (`measure-rendered-impact.ts`, before the banner goes on) and writes
   `rendered-measured.json`: what changed, and what the prediction MISSED.

@@ -6,7 +6,6 @@
     "activity-log",
     "adversarial-code-review",
     "agent-handoff",
-    "before-after-preview",
     "benchmarking-mode",
     "blocked-build-dependencies",
     "branch-archaeology",
@@ -66,7 +65,6 @@
     "test-plan-execution",
     "turn-reporting",
     "two-phase-move",
-    "visual-diff",
     "watch",
     "where-a-proposal-goes"
   ],
