@@ -280,6 +280,34 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "qa-agent-owned",
+      "label": "QA is the agent's own; CI is a backup",
+      "conformance": "SHALL",
+      "requirement": "An agent SHALL run, by hand and before committing, the QA checks that apply to the files it changed, and SHALL NOT treat CI as the primary gate or wait on it; CI catches what the agent missed. A repository's own merge rules decide which checks may block a merge.",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "pr-names-local-checks",
+          "criterion": "Every PR body names the checks the agent ran locally and their result, or says which were not run and why.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "report-carries-evidence",
+      "label": "A short report keeps its substance",
+      "conformance": "SHALL",
+      "requirement": "A report to a person SHALL carry the claim with its number, the evidence, the implications and the options, however short it is; a correction SHALL name what the earlier error may have contaminated, and an absence-of-evidence result SHALL say which surface was searched (skill report-substance).",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "correction-names-contamination",
+          "criterion": "A message correcting an earlier claim lists the artifacts that repeated it, or states that none did.",
+          "verification": "inspection"
+        }
+      ]
     }
   ]
 }
