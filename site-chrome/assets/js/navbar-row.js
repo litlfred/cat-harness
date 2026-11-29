@@ -137,6 +137,53 @@
   }
   window.faEnsureQrcode = ensureQrcode;
 
+  /* THE QR CODE FOLLOWS THE SECTION IN VIEW — owner, 2026-11-29: *"as person
+   * scrolls through page and different anchored section in view (center
+   * vertical fo display) then QR code updates with relative # for that
+   * anchor"*.
+   *
+   * The section is the last heading with an `id` whose top has passed the
+   * middle of the window. Above the first one, or on a page with none, the
+   * code is the address as it stands. Headings inside a navbar are skipped:
+   * they are the navbar's, not the page's. The address bar is left alone. */
+  var HEADS = ":is(h1,h2,h3,h4,h5,h6)[id]";
+  function qrUrl() {
+    var mid = window.innerHeight / 2;
+    var hs = document.querySelectorAll(HEADS);
+    var at = null;
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i];
+      if (h.closest("nav, .side-bar, .fa-qr-panel")) continue;
+      var r = h.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      if (r.top <= mid) at = h; else break;
+    }
+    if (!at) return window.location.href;
+    var id = encodeURIComponent(at.id).replace(/%3A/g, ":").replace(/%2F/g, "/");
+    return window.location.href.replace(/#.*$/, "") + "#" + id;
+  }
+  window.faQrUrl = qrUrl;
+  /* `cb` runs, at most once a frame, when a scroll or resize moves the code's
+   * address to another section. */
+  function qrFollow(cb) {
+    var last = qrUrl(), queued = false;
+    function check() {
+      queued = false;
+      var now = qrUrl();
+      if (now === last) return;
+      last = now;
+      cb();
+    }
+    function onMove() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(check);
+    }
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove);
+  }
+  window.faQrFollow = qrFollow;
+
   var ALLOWED_URL_SCHEMES = ["http:", "https:", "mailto:", "tel:"];
 
   /** The same href guard as `docs-ui.js` (`href-safety.test.ts` holds both). */
@@ -570,7 +617,7 @@
         (function (btn, panel, art, caption) {
           function render() {
             if (typeof qrcode !== "function") return;
-            var url = window.location.href;
+            var url = qrUrl();
             var q = qrcode(0, "M");
             q.addData(url);
             q.make();
@@ -642,6 +689,9 @@
           });
 
           window.addEventListener("hashchange", function () {
+            if (panel.getAttribute("data-open") === "true") render();
+          });
+          qrFollow(function () {
             if (panel.getAttribute("data-open") === "true") render();
           });
         })(qrBtn, qrPanel, qrArt, qrCaption);
