@@ -122,6 +122,25 @@ violation. Common breakages:
     results table, or a domain term of art defined by the content type);
     (ii) the block has an explicit
     `tags: ["non-scholarly-voice-exception"]` opt-out.
+12. **Internal role-to-role meta-discussions (`voice-no-internal-discussion`)** —
+    narrative prose and titles must speak in the **author's voice** to the
+    subject-matter reader, never as an agent addressing the **author**
+    ("per owner ruling", "the author chose"), the **editor/reviewer**
+    ("moved out of Chapter 3", "editorial pass", "QA sidecar/sweep",
+    "detangler pass"), or the **coder/implementer** ("producer script",
+    "unit tests pass", "CI gate", "float64", "mp.dps" outside declared
+    `code-by-design` sections).
+13. **Agent audit updates in prose (`voice-agent-audit-update`, `warn`)** —
+    phrases such as "updated after the audit", "post-audit", "re-audited",
+    "verified against the witness", or "reconciled against the script" trigger
+    a QA warning; keep the timeless claim and move audit logs to `authorNotes`
+    or QA sidecars.
+14. **Subject-matter audience mismatch (`voice-subject-audience`)** —
+    published blocks inherit their reader `audience` from `Paper/Document ->
+    Chapter -> Section -> Block` (e.g. `mathematician`, `physicist`,
+    `digital-health-technician`, `clinical-practitioner`,
+    `scientific-visualization-user`) and must maintain that audience's domain
+    register in the author's voice.
 
 ## When to use
 

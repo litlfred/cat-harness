@@ -47,7 +47,7 @@ Five-step research and authoring-provenance workflow executed whenever a researc
 
 - Who: the `Ingestion engine` lane (role `ingestion-agent`).
 - Skill: `library-ingestion`, `evidence-gathering-and-provenance`.
-- What: Ingest retrieved CSL-JSON reference nodes (references/), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), reference datasets, and verification attestations into the instance's declared Knowledge Graph subgraphs.
+- What: Ingest retrieved CSL-JSON reference nodes (references/, each associated to its KG node kind), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), trusted-data-observatory datasets, empirical results extracted from papers, and verification attestations into the instance's decl
 - A subprocess (`Process_Ingestion`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `GW_AfterIngest`
 

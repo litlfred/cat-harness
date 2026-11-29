@@ -39,6 +39,7 @@
         "evidence-appraisal",
         "evidence-gathering-and-provenance",
         "kg-affordances",
+        "negative-voice-and-audience-review",
         "online-sequence-and-knot-databases",
         "staging-review",
         "todo-manager",
@@ -114,6 +115,7 @@
         "content-review",
         "translation-manager",
         "uses-editorial-review",
+        "negative-voice-and-audience-review",
         "voice-editorial-review",
         "voice-overlay-review"
       ],

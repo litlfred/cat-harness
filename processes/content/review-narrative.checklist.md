@@ -18,9 +18,17 @@ Judging changed PROSE: read what the mechanical checkers flagged, decide which f
 - Skill: `content-review`.
 - What: Open the block's `.qa.json`, not just the evidence line: register is a property of the passage, and the sidecar quotes one line of it.
 - Record it: `workflow_complete` with `node: "Task_ReadFindings"`.
+- next: → `Task_AuditNegativeVoiceAndAudience` (Check negative voice, audience & empirical refs)
+
+### 2. Check negative voice, audience & empirical refs (`Task_AuditNegativeVoiceAndAudience`)
+
+- Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
+- Skill: `negative-voice-and-audience-review`, `voice-editorial-review`.
+- What: Resolve the block's subject-matter `audience` (`Paper/Document -> Chapter -> Section -> Block`, e.g.
+- Record it: `workflow_complete` with `node: "Task_AuditNegativeVoiceAndAudience"`.
 - next: → `Task_AdjudicateVoice` (Adjudicate the voice findings)
 
-### 2. Adjudicate the voice findings (`Task_AdjudicateVoice`)
+### 3. Adjudicate the voice findings (`Task_AdjudicateVoice`)
 
 - Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
 - Skill: `voice-editorial-review`, `adjudication`.
@@ -28,7 +36,7 @@ Judging changed PROSE: read what the mechanical checkers flagged, decide which f
 - A subprocess (`Process_CriterionAdjudication`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Call_VoiceOverlay` (Voice overlay review)
 
-### 3. Voice overlay review (`Call_VoiceOverlay`)
+### 4. Voice overlay review (`Call_VoiceOverlay`)
 
 - Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
 - Skill: `voice-overlay-review`.
@@ -43,7 +51,7 @@ Judging changed PROSE: read what the mechanical checkers flagged, decide which f
   - «yes» → `Task_ReviewTranslation` (Review the translation)
   - «no» → `GW_Join`
 
-### 4. Review the translation (`Task_ReviewTranslation`)
+### 5. Review the translation (`Task_ReviewTranslation`)
 
 - Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
 - Skill: `translation-manager`.
@@ -56,7 +64,7 @@ Judging changed PROSE: read what the mechanical checkers flagged, decide which f
 - Nothing to do or decide: the paths meet here and the engine passes through.
 - next: → `Task_RecordFindings` (Record findings as advice)
 
-### 5. Record findings as advice (`Task_RecordFindings`)
+### 6. Record findings as advice (`Task_RecordFindings`)
 
 - Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
 - Skill: `content-feedback`.

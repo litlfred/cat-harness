@@ -77,7 +77,7 @@
     </bpmn:task>
 
     <bpmn:callActivity id="Call_IngestIntoKg" name="Ingest into&#10;declared KG" calledElement="Process_Ingestion">
-      <bpmn:documentation>Ingest retrieved CSL-JSON reference nodes (references/), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), reference datasets, and verification attestations into the instance's declared Knowledge Graph subgraphs.</bpmn:documentation>
+      <bpmn:documentation>Ingest retrieved CSL-JSON reference nodes (references/, each associated to its KG node kind), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), trusted-data-observatory datasets, empirical results extracted from papers, and verification attestations into the instance's declared Knowledge Graph subgraphs — overlaying additional extracted KG node kinds onto the same content source node (`library/&lt;slug&gt;/`) while keeping Dublin Core and bibliographic records intact.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="library-ingestion"/>
         <bootstrap.processes:skill ref="evidence-gathering-and-provenance"/>

@@ -4,9 +4,9 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_267 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_268 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
-**`skills/authoring/authoring-core/`** (16)
+**`skills/authoring/authoring-core/`** (17)
 
 | Skill | What it is for |
 |---|---|
@@ -17,6 +17,7 @@ _267 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`evidence-gathering-and-provenance`](skills/authoring/authoring-core/evidence-gathering-and-provenance.md) | Five-step research, scholarly retrieval, Knowledge Graph ingestion, relevancy assessment, and authoring-provenance workflow required of research and authoring agents: decompose topic areas and… |
 | [`evidence-review`](skills/authoring/authoring-core/evidence-review.md) | Evidence review as an instance of untainted verification — the separation of the appraising party from the drafting party, what recurring surveillance in a living guideline shares with a stale QA… |
 | [`md-authoring`](skills/authoring/authoring-core/md-authoring.md) | Markdown Authoring Conventions |
+| [`negative-voice-and-audience-review`](skills/authoring/authoring-core/negative-voice-and-audience-review.md) | Review narrative content blocks for negative-voice hygiene (zero agent-to-author, agent-to-editor, or agent-to-coder discussions), warn against agent audit updates in prose, verify author's voice… |
 | [`one-voice-style-guide`](skills/authoring/authoring-core/one-voice-style-guide.md) | Author voice profile and narrative style guide. |
 | [`online-sequence-and-knot-databases`](skills/authoring/authoring-core/online-sequence-and-knot-databases.md) | Mandatory online integer-sequence, knot/link-census, number-theory, and high-precision constant-recognition lookup protocol (OEIS JSON API, KnotInfo / LinkInfo / SnapPy / Regina, LMFDB, and >= 80… |
 | [`review-heatmap`](skills/authoring/authoring-core/review-heatmap.md) | The review page's heat map: a section-by-metric table that tells a reviewer of a large document where to look first. |

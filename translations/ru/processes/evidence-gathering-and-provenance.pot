@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: evidence-gathering-and-provenance\n"
-"POT-Creation-Date: 2026-11-28T16:12:16.376Z\n"
+"POT-Creation-Date: 2026-11-29T02:04:22.550Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: ru\n"
@@ -71,7 +71,7 @@ msgstr ""
 
 #: processes/content/evidence-gathering-and-provenance.bpmn:80
 #. Diagram element documentation
-msgid "Ingest retrieved CSL-JSON reference nodes (references/), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), reference datasets, and verification attestations into the instance's declared Knowledge Graph subgraphs."
+msgid "Ingest retrieved CSL-JSON reference nodes (references/, each associated to its KG node kind), open-access PDFs and sections (uploads/ to library/ via Process_Ingestion), trusted-data-observatory datasets, empirical results extracted from papers, and verification attestations into the instance's declared Knowledge Graph subgraphs — overlaying additional extracted KG node kinds onto the same content source node (`library/<slug>/`) while keeping Dublin Core and bibliographic records intact."
 msgstr ""
 
 #: processes/content/evidence-gathering-and-provenance.bpmn:35
