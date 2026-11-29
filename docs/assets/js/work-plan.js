@@ -1617,20 +1617,11 @@
           plan: beanDoc ? beanDoc.plan : undefined,
         };
 
-        // A search link that names ONE bean exactly is a request for that bean:
-        // go to its own page (its IRI) when it has one. Any other `?q=` lists
-        // its matches, and the list is brought into view, because it sits
-        // under the milestone frame and a reader who lands on an unchanged
-        // first screen reads "the link did nothing" (owner, 2026-11-29).
-        if (QUERY && beanDoc) {
-          for (var qi = 0; qi < beanDoc.items.length; qi++) {
-            var qb = beanDoc.items[qi];
-            if (qb.id === QUERY) {
-              if (qb.page) { window.location.replace(beanHref(qb)); return; }
-              break;
-            }
-          }
-        }
+        // A `?q=` lists its matches, and the list is brought into view: it sits
+        // under the milestone frame, and a reader who lands on an unchanged
+        // first screen reads "the link did nothing" (owner, 2026-11-29). A bean
+        // is addressed by its own IRI, `<board>/<id>/`, not by a search; old
+        // `?q=<id>` links are not redirected ("clean break ok").
         renderBoard(host);
         if (QUERY) {
           var res = host.querySelector(".fa-workplan-results");
