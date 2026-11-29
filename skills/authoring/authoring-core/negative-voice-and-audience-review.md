@@ -6,6 +6,7 @@ description: >
   in prose, verify author's voice calibrated to the reader audience set by the
   subject matter (e.g. physicist, mathematician, digital-health-technician), and
   check consistent KG-kind-bound empirical and trusted-data-observatory references.
+user_invocable: true
 allowed-tools: Read Edit Bash Grep Glob
 ---
 
