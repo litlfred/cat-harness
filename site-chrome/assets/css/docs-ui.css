@@ -9803,6 +9803,12 @@ a.fa-block-kind:hover, a.fa-block-kind:focus-visible { text-decoration: underlin
  * the icon to click. */
 html:has(.fa-nav-icons .fa-nav-folio) body > .fa-glass-handle { display: none !important; }
 
+/* ONE LANGUAGE PICKER (owner, 2026-11-29: "dont need local selector in paper
+ * if in top banner already"). A document page lists its versions in the body
+ * (`nav.fa-lang-switch`, folio-assistant-core's document-locales.ts); where
+ * the page's top bar carries the language picker, that list says the same
+ * thing twice, so it is hidden. A page with no bar picker keeps it. */
+:root:has(.fa-page-lang-toggle) .fa-lang-switch { display: none; }
 /* NO SIDEWAYS SCROLL — owner, 2026-11-29: *"lots of overhang on right, you
  * can scroll left right but shouldnt be able to"*. Measured on the qou
  * document at 1300px: the page was 1441px wide, every pixel of the overhang
