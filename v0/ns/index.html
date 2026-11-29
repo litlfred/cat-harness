@@ -878,6 +878,21 @@
       "layer": "harness"
     },
     {
+      "@id": "cat-harness:graphTypology/empirical-results",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "empirical-results",
+      "comment": "Structured empirical measurements, clinical endpoints, and benchmark values extracted from published papers (`folio-empirical-results/v1`), overlaid onto `library/<bib-slug>/` beside Dublin Core and `references/<bib-slug>` and addressed via `{{ <instance>.library.<bib-slug>.empirical.<slug> }}`.",
+      "prefLabel": "empirical-results",
+      "definition": "Structured empirical measurements, clinical endpoints, and benchmark values extracted from published papers (`folio-empirical-results/v1`), overlaid onto `library/<bib-slug>/` beside Dublin Core and `references/<bib-slug>` and addressed via `{{ <instance>.library.<bib-slug>.empirical.<slug> }}`.",
+      "notation": "cat-harness:graphTypology/empirical-results",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
       "@id": "cat-harness:graphTypology/external-schema",
       "@type": [
         "bootstrap:GraphTypology",
@@ -1193,6 +1208,21 @@
       "layer": "harness"
     },
     {
+      "@id": "cat-harness:graphTypology/observatory-datasets",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "observatory-datasets",
+      "comment": "General reference and indicator datasets ingested under the Trusted Data Observatory protocol (`folio-observatory-dataset/v1`), preserving Qualified Dublin Core and CSL-JSON provenance and addressable as exact string values via `{{ <instance>.library.<entry>.<slug> }}`.",
+      "prefLabel": "observatory-datasets",
+      "definition": "General reference and indicator datasets ingested under the Trusted Data Observatory protocol (`folio-observatory-dataset/v1`), preserving Qualified Dublin Core and CSL-JSON provenance and addressable as exact string values via `{{ <instance>.library.<entry>.<slug> }}`.",
+      "notation": "cat-harness:graphTypology/observatory-datasets",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
       "@id": "cat-harness:graphTypology/openapi",
       "@type": [
         "bootstrap:GraphTypology",
@@ -1383,6 +1413,21 @@
       "prefLabel": "software-library",
       "definition": "Outside libraries a layer imports or vendors -- one generated `software-library` node per library per layer, with the version and sha512 its `bun.lock` pins, its SPDX licence, its range, whether it is a dev dependency, the files that import it and the shim that types it. Shares its core with `tool-release`.",
       "notation": "cat-harness:graphTypology/software-library",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
+      "@id": "cat-harness:graphTypology/source-overlays",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "source-overlays",
+      "comment": "Multi-kind Knowledge Graph overlay manifests (`folio-source-overlays/v1`) binding additional extracted KG node kinds (`empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`) onto a single `library/<slug>/` content source node.",
+      "prefLabel": "source-overlays",
+      "definition": "Multi-kind Knowledge Graph overlay manifests (`folio-source-overlays/v1`) binding additional extracted KG node kinds (`empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`) onto a single `library/<slug>/` content source node.",
+      "notation": "cat-harness:graphTypology/source-overlays",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness"
@@ -4595,6 +4640,7 @@
 <li id="graphTypology/docs"><a href="graphTypology/docs/"><code>cat-harness:graphTypology/docs</code></a> docs — Documentation ABOUT the knowledge graph — how the harness works, what its directories hold, how a process runs. Rendered by the plain just-the-docs pipeline. Distinct from `folio`, which is content an author CREATES using the graph; the difference is the SUBJECT, not the format. An L1 library's catalogue is `library/`; a note about it is a `folio`; the page explaining how ingestion works is `docs`.</li>
 <li id="graphTypology/document-kinds"><a href="graphTypology/document-kinds/"><code>cat-harness:graphTypology/document-kinds</code></a> document-kinds — Document kinds — named structures of sections (fixed or semi-fixed) that a document authored with a harness follows, one `document-kind/1.0.0` JSON each, plus computed `document-kind-coverage/1.0.0` reports of how a subject realises one. Every kind and section names its sources; `computedFrom` names the declared graphs a section derives from.</li>
 <li id="graphTypology/editor-checkers"><a href="graphTypology/editor-checkers/"><code>cat-harness:graphTypology/editor-checkers</code></a> editor-checkers — The checks and editor settings a harness provides to the ✍ suggest editor, one node per content profile, each naming the code (`path.ts#Export`) the editor loads for that profile's blocks.</li>
+<li id="graphTypology/empirical-results"><a href="graphTypology/empirical-results/"><code>cat-harness:graphTypology/empirical-results</code></a> empirical-results — Structured empirical measurements, clinical endpoints, and benchmark values extracted from published papers (`folio-empirical-results/v1`), overlaid onto `library/&lt;bib-slug&gt;/` beside Dublin Core and `references/&lt;bib-slug&gt;` and addressed via `{{ &lt;instance&gt;.library.&lt;bib-slug&gt;.empirical.&lt;slug&gt; }}`.</li>
 <li id="graphTypology/external-schema"><a href="graphTypology/external-schema/"><code>cat-harness:graphTypology/external-schema</code></a> external-schema — The specifications this instance depends on — one record per specification, pinning the EDITION in use, with the operative terms derived from the corpus rather than hand-listed; and, beside a record, the pinned edition's own codes where something resolves against them.</li>
 <li id="graphTypology/fhir-artifact-index"><a href="graphTypology/fhir-artifact-index/"><code>cat-harness:graphTypology/fhir-artifact-index</code></a> fhir-artifact-index — The artefact index of a published FHIR Implementation Guide, reconstructed from its published output — every artefact by canonical URL and published representation, with the IG API's JSON Schema / JSON-LD sidecars as an overlay where the IG publishes them. No IG publishes such an index itself, so every field records which file it came out of.</li>
 <li id="graphTypology/fhir-core-definitions"><a href="graphTypology/fhir-core-definitions/"><code>cat-harness:graphTypology/fhir-core-definitions</code></a> fhir-core-definitions — The FHIR core specification's definitions for each stable release (R4 4.0.1, R4B 4.3.0, R5 5.0.0), with HL7's publication as the authority: resources, complex and primitive datatypes and the root types, one graph per release keyed by canonical URL (http://hl7.org/fhir/StructureDefinition/&lt;id&gt;). A pins node names HL7's own hl7.fhir.&lt;release&gt;.core package at its hl7.org URL, by sha1 and sha512; a manifest per release lists every definition with HL7's published URL for it, its kind, base and the sha256 of its bytes in HL7's package; a class model per release is the UML derived from that package, which HL7 publishes only as pictures, citing the definition and element of every class and attribute.</li>
@@ -4616,6 +4662,7 @@
 <li id="graphTypology/merge-reviews"><a href="graphTypology/merge-reviews/"><code>cat-harness:graphTypology/merge-reviews</code></a> merge-reviews — The adversarial review verdict on a pull request's head, one file per head sha.</li>
 <li id="graphTypology/methodology"><a href="graphTypology/methodology/"><code>cat-harness:graphTypology/methodology</code></a> methodology — Judgement methodologies, adopted whole and kept independent — parallel ways to reach a decision, selected by context.</li>
 <li id="graphTypology/notes"><a href="graphTypology/notes/"><code>cat-harness:graphTypology/notes</code></a> notes — A folio's derivation notes, scoping docs and ledgers as declared context, not rendered content.</li>
+<li id="graphTypology/observatory-datasets"><a href="graphTypology/observatory-datasets/"><code>cat-harness:graphTypology/observatory-datasets</code></a> observatory-datasets — General reference and indicator datasets ingested under the Trusted Data Observatory protocol (`folio-observatory-dataset/v1`), preserving Qualified Dublin Core and CSL-JSON provenance and addressable as exact string values via `{{ &lt;instance&gt;.library.&lt;entry&gt;.&lt;slug&gt; }}`.</li>
 <li id="graphTypology/openapi"><a href="graphTypology/openapi/"><code>cat-harness:graphTypology/openapi</code></a> openapi — OpenAPI 3 documents a layer holds, each verbatim beside a provenance node naming the repository, path and commit it was ingested from (cat-harness's `openapi` subgraph). Every operation in a document is a node of its own: a page and an IRI under the layer's docs.</li>
 <li id="graphTypology/pipeline-plugins"><a href="graphTypology/pipeline-plugins/"><code>cat-harness:graphTypology/pipeline-plugins</code></a> pipeline-plugins — The generic pipeline slots a harness fills, one node per slot naming the table of implementations; registered for a folio through its dependency tree.</li>
 <li id="graphTypology/policies"><a href="graphTypology/policies/"><code>cat-harness:graphTypology/policies</code></a> policies — W3C ODRL 2.2 policies: which Actor may do which action, scoped by Process, Task and Role constraints. Actions are the folio profile in skills/permissions/permissions.json.</li>
@@ -4629,6 +4676,7 @@
 <li id="graphTypology/session-survey"><a href="graphTypology/session-survey/"><code>cat-harness:graphTypology/session-survey</code></a> session-survey — Published surveys of a commit window — one JSON file each, carrying `&quot;$schema&quot;: &quot;folio-session-survey/v1&quot;` and the window's two edge commits, so a later session can compute what it is NOT covered for instead of re-deriving the whole range (bean `6ptx`).</li>
 <li id="graphTypology/sme-case-verdict"><a href="graphTypology/sme-case-verdict/"><code>cat-harness:graphTypology/sme-case-verdict</code></a> sme-case-verdict — SME review case/verdict pairs — one `sme-case-verdict/1.0.0` document per reviewed decision-support worked case or indicator-definition cohort, recording attributable human SME identity and review date (bean `vljz`).</li>
 <li id="graphTypology/software-library"><a href="graphTypology/software-library/"><code>cat-harness:graphTypology/software-library</code></a> software-library — Outside libraries a layer imports or vendors -- one generated `software-library` node per library per layer, with the version and sha512 its `bun.lock` pins, its SPDX licence, its range, whether it is a dev dependency, the files that import it and the shim that types it. Shares its core with `tool-release`.</li>
+<li id="graphTypology/source-overlays"><a href="graphTypology/source-overlays/"><code>cat-harness:graphTypology/source-overlays</code></a> source-overlays — Multi-kind Knowledge Graph overlay manifests (`folio-source-overlays/v1`) binding additional extracted KG node kinds (`empirical-results`, `observatory-datasets`, `extracted-statements`, `glossary`, `references`) onto a single `library/&lt;slug&gt;/` content source node.</li>
 <li id="graphTypology/subscribed-harnesses"><a href="graphTypology/subscribed-harnesses/"><code>cat-harness:graphTypology/subscribed-harnesses</code></a> subscribed-harnesses — The state directories of each harness instantiated from a KG subscription, one home per subscription and harness, kept apart from the read-only snapshots.</li>
 <li id="graphTypology/substrate-snapshot"><a href="graphTypology/substrate-snapshot/"><code>cat-harness:graphTypology/substrate-snapshot</code></a> substrate-snapshot — The root declaration of each Knowledge Graph this instance subscribes to, cached byte for byte at the pinned commit with its fixity, and what the substrate judgement found in it; and each chosen subgraph or asset materialised from it, with its fixity, provenance and gate answers.</li>
 <li id="graphTypology/sweep-marks"><a href="graphTypology/sweep-marks/"><code>cat-harness:graphTypology/sweep-marks</code></a> sweep-marks — When a sweep step last ran — one JSON per check, carrying `&quot;$schema&quot;: &quot;folio-sweep-mark/v1&quot;`, so a skipped `check:session-staleness` is visible after the terminal scrolls (bean `rq8s`).</li>
