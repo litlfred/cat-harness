@@ -25,6 +25,9 @@ voice:
 | `voice-emoji-content` | emoji as content outside tables | major |
 | `voice-first-person-work` | first-person work tone — "we'll add", "let me", "needs more work" | major |
 | `voice-editorializing` | "surprisingly", "it is worth noting that", "rather than merely …" | minor |
+| `voice-no-internal-discussion` | agent-to-author, agent-to-editor, or agent-to-coder internal meta-discussions in prose or titles | critical |
+| `voice-agent-audit-update` | agent audit-update narration in prose ("updated after audit", "reconciled against witness") — emits `warn` | minor |
+| `voice-subject-audience` | non-author self-referent or register mismatch against inherited subject-matter `audience` (`physicist`, `mathematician`, `digital-health-technician`, …) | major |
 
 They are **heuristics over phrase lists**. A match is a question, not a
 verdict; a reviewer entry on the same sidecar confirms or overrules it.
