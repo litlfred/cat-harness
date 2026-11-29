@@ -840,7 +840,7 @@
     "html.fa-bp .fa-hot+.fa-sec-actions>.ba-ic" + ON +
     // Its feedback link is the panel's content, not a second icon on the page.
     "html.fa-bp .fa-sec-actions>a{display:none}html.fa-bp .fa-block-panel .fa-sec-actions>a{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}" +
-    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean{width:20px;height:20px;border:0;background:none;font-size:13px;opacity:.35;filter:grayscale(1)}" +
+    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean{width:20px;height:20px;border:0;background:none;font-size:13px;opacity:.75;filter:none}" +
     "html.fa-bp .block-actions>.ba-trigger .ba-n{top:-4px;right:-6px;font-size:9px;padding:0 3px}" +
     "html.fa-bp .block-actions:hover>.ba-trigger,html.fa-bp .ba-trigger:focus-visible,html.fa-bp .ba-trigger[aria-expanded=true],html.fa-bp :not(.main-content,.fa-doc,main):hover>.block-actions>.ba-trigger,html.fa-bp p:has(+.fa-blk:hover)>.block-actions>.ba-trigger" + ON +
     // Owner, 2026-11-09: "anchor is only highlighted on the content block it
@@ -864,7 +864,15 @@
     // a tinted tile with an accent ring at all times, hovered or not.
     "html.fa-bp .block-actions>.ba-bookmark[aria-pressed=true]{opacity:1;filter:none;background:color-mix(in srgb,var(--link,#0b5cad) 24%,transparent);box-shadow:inset 0 0 0 1.5px var(--link,#0b5cad)}" +
     "html.fa-bp .block-actions>.ba-bookmark[aria-pressed=true]:hover{background:color-mix(in srgb,var(--link,#0b5cad) 34%,transparent)}" +
-    "html.fa-bp .main-content .anchor-heading svg{visibility:visible;opacity:.35;filter:grayscale(1)}" +
+    // Owner, 2026-11-29: "lost anchors on RHS" and "dont make the icons so
+    // opaqye whn not fovered". At .35 and in grey the 🔗 and 📣 all but
+    // vanished on the dark scheme's backdrop. At rest they are now in their
+    // own colour at .75, and full strength under the pointer as before.
+    "html.fa-bp .main-content .anchor-heading svg{visibility:visible;opacity:.75;filter:none}" +
+    // Pressing a 🔗 copies its address (owner, same day: "need to be able to
+    // copy ancor value"); the tile turns green for two seconds, as the
+    // panel's copy-link button does.
+    "html.fa-bp .main-content .anchor-heading.ba-copied{background:#2e7d32}html.fa-bp .main-content .anchor-heading.ba-copied svg{opacity:1;color:#fff}" +
     // Owner, 2026-11-10: "make RHS grill icons 50% bigger on laptop". From
     // laptop width up, the 🔗, 📣 and 🔖 are half again as big (20px -> 30px
     // tiles, 1rem -> 1.5rem link icon) and the right gutter widens to fit,
@@ -1247,6 +1255,24 @@
     if (hot) hot.classList.remove("fa-hot");
     hot = h;
     if (hot) hot.classList.add("fa-hot");
+  });
+  // Named on first approach, so a lazily filled page's 🔗 is named too.
+  document.addEventListener("pointerover", (e) => {
+    const a = e.target.closest && e.target.closest(".main-content a.anchor-heading");
+    if (a && !a.title) a.title = "Copy link to this section";
+  });
+  // A heading's 🔗 still jumps to its section, and now also puts the full
+  // address on the clipboard. Its title says which happened.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest(".main-content a.anchor-heading[href^='#']");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const url = location.href.replace(/#.*$/, "") + a.getAttribute("href");
+    const done = (t) => {
+      a.title = t;
+      a.classList.add("ba-copied");
+      setTimeout(() => { a.classList.remove("ba-copied"); a.title = "Copy link to this section"; }, 2000);
+    };
+    try { navigator.clipboard.writeText(url).then(() => done("Link copied"), () => done(url)); } catch { done(url); }
   });
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest(".ba-ic");
