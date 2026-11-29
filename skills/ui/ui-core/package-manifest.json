@@ -5,6 +5,7 @@
   "skills": [
     "archimate-models",
     "auto-docs",
+    "before-after-preview",
     "board-diagram-interchange",
     "board-windows",
     "docs-generation",
@@ -22,6 +23,7 @@
     "staging-review",
     "theme-ui-review",
     "ui-accessibility",
+    "visual-diff",
     "web-apps",
     "wireframe-design-review",
     "wireframe-viewport-check"

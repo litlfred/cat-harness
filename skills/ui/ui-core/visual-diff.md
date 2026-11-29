@@ -13,7 +13,7 @@ allowed-tools: Read Grep Glob Bash
 
 # Visual diff — see a figure change
 
-> Skill id: `visual-diff` · Package: `sdlc-core`
+> Skill id: `visual-diff` · Package: `ui-core`
 
 For a figure, a diagram, a table, an equation or a simulator, the change a
 reviewer must judge is how the block LOOKS. The Markdown or SVG diff of a
