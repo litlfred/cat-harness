@@ -48,6 +48,7 @@ non-destructive move (`scrapped`, with reasons) is always available.
 | `bean-close` | `bean-coordination` §"When you cannot re-derive it yourself" — the `ready-to-close` batch | yes |
 | `deletion` | [`deletion-requires-confirmation`](deletion-requires-confirmation.md) — report and wait | yes, **per artefact class**, never blanket |
 | `swarm-spawn` | `swarm-management` — asked every time, per swarm | yes, with the agent count and model level named in the quote |
+| `pr-open` | `Close_OutcomePR` in `bean-close` (opt-in `cat-harness.sdlc`) — an author whose `prOpening` is `confirm`, or a repository rule, asks before a PR is opened | yes; the scope names the repositories |
 | `process-reentry` | [`process-state`](../../process/workflow/process-state.md) — confirm before re-entering | yes |
 | `issue-close` | `issue-working` — an agent never closes an issue on its own say-so | yes; the waiver names the issues |
 | *agent permission grants* | [`agent-permissions`](agent-permissions.md) — a person grants what a coding agent may do | **no — never self-granted, and granted per permission** |
