@@ -141,6 +141,20 @@ violation. Common breakages:
     `digital-health-technician`, `clinical-practitioner`,
     `scientific-visualization-user`) and must maintain that audience's domain
     register in the author's voice.
+15. **Superseded internal drafts and earlier failures of the current work (`voice-no-internal-revision-history`)** —
+    published prose is written in the timeless present about the **current**
+    construction and its **current** live properties (including live open
+    limitations of the current construction). Narrating deprecated internal
+    prototypes, abandoned approximations, or earlier failures of *the current
+    work* inside `.md` prose or summary blocks (e.g. *"improving on an earlier
+    one-dimensional model that missed by 69%"*, *"replaces an earlier
+    two-parameter prototype"*, *"the older relation in this work"*, *"an earlier
+    draft assumed …"*) is a One-Voice failure; move self-revision history to
+    `authorNotes`, commit messages, or audit logs. **External literature is
+    distinct:** contrasting the live construction with *external* published
+    models or historical failures in the literature is permitted in `remark`
+    blocks or literature-comparison prose when accompanied by an explicit
+    citation to the external source.
 
 ## When to use
 
@@ -186,6 +200,11 @@ grep -rEni \
   "structural argument|\bmorally\b|essentially (the |a |zero|complete)|heuristically (replaced|exploitable|the)|simplification for exposition|simplifies (the )?exposition|for context|by way of background|broadly speaking|loosely speaking|in some sense|conceptually analogous|amount(s|ed) to|(reformulated|reformulation) as" \
   "$CONTENT" --include="*.md"
 
+# Superseded internal drafts / earlier failures of the current work (criterion 15)
+grep -rEni \
+  "improving on an earlier|replaces an earlier|earlier (draft|version|prototype|ansatz|approximation|chain|model)|older (relation|formula|version|ansatz) in this" \
+  "$CONTENT" --include="*.md"
+
 # Section / subsection / chapter TITLE coherence (chapter-scoped —
 # runs on chapter manifests, not blocks): auto-split " : <tag>"
 # artifacts, trailing colons, over-long / compound titles. Hard
@@ -208,6 +227,7 @@ bun run pipeline/qa-section-title-audit.ts
 | **I. Audit-doc reference in content** | `docs/audits/...`, `[audit](../../../docs/audits/...)`, `per audit`, `see audit doc` | **Remove.** Published content must NOT reference internal audit documents. If the audit contains a result needed in the content, promote the result to a content block and cite that block instead. Empirical observations belong in audit docs only, never in published `.md` blocks. |
 | **J. Empirical fit in scholarly prose** | "within X% of [reference value]", "matches to Y ppm", "≈ Z (close to...)", "near-match", "numerical observation" | **Remove from published content.** Empirical comparisons are audit-doc material. Published content states the derived result; the audit doc records how well it matches experiment, unless the content type defines a formal precision-statement exception. |
 | **K. Title coherence** | section/subsection title ending in `" : vs"` / `" : generation"` / `" : characterisation"` / `" : comparison"`; a comma-list title of 3+ concepts; a title meaningless without its chapter | **Rewrite from the section's story** — read the section's intro block, make it short + coherent against its responsible parent (project→chapter→section→subsection) and distinct from the sibling. Surfaced by `qa-section-title-audit.ts`; conventions in `one-voice-style-guide` §Title Conventions. |
+| **L. Superseded internal draft / failure history** | `"improving on an earlier one-dimensional model that missed by 69%"`, `"replaces an earlier prototype"`, `"the older relation in this work"` | **Strip from `.md` prose and move to `authorNotes` / audit log.** Published prose states only the current construction and its current live properties or open limitations. **Keep (with citation) ONLY when contrasting an external published work** in a `remark` block or literature comparison. |
 
 ### 3. Apply mechanical fixes
 
@@ -226,6 +246,10 @@ These are safe to do without author approval:
   text → push as `{ kind, date?, body }` entry on the block's `.ts`
   manifest; remove blockquote from `.md`). Skip structural
   statement banners defined by the content type.
+- Strip Category L self-revision / superseded-draft failure clauses from
+  `.md` prose (preserve the live claim; move internal draft history to
+  `authorNotes` if worth keeping; leave cited external literature
+  comparisons in `remark` blocks untouched).
 
 ### 4. Kick back to author for items where:
 

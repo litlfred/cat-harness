@@ -87,9 +87,31 @@ prose**, so consult the content type's exposition standard before applying
 | **Person** | First-person plural ("we") | "the author shows", "one can see", "it is shown" |
 | **Referent** | the project's chosen self-referent (e.g. "this paper") | inconsistent self-reference |
 | **Tense** | Present ("we define", "the theorem states") | Past ("we defined", "the theorem stated") |
+| **Timeless present (no self-revision history)** | State only the current construction and its current live properties (external published literature may be contrasted in remarks with explicit citation) | "improving on an earlier model that missed by 69%", "replaces an earlier prototype", "the older relation in this work" |
 | **Tone** | Direct, declarative, no editorializing | "surprisingly", "remarkably", "interestingly" |
 | **Voice** | Active for new definitions; passive for established terms | mixing active/passive for the same concept |
 | **Reader address** | Never address the reader directly | "you can verify", "the reader will note" |
+
+### Timeless Present — Never Narrate Older/Superseded Failures of the Current Work (External Literature Distinct)
+
+Published prose describes **the work as it stands now**, never the history of
+how earlier drafts of the same repository got it wrong:
+
+- **Forbidden (One-Voice failure):** Narrating deprecated internal prototypes,
+  abandoned approximations, or earlier failures of *the current document* inside
+  `.md` prose or summary blocks (for example, *"reproduces the target to
+  $4.8\%$, improving on an earlier one-dimensional model that missed by
+  $69\%$"*, *"replaces an earlier two-parameter prototype"*, *"the older
+  relation in this specification"*, or *"an earlier draft assumed …"*). Readers
+  care about the current construction and its current live accuracy or open
+  limitations—never the authors' discarded drafts. Record internal revision
+  history exclusively in block metadata (`authorNotes`), commit messages, or
+  audit logs.
+- **Permitted (External literature contrast in remarks):** Contrasting the live
+  construction with **external** published models, prior standards, or
+  historical failures in the external literature is legitimate scholarly context
+  and belongs in `remark` blocks or literature-comparison prose with an explicit
+  citation to the external source.
 
 ## Title Conventions (chapter / section / subsection)
 
@@ -179,6 +201,9 @@ Before committing any `.md` content, verify:
 8. [ ] **Cross-chapter**: terms introduced earlier are referenced, not
        re-defined
 9. [ ] **Chapter voice**: content matches the chapter context snippet
+10. [ ] **Timeless present**: zero narration of superseded internal drafts,
+        abandoned prototypes, or earlier failures of the current work (external
+        literature contrasts are cited in remarks)
 
 ## Procedure
 
