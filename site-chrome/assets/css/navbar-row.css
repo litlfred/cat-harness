@@ -270,3 +270,23 @@ html[dir="rtl"] .fa-nav-pin[aria-pressed="true"] svg { transform: none; }
     inset-inline-start: calc(var(--fa-nav-collapsed, 3.5rem) + 8px);
   }
 }
+
+/* SHUT, THE TRAY IS ONE ICON: THE PIN [>] — owner, 2026-12-01, on the qou
+ * paper: *"when navbar is closed i only want [>] not the other icons, so only
+ * one icon in lowe left (on LTR langagues)"*. At rest the strip is one icon
+ * wide, so the row stacked every slot into a column of five (pin, QR, scheme,
+ * folio, harnesses). Shut, only the pin stays; the rest come back the moment
+ * the bar opens, by hover, by focus, by the checkbox or by the pin. On an RTL
+ * page the bar is docked right and the pin is mirrored, so the one icon is in
+ * the lower right. Two shut states, as above: the narrow rail at rest, and the
+ * wide rail pinned closed. */
+@media (max-width: 1063.98px) {
+  nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons > :not(.fa-nav-pin) {
+    display: none;
+  }
+}
+@media (min-width: 1064px) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons > :not(.fa-nav-pin) {
+    display: none;
+  }
+}
