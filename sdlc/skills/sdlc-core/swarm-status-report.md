@@ -52,9 +52,10 @@ earlier report, or from a work item's title.
 | Open PRs, draft or ready, labels, head SHA | the forge API for each repository in scope |
 | Default branch head and what merged since the last report | `git fetch` of the default branch; the merged PR list for the window |
 | Merge guard and validator state | the guard's own output on the default branch (counts, not adjectives) |
-| Host resources | CPU load, resident and swap/compressed memory, free disk on `/` |
+| Host resources | CPU load, resident and swap/compressed memory, free disk on `/`, for a host the swarm shares. When workers run in separate hosted sessions, there is no shared host: write `not applicable: hosted sessions` rather than measuring the reporting session's own container |
 | Threads or sessions and their stage | the coordinator's thread list; each thread's latest message |
 | Work items and milestones | the mounted work-plan store (`beans list --json`), read on the store's branch, not a stale copy |
+| Accuracy position | the project's declared scorecard on the default branch (for example an `ACCURACY.md` file or a status witness); the report names the file it read |
 | Measured results | the witness, probe output or PR body that produced the number, with its before value |
 
 If a source cannot be read, say so in the row (`not measured: <reason>`). An
@@ -98,6 +99,7 @@ measurement is never presented as derived.
 
 **Accuracy position.** Columns `Item | State`. One row per tracked target:
 its current value and error, and whether it is derived, conditional or open.
+Read from the project's declared scorecard, and name that file under the table.
 
 **Work items and milestones.** One line of counts per open milestone or epic
 (done / active / queued). Flag any count that was not refreshed this reading
