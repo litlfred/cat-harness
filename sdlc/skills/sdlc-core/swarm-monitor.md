@@ -123,6 +123,8 @@ Never emit bare worker tags (`W2`, `worker-3`), bare pull-request numbers or ran
 
 ### Rule 2 — Standardized Two-Table Swarm Status Report (Mandatory for both `on-demand` and `periodic` reports)
 
+For the fuller read-only snapshot any session can run (needs-you, working lanes, measured results, accuracy position, stalled PRs, every work item linked to its source), use [`swarm-status-report`](swarm-status-report.md); its tables carry the same facts as the two below.
+
 Every human-facing Swarm Status Report MUST present **Table 1** and **Table 2** (followed by brief plain-prose track highlights where helpful), in this exact order:
 
 #### Table 1 — Live Repository Queue Scoreboard (`PRs | Work Items (beans) | Issues`)

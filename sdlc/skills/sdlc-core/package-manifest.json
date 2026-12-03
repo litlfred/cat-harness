@@ -61,6 +61,7 @@
     "stalled-agent-triage",
     "swarm-management",
     "swarm-monitor",
+    "swarm-status-report",
     "test-data-sets",
     "test-engineer",
     "test-plan-execution",
