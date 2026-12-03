@@ -290,3 +290,22 @@ html[dir="rtl"] .fa-nav-pin[aria-pressed="true"] svg { transform: none; }
     display: none;
   }
 }
+
+/* SHUT, THE DOCUMENT INDEX IS ITS ICON ALONE — owner, 2026-12-01, on the qou
+ * paper: *"lHS navbar collasped has invsibible chatpers. need to condense
+ * inset"*. Shut, a group's rows ("On this page": Vol 0, Vol 1, …) kept their
+ * height with their labels hidden, so a band of near-empty rows sat between
+ * the group's § and the next icon. Shut, only the group's own icon (its
+ * summary) stays; the rows come back the moment the bar opens. Same two shut
+ * states as the tray rule above. Option (a) of qou bean qou-bfrr; the owner's
+ * choice among (a) this, (b) a zero-width rail and (c) as it was is pending. */
+@media (max-width: 1063.98px) {
+  nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-graphs .fa-nav-group > :not(summary) {
+    display: none;
+  }
+}
+@media (min-width: 1064px) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:not(:hover):not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-graphs .fa-nav-group > :not(summary) {
+    display: none;
+  }
+}
