@@ -11,6 +11,14 @@ input: schemas/skills/propose-and-cull/input.schema.json
 output: schemas/skills/propose-and-cull/output.schema.json
 uses-methodology:
   - propose-then-cull
+satisfies:
+  - "req:propose-and-cull#declared-culls"
+  - "req:propose-and-cull#producer-is-not-the-checker"
+  - "req:propose-and-cull#outcome-is-computed-or-declared"
+  - "req:propose-and-cull#no-vacuous-pass"
+  - "req:propose-and-cull#blind-round-trip"
+  - "req:propose-and-cull#mechanical-qa-everywhere"
+  - "req:propose-and-cull#bounded-repair"
 ---
 
 # Propose and cull
@@ -55,6 +63,26 @@ that the outcome is read off a record rather than asserted.
 `warn` sets none of them: it is reported and never conditioned on. `n/a` on a
 required cull is a pass only when the criterion's own applicability rule says
 it does not apply; otherwise record `could-not-decide`.
+
+## Which culls every step declares
+
+Two culls apply to every step that keeps something an agent wrote
+([`req:propose-and-cull`](../../requirements/propose-and-cull.json)):
+
+- **A blind round trip**
+  ([`blind-round-trip.bpmn`](../../../processes/process/blind-round-trip.bpmn)).
+  A party that did not write the content reconstructs it from the content
+  alone, and another compares that with the intent. The content kind selects
+  how ([`round-trip-method.dmn`](../../../processes/process/decisions/round-trip-method.dmn)):
+  translation is back-translated, code is restated as behaviour, narrative as
+  claims. Declare it with kind `independent-check`.
+- **The mechanical QA**, the same set at every boundary: the agent author
+  before committing, a human author before committing, and again at merge and
+  at publish, all through [`platform-gates`](platform-gates.md). Declare each
+  with kind `script`, `gate` or `ratchet`.
+
+The rest are context: the criteria of the content being written and of the
+process being run.
 
 ## Choosing the skill
 
