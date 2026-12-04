@@ -7,6 +7,8 @@ description: >
   tenant, not the only one.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Adopting an upstream version bump

@@ -9,6 +9,8 @@ consulted: true
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
   - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Swarm management

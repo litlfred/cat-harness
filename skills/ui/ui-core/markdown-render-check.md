@@ -1,5 +1,7 @@
 ---
 name: markdown-render-check
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Markdown Render Check

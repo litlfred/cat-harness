@@ -5,6 +5,8 @@ description: >
   flat-file issue tracker, data under `beans/`). Operational usage lives in
   todo-manager.md / session-intent.md; this file is the canonical copy of the
   coordinator logic that downstream repositories sync from.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Bean Coordination

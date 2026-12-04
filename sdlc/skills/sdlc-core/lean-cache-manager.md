@@ -9,6 +9,8 @@ description: >
   on this", "the restore missed", "bump Lean / Mathlib", "contribute the
   oleans", and whenever a merge request names a `.lean` file.
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Lean cache manager — a sub-lane of the merge manager

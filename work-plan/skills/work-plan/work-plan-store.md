@@ -7,6 +7,8 @@ description: >
   keep ids unique and links whole, keep status and type to their closed lists,
   lose nothing to concurrent writers, and answer a work item's history. A
   mechanical Actor plays this Role through whichever Tool the deployment names.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # The work plan's contract

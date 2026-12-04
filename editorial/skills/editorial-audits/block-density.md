@@ -7,6 +7,8 @@ description: >
   `table` block.  Child blocks from a split may belong in different
   chapters than the parent.
 allowed-tools: Read Grep Glob Bash Agent
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Block Density — Topic Coherence and Table Extraction Skill

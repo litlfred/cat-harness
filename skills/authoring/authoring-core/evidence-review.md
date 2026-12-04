@@ -5,6 +5,8 @@ description: >-
   the appraising party from the drafting party, what recurring surveillance in
   a living guideline shares with a stale QA verdict, and which of guideline
   methodology's rules are fenced rather than shipped.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Evidence review — the same rule, a second instance

@@ -11,6 +11,8 @@ description: >
 consulted: true
 graph-typologies:
   - glossary
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Term disagreement — the extractor and the terminology disagree

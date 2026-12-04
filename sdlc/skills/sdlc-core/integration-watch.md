@@ -10,6 +10,8 @@ description: >
   arguments, dispatches the named watchers in parallel (each gets
   its own Monitor, queue, ledger, and PR-subscription set).
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # /integration-watch — dispatcher for the integration watchers

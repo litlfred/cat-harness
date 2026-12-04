@@ -5,6 +5,8 @@ description: >
   two edges that decide what must re-run, why a step declares GRAPH TYPOLOGIES
   rather than paths, and the rule that could-not-determine always re-renders
   rather than serving a stale page.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Incremental render — the cache is easy, the cascade is the work

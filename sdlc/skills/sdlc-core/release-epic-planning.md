@@ -5,6 +5,8 @@ description: >
   story/task decomposition, release readiness tracking, and the
   relationship between epics and GitHub milestones. Applies to code
   releases, paper publications, and project milestones.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Release epic planning

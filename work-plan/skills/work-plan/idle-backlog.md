@@ -5,6 +5,8 @@ description: >-
   script, a CI run, a background agent), pull the applicable backlog in priority
   order and work non-conflicting items instead of stalling. Use whenever blocked on an async
   wait with no substantive output to produce.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # idle-backlog

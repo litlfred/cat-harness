@@ -7,6 +7,8 @@ description: >
   done. Read before opening a PR, before rewriting its body, and whenever the
   PR's scope changes.
 allowed-tools: Read Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # pr-description — a PR body a first-time reader can follow

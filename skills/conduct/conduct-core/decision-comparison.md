@@ -5,6 +5,8 @@ description: >
   its pro, its con, what it changes downstream, and how reversible it is — in
   the prose that precedes the question, never inside the option labels. Required
   whenever a choice is handed to a person.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # The comparison goes BEFORE the question, not inside the options
@@ -74,6 +76,12 @@ explained.** A label names the option and, at most, restates its headline. A
 reader who has read the preamble should be able to choose from the labels alone;
 a reader who has not should find nothing new hiding in them. If the labels are
 where the information is, the comparison was never made.
+
+## How many rows and columns
+
+A comparison is something a reader holds at once, so it obeys the same
+capacity as the options: 3 to 5 rows, and columns grouped when there are more
+than about five. Evidence: [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
 
 ## When this does not apply
 

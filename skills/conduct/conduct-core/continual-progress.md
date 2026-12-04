@@ -4,6 +4,8 @@ description: Make in-flight work trackable by others in real time — open a PR 
 user_invocable: true
 satisfies:
   - "req:agent-workflow#never-self-merge"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # /continual-progress — trackable, always-PR'd, continually-committed work

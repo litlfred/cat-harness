@@ -11,6 +11,8 @@ description: >
 graph-typologies:
   - test-plan
   - test-report
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Running a test plan — from a request to a signed certification

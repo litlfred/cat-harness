@@ -1,5 +1,7 @@
 ---
 name: scientific-accuracy
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Scientific Accuracy Skill

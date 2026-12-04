@@ -6,6 +6,8 @@ description: >
   adopting a new one, and before writing a house method instead of adopting one.
 graph-typologies:
   - methodology
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Adopting a methodology, and choosing between them

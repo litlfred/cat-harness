@@ -5,6 +5,8 @@ description: >
   they came from — I/O equivalence in both directions. Read before shipping a
   projected server, and when a tool call fails with an argument the schema
   said was fine.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # MCP contract — the projected service must match what it was projected from

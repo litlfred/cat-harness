@@ -14,6 +14,8 @@ description: >
   another agent advanced `main`, PRs, or `beans`.
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Stalled-agent triage and bidirectional relay re-entry

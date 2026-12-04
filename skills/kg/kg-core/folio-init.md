@@ -9,6 +9,8 @@ adapters: [document, paper, dak]
 profiles: [document, paper]
 tested-by:
   - schemas/kg-affordances.test.ts
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Instantiate a folio — `folio-init`

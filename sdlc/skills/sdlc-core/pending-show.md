@@ -2,6 +2,8 @@
 name: pending-show
 description: Show the current session's pending work — work items list + ledger intent. Read-only.
 user_invocable: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # /pending-show — what is this session working on?

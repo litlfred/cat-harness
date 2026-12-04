@@ -8,6 +8,8 @@ description: >
   on a personal account, the recommended mechanism.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Secrets — the person handles the value, the agent handles everything else

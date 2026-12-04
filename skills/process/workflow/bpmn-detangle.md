@@ -9,6 +9,8 @@ adapters: [document, paper, dak]
 profiles: [document, paper]
 graph-typologies:
   - processes
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # bpmn-detangle

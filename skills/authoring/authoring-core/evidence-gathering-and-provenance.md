@@ -12,6 +12,8 @@ description: >-
 user_invocable: true
 satisfies:
   - "req:content-lifecycle#evidence-gathering-and-authoring-provenance"
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Evidence gathering, Knowledge Graph ingestion, and authoring provenance

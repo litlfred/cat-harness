@@ -9,6 +9,8 @@ description: >
   whitespace control, escaping, and regenerate-then-commit with the `--check`
   gate. Read it before adding or changing any `.liquid` file or anything under
   `docs/_includes/`.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Liquid templates — layout only, every fact from the graph

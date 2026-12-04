@@ -12,6 +12,8 @@ description: >-
   rendered change, at the HCI validation gate, and whenever a reviewer asks
   "what did it look like before".
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /before-after-preview — show the reviewer the change, not a description of it
@@ -26,6 +28,9 @@ wrote the change cannot either. This skill is about **what goes to the
 reviewer**: a before/after preview that is a fair comparison, carries a number,
 and can be read without opening anything else. It covers every content type
 this platform renders.
+
+The steps, as a process any other process can call:
+[`before-after-preview.bpmn`](../../processes/before-after-preview.bpmn).
 
 ## How this sits beside its neighbours
 
@@ -211,6 +216,14 @@ A preview that looks complete but hides an unchecked axis is a false green.
   without alt text cannot be used by a reviewer with a screen reader.
 - **Label each pair in words**, not only with position or colour:
   "Before" and "After", then viewport and scheme.
+- **Keep every explanation out of the picture.** Each image shows only the
+  rendered page: no arrows, boxes, highlights, labels or notes drawn on it,
+  and before and after are separate images, never one composite. The label,
+  the alt text, the count and what to look for go beside the image. A note
+  drawn on a picture changes what it shows, so it is no longer the before or
+  the after (owner, 2026-12-04: "mixing mockup explanations in the mockup ---
+  horrible practice ... just separate before and after with explanations
+  attached").
 - **Committed evidence:** do not commit screenshots to the repository. The
   page and the PR are the record. `visual-diff`'s pictures are built by CI and
   are not committed either.

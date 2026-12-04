@@ -15,6 +15,8 @@ user_invocable: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, ScheduleWakeup, ToolSearch, AskUserQuestion
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Supervising active swarms, maintaining cold-start handover continuity, and translating worker state for humans

@@ -8,6 +8,8 @@ description: >
   too dense. Produces actionable reorganisation suggestions and can implement
   approved moves.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: schemas/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Content Graph — Editorial Organisation Skill

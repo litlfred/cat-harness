@@ -7,6 +7,8 @@ description: >
   rendering built client-side owes a reader — there is no no-JavaScript floor
   here, and the two gates that look like one are narrower than their names.
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # All UI must follow accessibility guidelines
@@ -103,6 +105,12 @@ axe cannot see a shape with a click handler (a bare `<circle>`, no role, no
 stops being a picture the moment it becomes a set of controls, and turning one
 into controls is exactly where reading misses what axe catches. Neither half
 replaces the other. Run both.
+
+## Cognitive load is part of the standard
+
+WCAG 3 and W3C COGA treat cognitive load as accessibility. Group what a reader
+must compare into 3 to 5 chunks, and keep it visible together:
+[`chunk-capacity`](chunk-capacity.md), which also says how to check it.
 
 ## Traps
 

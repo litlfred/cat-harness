@@ -9,6 +9,8 @@ allowed-tools: Read Grep Glob AskUserQuestion
 consulted: true
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Turn reporting — say which bean you are on, every turn

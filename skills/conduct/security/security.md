@@ -6,6 +6,8 @@ description: >
   never repair. Read this before adding a check, so the answer that already
   exists is reused rather than rebuilt in a fourth place.
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Security — one question, asked at every boundary

@@ -2,6 +2,8 @@
 name: delivery-summary
 description: Post-delivery summary with server restart command and viewer links
 user_invocable: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Delivery Summary

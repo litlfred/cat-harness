@@ -7,6 +7,8 @@ description: >
   without re-deriving anything. Use it when you are told a stall is likely, at
   the end of every long arc, before a risky or long-running step, and whenever
   a steward asks for one. Its reader is `stalled-agent-triage`.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Handover report
