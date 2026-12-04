@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/cat-harness/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/cat-harness/v0/"
     }
   ],
   "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/cat-harness/source/rosenholtz-2005-feature-congestion",
@@ -24,7 +24,6 @@
     "doc_id": "rosenholtz-2005-feature-congestion",
     "title_source": "referenced",
     "title_from": "referenced.json identity.title",
-    "source_url": "https://dl.acm.org/doi/10.1145/1054972.1055078",
-    "disposition": "referenced source — recorded, text withheld by licence"
+    "disposition": "referenced source — an external publication, nothing copied"
   }
 }
