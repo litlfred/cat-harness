@@ -305,7 +305,7 @@ declared (`scripts/index-render.ts`).*
 
 <!-- skills:index:begin -->
 
-_269 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_272 skills in 22 directories. The full list, with what each skill is for, is in [`SKILLS.md`](SKILLS.md): here it would take this file past 32 KiB, the most of an `AGENTS.md` some agents read. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 | Directory | Skills |
 |---|---|
@@ -314,15 +314,15 @@ _269 skills in 22 directories. The full list, with what each skill is for, is in
 | [`skills/conduct/conduct-core/`](skills/conduct/conduct-core/) | 21 |
 | [`skills/conduct/security/`](skills/conduct/security/) | 4 |
 | [`skills/kg/graph-management/`](skills/kg/graph-management/) | 7 |
-| [`skills/kg/kg-core/`](skills/kg/kg-core/) | 29 |
+| [`skills/kg/kg-core/`](skills/kg/kg-core/) | 30 |
 | [`skills/kg/kg-navigation/`](skills/kg/kg-navigation/) | 1 |
 | [`skills/process/crdm/`](skills/process/crdm/) | 7 |
-| [`skills/process/process-core/`](skills/process/process-core/) | 14 |
+| [`skills/process/process-core/`](skills/process/process-core/) | 15 |
 | [`skills/process/raci/`](skills/process/raci/) | 1 |
 | [`skills/process/workflow/`](skills/process/workflow/) | 11 |
 | [`skills/tools/folio-core/`](skills/tools/folio-core/) | 7 |
 | [`skills/ui/theming/`](skills/ui/theming/) | 3 |
-| [`skills/ui/ui-core/`](skills/ui/ui-core/) | 22 |
+| [`skills/ui/ui-core/`](skills/ui/ui-core/) | 23 |
 | [`library/skills/large-datasets/`](library/skills/large-datasets/) | 5 |
 | [`library/skills/library-core/`](library/skills/library-core/) | 14 |
 | `sdlc/skills/sdlc-core/` (opt-in `cat-harness.sdlc`) | 66 |

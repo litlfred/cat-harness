@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_269 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_272 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (17)
 
@@ -86,7 +86,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`nquads-distribution`](skills/kg/graph-management/nquads-distribution.md) | How to compile, partition by named subgraphs, and distribute W3C N-Quads datasets beside pre-compiled SPARQL 1.1 named queries for static edge and client-side querying. |
 | [`sub-kg-lifecycle`](skills/kg/graph-management/sub-kg-lifecycle.md) | A sub-KG is a knowledge graph staged as a directory inside a harnessed repository, declared as its own layer, that may later leave for a repository of its own. |
 
-**`skills/kg/kg-core/`** (29)
+**`skills/kg/kg-core/`** (30)
 
 | Skill | What it is for |
 |---|---|
@@ -95,6 +95,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`audit-coverage`](skills/kg/kg-core/audit-coverage.md) | Which audits reach which KIND of node, measured rather than inferred. |
 | [`code-node-review`](skills/kg/kg-core/code-node-review.md) | Review the knowledge graph's CODE nodes — Tool definitions in the `tools` graph and schema definition nodes under `schemas/` — for the joins a reader cannot see: that a node declares what it is,… |
 | [`content-context-and-state-graphs`](skills/kg/kg-core/content-context-and-state-graphs.md) | Every declared graph is the subject a process produces, static context it reads, or live state it writes. |
+| [`content-overlay`](skills/kg/kg-core/content-overlay.md) | Harness or ingest content that already exists — a repository, a formal library, a dataset, a standard — by OVERLAYING knowledge-graph information on it, never by editing it. |
 | [`corpus-grep`](skills/kg/kg-core/corpus-grep.md) | Pre-declaration corpus check. |
 | [`data-modelling`](skills/kg/kg-core/data-modelling.md) | Build a data model: identify the entities a body of work is actually about, the relations between them, and the cardinalities — then declare it where the tools can read it. |
 | [`directory-conventions`](skills/kg/kg-core/directory-conventions.md) | Directory conventions — what a layer declares it scans |
@@ -138,7 +139,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`crdm-requirements-template`](skills/process/crdm/crdm-requirements-template.md) | Guide and template for CRDM Phase 3 — Requirements Definition. |
 | [`crdm-requirements-workflow`](skills/process/crdm/crdm-requirements-workflow.md) | CRDM requirements workflow |
 
-**`skills/process/process-core/`** (14)
+**`skills/process/process-core/`** (15)
 
 | Skill | What it is for |
 |---|---|
@@ -150,6 +151,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`git-friendly-churn`](skills/process/process-core/git-friendly-churn.md) | Write files that git keeps many versions of (caches, published sites, generated indexes) so each new version costs a small delta, not a whole copy. |
 | [`methodology-adoption`](skills/process/process-core/methodology-adoption.md) | How a named external methodology enters the knowledge graph, and how an agent picks which one applies. |
 | [`platform-gates`](skills/process/process-core/platform-gates.md) | `bun test` passing is not the gates passing. |
+| [`propose-and-cull`](skills/process/process-core/propose-and-cull.md) | Run one step as propose-then-cull: declare the skill and the culls before proposing, propose in the skill's output shape, record one verdict per cull from someone other than the producer, and let… |
 | [`role-model`](skills/process/process-core/role-model.md) | Actors, roles and skills — who performs a BPMN task, under which swimlane, with which skills. |
 | [`swimlane-glossary`](skills/process/process-core/swimlane-glossary.md) | Swimlane Glossary Skill |
 | [`swot-analysis`](skills/process/process-core/swot-analysis.md) | Running a SWOT situation analysis — the activities of `swot-analysis.bpmn`, what each step must produce, and the one thing the technique must never be used for. |
@@ -199,7 +201,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`theme-art-intake`](skills/ui/theming/theme-art-intake.md) | Accept or refuse a set of three theme/avatar layouts arriving through document ingestion, with a named reason for every refusal. |
 | [`theming`](skills/ui/theming/theming.md) | The map of this subgraph: theming is split on PIPELINE STAGE first — intake, declaration, generation, contrast — with producer/consumer as the direction each stage faces, and per-artefact… |
 
-**`skills/ui/ui-core/`** (22)
+**`skills/ui/ui-core/`** (23)
 
 | Skill | What it is for |
 |---|---|
@@ -207,6 +209,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`auto-docs`](skills/ui/ui-core/auto-docs.md) | Derived documentation for a sub-graph — what the handler emits, what it deliberately does not, and the obligation on whoever authors a harness's docs: summarise what the index lists, by reusing it… |
 | [`board-diagram-interchange`](skills/ui/ui-core/board-diagram-interchange.md) | A board is a DIAGRAM OF a folio, not a container of one. |
 | [`board-windows`](skills/ui/ui-core/board-windows.md) | Everything starts as its avatar; opening projects a window onto the board. |
+| [`chunk-capacity`](skills/ui/ui-core/chunk-capacity.md) | Keep what a reader must compare at once to a few groups: 3 to 5 for simultaneous comparison (Cowan), with 7±2 only as the older warning line, and the limit counted in chunks, which grouping raises… |
 | [`docs-generation`](skills/ui/ui-core/docs-generation.md) | How a checkout of this harness generates and publishes its docs site: regenerating derived references, composing the docs layers and each layer's site into one Jekyll source, building it with… |
 | [`feature-staging`](skills/ui/ui-core/feature-staging.md) | Manages feature-branch staging deployments under gh-pages/branches/<branch-slug>/ for before/after publication review comparison. |
 | [`harness-tiles`](skills/ui/ui-core/harness-tiles.md) | A tile is a function of the harness watching a directory, not of nodes. |
