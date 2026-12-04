@@ -17,8 +17,8 @@ What a reader is asked to compare at once: the surface under design or review an
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `surface` | `"classification"` \| `"menu"` \| `"outline"` \| `"overview"` \| `"api-reference"` \| `"decision"` \| `"report"` \| `"chart"` | **yes** | Which section of the skill applies. |
-| `paths` | array<string> | no | Repository-relative files to read. Markdown is counted by check:chunk-capacity; other formats are judged by the reviewer against the skill. |
+| `surface` | `"classification"` \| `"menu"` \| `"outline"` \| `"overview"` \| `"api-reference"` \| `"decision"` \| `"report"` \| `"chart"` | no | Which section of the skill applies. Optional: counting a Markdown file's lists and headings (Tool chunk-capacity-check) needs no section; a reviewer judging other formats names one. |
+| `paths` | any of (see below) | no | Repository-relative files to read. Markdown is counted by check:chunk-capacity; other formats are judged by the reviewer against the skill. |
 | `exemptions` | array<object> | no | Lists a reader scans rather than compares, each with its reason (the in-file marker is the Markdown form of this). |
 
 ### `exemptions[]`
