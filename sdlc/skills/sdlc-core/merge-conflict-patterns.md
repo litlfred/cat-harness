@@ -11,6 +11,8 @@ description: >
   PR's own epic, a hand-back to the owning session with a fail condition, one
   dispatched agent when nobody owns it, one PR comment, and the close.
 user_invocable: false
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Merge-conflict patterns — what a merge may resolve on its own

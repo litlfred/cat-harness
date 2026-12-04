@@ -9,6 +9,8 @@ conformsTo:
   - w3c-n-quads
 graph-typologies:
   - skills
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # W3C N-Quads Dataset Packaging & Subgraph Distribution

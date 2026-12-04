@@ -4,6 +4,8 @@ description: Coordinate work across multiple in-flight Claude PRs working toward
 user_invocable: true
 uses-methodology:
   - sdlc-agentic-landscape
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /coordinate — multi-agent / multi-PR coordination

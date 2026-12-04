@@ -11,6 +11,8 @@ description: >-
   the parent re-pins. graph-detanglement owns stages 1–3; this skill owns the rest.
   Bootstrap + bootstrap-tools and cat-harness + the tools layer are the worked
   examples.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Knowledge Graph separation — the method

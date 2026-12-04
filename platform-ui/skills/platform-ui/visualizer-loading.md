@@ -8,6 +8,8 @@ description: >
   render being replaced, and how to verify a page whose content is not in its
   HTML. Read before generating any page that shows a KG node's data at length:
   an IG artefact view, a graph viewer, a schema or sidecar view.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Visualizer loading — the page is layout, the graph is fetched

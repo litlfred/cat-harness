@@ -7,6 +7,8 @@ description: >
 consulted: true
 graph-typologies:
   - qa
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # QA witnesses — the published projection of every verdict

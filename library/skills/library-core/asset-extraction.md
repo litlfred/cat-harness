@@ -5,6 +5,8 @@ description: >
   graph. What goes in by default (metadata), what does not (contents), the
   three timestamps that sit near each other and mean different things, and why
   a producer string is evidence.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Asset extraction — the index goes in, the contents do not

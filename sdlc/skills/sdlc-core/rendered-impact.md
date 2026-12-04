@@ -9,6 +9,8 @@ description: >-
   prediction and a build disagree, or when adding a renderer.
 user_invocable: true
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Rendered impact — which rendered files a Change Set changes

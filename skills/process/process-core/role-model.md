@@ -11,6 +11,8 @@ satisfies:
   - "req:session-start#detect-role"
 graph-typologies:
   - policies
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Roles are swimlanes

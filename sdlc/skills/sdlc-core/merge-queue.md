@@ -11,6 +11,8 @@ description: >
 user_invocable: false
 uses-methodology:
   - agentic-pre-merge-review
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Merge queue — what lands next, and as what

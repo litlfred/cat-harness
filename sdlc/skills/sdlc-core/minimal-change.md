@@ -6,6 +6,8 @@ description: >
   before writing code; and write Markdown without HTML tags. Use before
   writing a change and again when reviewing its diff.
 user_invocable: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Minimal change

@@ -7,6 +7,8 @@ description: >
   push to the default branch. Use for "prepare-merge", "make it mergeable",
   "ship it".
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Prepare-merge — get a feature branch ready to land

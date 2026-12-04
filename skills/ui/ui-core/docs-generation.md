@@ -6,6 +6,8 @@ description: >
   layer's site into one Jekyll source, building it with just-the-docs,
   the post-build passes, the TypeDoc API reference, the knowledge-graph
   export, and the full-replace publish to gh-pages and its branches/ previews.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Docs generation

@@ -8,6 +8,8 @@ description: >
   is cited.
 allowed-tools: Read Grep Glob AskUserQuestion
 consulted: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Technical documentation

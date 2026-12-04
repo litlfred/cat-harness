@@ -5,6 +5,8 @@ description: >
   generated indexes) so each new version costs a small delta, not a whole
   copy. The rules: the same bytes when nothing changed, stable paths,
   per-build facts kept apart, no compressed blobs, and how to measure it.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Files git keeps many versions of

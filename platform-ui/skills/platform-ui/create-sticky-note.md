@@ -1,6 +1,8 @@
 ---
 name: create-sticky-note
 description: Draft a sticky note from the conversation, choose its theme and its place, preview it, and only then attach it to a node.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Create a sticky note

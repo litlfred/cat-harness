@@ -7,6 +7,8 @@ description: >
   separate external question the Pages deployments need.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # CI health — a red workflow looks exactly like a green one from in here

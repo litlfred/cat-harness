@@ -11,6 +11,8 @@ description: >
   republished, downstream re-pins, work item and issue. Use for "merge it", "land this PR", "merge the
   green PRs", and before any write to a default branch in any repository.
 user_invocable: false
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Merge to `main` — a sub-process with its own gate

@@ -6,6 +6,8 @@ description: >
   phases either side. The technique it invokes is `data-modelling`; this skill
   carries only the sequencing and the sign-off.
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # CRDM — the data-modelling phase

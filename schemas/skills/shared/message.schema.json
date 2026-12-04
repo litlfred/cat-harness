@@ -1,0 +1,36 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/message.schema.json",
+    "title": "Message",
+    "description": "The root contract for any skill that talks with a person or an agent: a markdown message, nearly schema-free. Every other shared contract enriches this one by allOf; a skill whose real input or output is a discussion names this file and nothing else. A system-to-system contract (no person or agent reads it) does not use this root. Owner, 2026-12-04: 'basic agent/human IO discussion contract should be almost schema free (e.g. markdown) ... everything enriches'.",
+    "type": "object",
+    "required": [
+        "markdown"
+    ],
+    "properties": {
+        "markdown": {
+            "type": "string",
+            "description": "The message itself, in markdown: the request, the answer, the report, the question."
+        },
+        "links": {
+            "type": "array",
+            "description": "Things the message points at, kept apart from the prose so a reader can open them without parsing it.",
+            "items": {
+                "type": "object",
+                "required": [
+                    "href"
+                ],
+                "properties": {
+                    "href": {
+                        "type": "string",
+                        "description": "A URL or a path in the repository."
+                    },
+                    "label": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "additionalProperties": true
+}

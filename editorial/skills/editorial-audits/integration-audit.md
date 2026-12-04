@@ -10,6 +10,8 @@ description: >
   now incorrect) or when a registry update adds a criterion the
   block hasn't been audited under.
 allowed-tools: Read Edit Write Bash Grep Glob AskUserQuestion
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /integration-audit — invalidate + re-audit the sidecar pipeline

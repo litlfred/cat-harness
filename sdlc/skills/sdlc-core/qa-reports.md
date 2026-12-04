@@ -11,6 +11,8 @@ profiles: [document, paper]
 graph-typologies:
   - qa
   - attestations
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # QA reports — derived results on a branch, judgements on `main`

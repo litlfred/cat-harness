@@ -7,6 +7,8 @@ description: >
   for.
 graph-typologies:
   - session-state
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Session context

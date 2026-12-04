@@ -1,6 +1,8 @@
 ---
 name: theme-art-intake
 description: Accept or refuse a set of three theme/avatar layouts arriving through document ingestion, with a named reason for every refusal.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Theme art intake

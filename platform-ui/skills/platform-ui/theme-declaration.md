@@ -6,6 +6,8 @@ description: >
   where a number is written down, and the rule is that geometry over art is
   declared rather than derived, because no amount of arithmetic on an aspect
   ratio can see where a picture is quiet.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Declaring a theme

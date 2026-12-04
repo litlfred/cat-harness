@@ -7,6 +7,8 @@ description: >
   rendering built client-side owes a reader — there is no no-JavaScript floor
   here, and the two gates that look like one are narrower than their names.
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # All UI must follow accessibility guidelines

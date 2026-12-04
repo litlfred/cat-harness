@@ -7,6 +7,8 @@ description: >
   repository a substrate, choosing subgraphs, assets and harnesses, the five
   gates, instantiating a harness so it reaches the navbar, moving the pin, and
   what never to do.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Subscribing to a knowledge graph

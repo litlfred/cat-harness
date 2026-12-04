@@ -5,6 +5,8 @@ description: >
   locally. Check what is already here (cache:index), put a number on the ask
   before anything is fetched, then run materialize-remote. Eviction is a
   report, never an act.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Materialize on demand

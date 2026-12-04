@@ -11,6 +11,8 @@ description: >
   single obligation a harness may never waive.
 consulted: true
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Harness requirements — what a layer owes for what it declares

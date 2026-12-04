@@ -11,6 +11,8 @@ description: >-
   sibling of kg-separation: use this for a DATA layer that leaves whole, and
   kg-separation when a graph must split into a content repository and a tools
   repository.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Sub-KG lifecycle — staged here, separated later

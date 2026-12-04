@@ -7,6 +7,8 @@ description: >
   require graceful degradation to chat.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Deployment awareness — UI surfaces, host constraints, and chat degradation

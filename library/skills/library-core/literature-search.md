@@ -6,6 +6,8 @@ description: >
   Read before recording that a citation cannot be found, and before appraising
   any source you have not opened. Its central rule: a blocked network is not a
   missing document, and the two must never share a report.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Literature search — finding the source a citation points at

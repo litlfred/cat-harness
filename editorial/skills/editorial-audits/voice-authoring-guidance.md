@@ -7,6 +7,8 @@ description: >
 allowed-tools: Read Edit Bash Grep Glob
 graph-typologies:
   - voices
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Voice authoring guidance

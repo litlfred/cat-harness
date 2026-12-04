@@ -8,6 +8,8 @@ description: >
   ownership, integrate it by calling existing processes, give every tool it
   uses a Tool node, and put it to the owner. Process:
   library/processes/methodology-from-source.bpmn.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Adopt a methodology from a source document

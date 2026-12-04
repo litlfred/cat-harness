@@ -9,6 +9,8 @@ description: >
   node for the method, read this for what to do at a boundary.
 uses-methodology:
   - zero-trust-architecture
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Zero-trust handover

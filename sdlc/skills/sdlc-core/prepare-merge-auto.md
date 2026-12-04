@@ -1,6 +1,8 @@
 ---
 name: prepare-merge-auto
 description: Full prepare-merge → resolve → merge pipeline. Coordinates with sibling PRs, resolves review comments, asks structured questions only when blocked, then hands the merge to the merge-to-main sub-process, which merges only on the owner's authorisation.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /prepare-merge-auto — Autonomous merge pipeline

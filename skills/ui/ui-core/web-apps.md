@@ -10,6 +10,8 @@ description: >
   writing a publish script for one (do not), and when an app's build or
   translations fail.
 graph-typologies: [web-app]
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Web apps — an app is content, the harness publishes it

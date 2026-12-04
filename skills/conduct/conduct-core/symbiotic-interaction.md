@@ -12,6 +12,8 @@ description: >
   Generic platform skill.
 user_invocable: true
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # symbiotic-interaction — the three registers of author input

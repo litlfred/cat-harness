@@ -7,6 +7,8 @@ description: >
   landed, or once just before it merges, because each such push re-runs the
   PR's whole CI. Prevents stale assumptions, merge conflicts, and duplicated
   work without spending CI on churn.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Branch freshness — stay current with main

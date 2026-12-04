@@ -6,6 +6,8 @@ description: >
   cannot see: that a node declares what it is, that what it names resolves, and
   that the mechanism it describes is the one that actually runs.
 allowed-tools: Read Edit Bash Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Code node review

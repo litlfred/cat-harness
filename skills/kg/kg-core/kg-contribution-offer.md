@@ -8,6 +8,8 @@ description: >-
   answer.
 agents:
   - platform-boundary-guard
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Offering the knowledge graph

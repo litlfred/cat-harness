@@ -1,5 +1,7 @@
 ---
 name: deployment-auth
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Deployment & Auth Skill
