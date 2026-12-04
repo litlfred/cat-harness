@@ -6,7 +6,8 @@
   "roles": [
     "reviewer",
     "integration-watcher",
-    "feedback-provider"
+    "feedback-provider",
+    "blind-checker"
   ],
   "capabilities": [],
   "meta": {

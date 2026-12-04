@@ -333,12 +333,12 @@ B advances the repository while Agent A is paused, and Agent A later resumes.
 Both directions follow [`stalled-agent-triage`](stalled-agent-triage.md) §0:
 
 1. **Write-Ahead Epic Checkpointing (Outgoing Readiness — at dispatch time):**
-   Whenever a coordinator opens child beans, launches research/compute routes,
+   Whenever a coordinator opens child work items, launches research/compute routes,
    or assigns worktrees, it write-ahead checkpoints the parent epic body and/or
    a parent Epic note (`beans/notes/*` titled `checkpoint: <epic/wave> <UTC>`,
    `handover:`, `triage:`, or `reentry:`) on `cat/cat-harness/beans` **at
    dispatch** (never waiting for post-merge, and **never** mutating a claimed
-   child executor bean's `.md` file per §1):
+   child executor work item's `.md` file per §1):
    - newly created/claimed child work items and canonical 3-slot dispatch lines
      (`Do bean <bean-id> on branch <branch-to-create> of repo <owner>/<repo>.`);
    - active research and compute hypotheses (pinned SHAs, scripts, target claims);
@@ -350,7 +350,7 @@ Both directions follow [`stalled-agent-triage`](stalled-agent-triage.md) §0:
    after another agent advanced the repo, run the 5-step non-destructive
    reconciliation before dispatching or editing:
    - **(1) Remote delta:** fetch `origin/<default-branch>` and `origin/cat/cat-harness/beans`; inspect `git log <last-known-sha>..origin/<default-branch>`.
-   - **(2) Epic snapshot:** read the epic bean's Live Relay Snapshot and `checkpoint:` / `handover:` / `triage:` / `reentry:` notes, newly opened/closed child beans, active hypotheses, and excluded routes.
+   - **(2) Epic snapshot:** read the epic work item's Live Relay Snapshot and `checkpoint:` / `handover:` / `triage:` / `reentry:` notes, newly opened/closed child work items, active hypotheses, and excluded routes.
    - **(3) Four-way PR classification:** partition open/draft PRs into `ready-to-merge`, `active external sibling draft`, `stalled with uncommitted/unpushed work`, and `owner-fenced`.
    - **(4) Non-destructive worktree, donor-cache & unfreeze safety:** inspect every local worktree (`git status --short --branch`, ahead/behind `origin`), `/tmp` overlay, and `Cargo`/`Lean` donor cache. **Never `git reset --hard` or overwrite dirty/unpushed stalled work** — cold triage rescues dirty/ahead state onto `claude/salvage-<topic>-<yyyymmdd>` (and pushes it) or resumes in place. Conversely, if a returning/unfrozen agent finds `holder != self`, OR a `triage:` note superseded its claim, OR remote `<branch>` advanced, it **MUST NOT push to `<branch>` or `--force`**; if `@{u}..HEAD` is non-empty or edits exist, quarantine-save onto `wip/reentry-<bean-id>-<short-session>`, write a `reentry:` pointer note, and yield cleanly.
    - **(5) Lease reconciliation & queue restart:** update the epic lease table on `beans`, post sibling coordination notes where landed commits shifted scope, and resume Merge Steward + worker queues.

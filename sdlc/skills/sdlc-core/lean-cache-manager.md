@@ -83,7 +83,7 @@ After a merge that touches `.lean`, `lakefile.*`, `lean-toolchain` or
    outside the base's package. The contribute guards (non-empty,
    own-package, trace coverage, no-shrink) are never bypassed.
 3. Record the new cache head and the main SHA it was built from on the
-   cache bean or in the merge manager's sweep note.
+   cache work item or in the merge manager's sweep note.
 4. A module that has no olean in the cache yet (a PR imported it before
    anyone built it) is built and contributed here, once, so the next
    verification of a file that imports it is fast.

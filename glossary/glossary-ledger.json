@@ -526,6 +526,11 @@
       "firstSeen": "2026-11-07",
       "retiredOn": null
     },
+    "role/blind-checker": {
+      "prefLabel": "Blind checker",
+      "firstSeen": "2026-12-04",
+      "retiredOn": null
+    },
     "role/board-renderer": {
       "prefLabel": "Board renderer",
       "firstSeen": "2026-09-21",

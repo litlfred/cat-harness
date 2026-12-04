@@ -43,7 +43,7 @@ applies-when: >
 
 ## 1. The model, in one paragraph
 
-Everything an agent writes — a content block, a proof, a script, a bean, a
+Everything an agent writes — a content block, a proof, a script, a work item, a
 commit — is a **proposal**: a draw from a distribution nobody can write down,
 shaped by the model, the prompt, the skill it was given and the context it
 read. The harness does not try to make that distribution correct. It
@@ -123,7 +123,7 @@ annotations against 44 `no-skill` reasons; 19 gateways are computed and 28 are
 declared judgements. Those counts include every mounted layer and are a
 snapshot, not a target.
 
-**What is missing**, each filed as a bean under the epic named in §5:
+**What is missing**, each filed as a work item under the epic named in §5:
 
 1. no check that two skills' descriptions do not claim the same trigger (an overlap check);
 2. no check that every request class in the classification table reaches a process or a skill (a coverage check);
@@ -158,4 +158,4 @@ The literature, each entry checked against the page it came from, with what
 it supports and what it does not, is
 [`docs/research-and-analysis/propose-then-cull-literature.md`](../docs/research-and-analysis/propose-then-cull-literature.md).
 Follow-up skills, tools, process changes and gates suggested by that reading
-are beans under one epic, listed at the end of that page.
+are work items under one epic, listed at the end of that page.
