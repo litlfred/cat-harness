@@ -8,6 +8,7 @@
     "audit-coverage",
     "code-node-review",
     "content-context-and-state-graphs",
+    "content-overlay",
     "corpus-grep",
     "data-modelling",
     "directory-conventions",
