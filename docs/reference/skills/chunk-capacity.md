@@ -38,6 +38,7 @@ The findings: each place that asks a reader to compare more than 7 siblings at o
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `findings` | array<object> | **yes** |  |
+| `stagingLinks` | any | no | When the question asks the person to look at changed pages: the staging preview, one deep link per changed page with the same page on main, shown in the chat copy. When there is no preview, say so in `missing`. Rule: cat-harness skills/authoring/content-lifecycle/feedback-deep-links.md. |
 
 ### `findings[]`
 

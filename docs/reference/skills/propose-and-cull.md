@@ -52,6 +52,7 @@ What was proposed, one verdict per declared cull, and the facts the outcome gate
 | `verdicts` | array<object> | **yes** | One entry per declared cull, in the order run. |
 | `facts` | object | **yes** | The decision-table inputs, derived from the verdicts and the input. |
 | `round` | integer | **yes** | Repair rounds spent so far. (min: 0) |
+| `stagingLinks` | any | no | When the question asks the person to look at changed pages: the staging preview, one deep link per changed page with the same page on main, shown in the chat copy. When there is no preview, say so in `missing`. Rule: cat-harness skills/authoring/content-lifecycle/feedback-deep-links.md. |
 
 ### `proposal`
 
