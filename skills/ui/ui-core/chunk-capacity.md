@@ -9,6 +9,8 @@ description: >
   charts. Says how to group rather than cut, when a long list is fine, how to
   exempt one, and how to run the check (check:chunk-capacity). The evidence and
   what it does NOT support: methodology chunk-capacity.
+input: schemas/skills/chunk-capacity/input.schema.json
+output: schemas/skills/chunk-capacity/output.schema.json
 uses-methodology:
   - chunk-capacity
 ---
