@@ -45,8 +45,23 @@ A criterion's reviewer entries disagree and no mechanism can settle them: this i
 - Skill: `adjudication`.
 - What: The judgement itself, and the one step nothing here can check: if a mechanism could decide it, the process would not have been entered.
 - Record it: `workflow_complete` with `node: "A_Adjudicate"`.
-- next: → `End_Adjudicated` (Adjudicated, with the reason recorded)
+- next: → `GW_Clear` (Decidable without asking?)
+
+### Decide — Decidable without asking? (`GW_Clear`)
+
+- Can the adjudicator judge from what it was given, or does it need to know what the author or editor meant?
+- Call `workflow_complete` with `node: "GW_Clear"` and `outcome` set to the label that holds:
+  - «yes» → `End_Adjudicated` (Adjudicated, with the reason recorded)
+  - «no» → `Call_Clarify` (Ask the author or editor)
 
 ## Done — Adjudicated, with the reason recorded (`End_Adjudicated`)
 
 - The instance completes here: The judgement and its reason, and nothing about what follows from them. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
+
+### 4. Ask the author or editor (`Call_Clarify`)
+
+- Who: the `Adjudicator` lane (role `adjudicator`).
+- Skill: `untainted-verification`.
+- What: The adjudicator's question goes to whoever wrote or owns the content, about intent only, so the adjudicator still never sees the artefact.
+- A subprocess (`Process_Clarification`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
+- next: → `A_Adjudicate` (Adjudicate the disagreement)
