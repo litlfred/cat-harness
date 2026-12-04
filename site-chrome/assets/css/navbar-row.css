@@ -215,22 +215,42 @@ button.fa-nav-icon {
  * the pointer (owner, 2026-11-29: "just need to move out / not hover to
  * trigger collapse which is confusing"): the bar shuts on the click, and
  * hovering opens it again only after the pointer has left. */
-nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
-  width: var(--fa-nav-collapsed, 3.5rem);
+/* The hold is only for a SHUT rail. From 1064px the rail is open at rest
+ * (`navbar.css`), so holding it there would snap an open bar shut under the
+ * pointer; there it applies only when the bar is pinned closed. */
+@media (max-width: 1063.98px) {
+  nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) {
+    width: var(--fa-nav-collapsed, 3.5rem);
+  }
+  nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
+    width: var(--fa-nav-collapsed, 3.5rem);
+    flex-wrap: wrap;
+  }
+  /* The page holds still too. Written with every `:has()` at the top of the
+   * selector: a `:has()` inside another `:has()` is invalid CSS, and a browser
+   * DROPS the whole rule rather than ignoring that part. The first version
+   * nested them, so the rule never applied: the page slid over to the open
+   * width while the rail stayed shut, and the gap showed the page background
+   * (owner, 2026-11-28: "AKWARD ui on opening navbar"; measured on the QOU
+   * page: the rail 56px, the page padded 264px). */
+  body:has(nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover):not(:has(nav.fa-nav :focus-visible)):not(:has(.fa-nav-open:checked)) {
+    padding-inline-start: var(--fa-nav-collapsed, 3.5rem);
+  }
 }
-nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
-  width: var(--fa-nav-collapsed, 3.5rem);
-  flex-wrap: wrap;
-}
-/* The page holds still too. Written with every `:has()` at the top of the
- * selector: a `:has()` inside another `:has()` is invalid CSS, and a browser
- * DROPS the whole rule rather than ignoring that part. The first version
- * nested them, so the rule never applied: the page slid over to the open
- * width while the rail stayed shut, and the gap showed the page background
- * (owner, 2026-11-28: "AKWARD ui on opening navbar"; measured on the QOU
- * page: the rail 56px, the page padded 264px). */
-body:has(nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover):not(:has(nav.fa-nav :focus-visible)):not(:has(.fa-nav-open:checked)) {
-  padding-inline-start: var(--fa-nav-collapsed, 3.5rem);
+@media (min-width: 1064px) {
+  :root[data-fa-nav-pin="closed"] nav.fa-nav:is(.fa-nav-tip-hold, .fa-nav-shut-hold):hover:not(:has(:focus-visible)):not(:has(.fa-nav-open:checked)) .fa-nav-in > .fa-nav-icons {
+    width: var(--fa-nav-collapsed, 3.5rem);
+    flex-wrap: wrap;
+  }
+  /* FLAT WHEN THE WIDE RAIL IS OPEN AT REST — owner, 2026-12-04: *"LHS icon
+   * tray should not be vertical on web layout expanded like this"*. From
+   * 1064px the rail is open without hover, so the flat rule above (keyed on
+   * hover, focus or the checkbox) never fired and the tray stayed a 56px
+   * column of five icons under an open bar. */
+  :root:not([data-fa-nav-pin="closed"]) nav.fa-nav .fa-nav-in > .fa-nav-icons {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
 }
 
 /* THE PIN — the row's first slot (`pinButton` in `navbar-row.js`; owner,
