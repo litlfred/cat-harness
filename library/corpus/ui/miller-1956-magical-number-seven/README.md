@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `miller-1956-magical-number-seven`.
+
+| | |
+|---|---|
+| document id | `miller-1956-magical-number-seven` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

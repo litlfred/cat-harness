@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Chunking mechanisms in human learning
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `gobet-2001-chunking-mechanisms`.
+
+| | |
+|---|---|
+| document id | `gobet-2001-chunking-mechanisms` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

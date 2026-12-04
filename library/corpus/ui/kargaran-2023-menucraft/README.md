@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # MenuCraft: Interactive Menu System Design with Large Language Models
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `kargaran-2023-menucraft`.
+
+| | |
+|---|---|
+| document id | `kargaran-2023-menucraft` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

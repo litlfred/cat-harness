@@ -66,7 +66,7 @@ likelihood is the indicator of passing.
 | 5 | Retries are **not** independent here. An agent that reads the failing gate's findings and revises is a sequential, adaptive search — closer to counterexample-guided synthesis than to rejection sampling — so statement 1 does not describe what is accepted after a repaired retry. | **Conditional**: statement 1 holds only for blind re-sampling |
 | 6 | A gate conditions on *the gate passing*, not on *the artefact being right*. The accepted distribution is right exactly to the extent the gate's event coincides with the property it is named after. | **Derived** (it is the definition); the size of the gap is **Measured** per gate or unknown |
 | 7 | A check that examined nothing must not report a pass (`no-clean-run-over-an-empty-set`): a vacuous gate is the constant likelihood 1 and conditions on nothing. | **Derived** |
-| 8 | A ratchet is a gate whose event changes over time in one direction: "no more findings than the baseline", with the baseline allowed to shrink and refused when it grows. The accepted set at time `t+1` is contained in the one at `t` for the same proposals. | **Reading** of the 22 `*baseline*` files under `cat-harness-tools/scripts/` (**Measured** 2026-12-04) |
+| 8 | A ratchet is a gate whose event changes over time in one direction: "no more findings than the baseline", with the baseline allowed to shrink and refused when it grows. The accepted set at time `t+1` is contained in the one at `t` for the same proposals. | **Reading** of the 22 `*baseline*` files among the scripts of the layer that implements this harness's tools (**Measured** 2026-12-04) |
 | 9 | A person's review is a cull with an unknown likelihood. Its value is that it can see what no gate encodes; its cost is that it is not reproducible. | **Reading** |
 
 ## 2. Where each part lives
@@ -117,7 +117,7 @@ Choosing the skill is itself a proposal. Four situations cover it.
 
 **Measured on 2026-12-04 in this checkout.** Skill definitions may declare
 `routingPatterns` (`schemas/kg/skill-package.ts`), but no code under
-`cat-harness-tools/src` reads the field, so a pattern written there routes
+the MCP server that implements the tools reads the field, so a pattern written there routes
 nothing. In the mounted layers, BPMN activities carry about 1,450 `skill ref`
 annotations against 44 `no-skill` reasons; 19 gateways are computed and 28 are
 declared judgements. Those counts include every mounted layer and are a

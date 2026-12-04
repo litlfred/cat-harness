@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Why a Diagram is (Sometimes) Worth Ten Thousand Words
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `larkin-simon-1987-diagram-ten-thousand-words`.
+
+| | |
+|---|---|
+| document id | `larkin-simon-1987-diagram-ten-thousand-words` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

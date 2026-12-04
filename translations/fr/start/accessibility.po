@@ -161,10 +161,6 @@ msgstr "Des réponses qui se lisent distinctement à voix haute : pas de blocs d
 msgid "2.4 Cognitive load and plain language"
 msgstr "2.4 Charge cognitive et langage clair"
 
-#: docs/start/accessibility.md:94
-msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
-msgstr "Des phrases plus courtes, du jargon explicité dès sa première occurrence, pas de propositions imbriquées, et un ordre des opérations prévisible. C'est de là que provient réellement la limite des « quatre options » — les recommandations COGA du W3C et le critère WCAG 3.1 — et c'est aussi tout simplement le bon choix par défaut pour un lecteur dont ce n'est pas la langue maternelle, ce qui représente la plus grande partie du public pour une directive SMART de l'OMS (WHO SMART Guideline)."
-
 #: docs/start/accessibility.md:100
 msgid "2.5 Best practice, named so it can be checked"
 msgstr "2.5 Les bonnes pratiques, explicitement nommées pour être vérifiables"
@@ -469,3 +465,6 @@ msgstr "Voir aussi"
 
 #~ msgid "Guided does not mean interrogating. The largest accessibility win available is the question you did not have to ask — every fact the agent reads from the filesystem is one fewer. That win is invisible, unrewarded, and larger than any stylesheet."
 #~ msgstr "Guidé ne veut pas dire interrogatoire. Le plus grand gain d'accessibilité possible est la question que vous n'avez pas eu à poser — chaque fait que l'agent lit depuis le système de fichiers est une question de moins. Ce gain est invisible, non récompensé, et pourtant supérieur à n'importe quelle feuille de style."
+
+#~ msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
+#~ msgstr "Des phrases plus courtes, du jargon explicité dès sa première occurrence, pas de propositions imbriquées, et un ordre des opérations prévisible. C'est de là que provient réellement la limite des « quatre options » — les recommandations COGA du W3C et le critère WCAG 3.1 — et c'est aussi tout simplement le bon choix par défaut pour un lecteur dont ce n'est pas la langue maternelle, ce qui représente la plus grande partie du public pour une directive SMART de l'OMS (WHO SMART Guideline)."

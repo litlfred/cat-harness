@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # The Magical Mystery Four: How is Working Memory Capacity Limited, and Why?
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `cowan-2010-magical-mystery-four`.
+
+| | |
+|---|---|
+| document id | `cowan-2010-magical-mystery-four` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

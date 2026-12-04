@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Adapting User Interfaces with Model-based Reinforcement Learning
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `todi-2021-adaptive-ui-model-based-rl`.
+
+| | |
+|---|---|
+| document id | `todi-2021-adaptive-ui-model-based-rl` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

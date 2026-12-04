@@ -8,6 +8,8 @@ description: >
   existing schema, or generalises one, before it invents a new one. Read
   before ingesting a new content type, adding KG fields to someone else's
   files, or writing a schema for overlay data.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Overlay, never modify — and reuse the schema you already have

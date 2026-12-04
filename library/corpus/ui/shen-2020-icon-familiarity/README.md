@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Icon Familiarity Affects the Performance of Complex Cognitive Tasks
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `shen-2020-icon-familiarity`.
+
+| | |
+|---|---|
+| document id | `shen-2020-icon-familiarity` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

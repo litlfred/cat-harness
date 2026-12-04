@@ -161,10 +161,6 @@ msgstr "Ответы, которые чисто звучат при чтении
 msgid "2.4 Cognitive load and plain language"
 msgstr "2.4 Когнитивная нагрузка и простой язык"
 
-#: docs/start/accessibility.md:94
-msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
-msgstr "Более короткие предложения, расшифровка профессионального жаргона при первом употреблении, отсутствие вложенных придаточных предложений и предсказуемый порядок действий. Именно отсюда на самом деле берется ограничение «не более четырех вариантов» — руководство W3C COGA и WCAG 3.1 — и это также просто правильный выбор по умолчанию для читателя, читающего на неродном языке, а для руководств WHO SMART Guidelines это подавляющая часть аудитории."
-
 #: docs/start/accessibility.md:100
 msgid "2.5 Best practice, named so it can be checked"
 msgstr "2.5 Лучшая практика: конкретные стандарты для проверки"
@@ -469,3 +465,6 @@ msgstr "См. также"
 
 #~ msgid "Guided does not mean interrogating. The largest accessibility win available is the question you did not have to ask — every fact the agent reads from the filesystem is one fewer. That win is invisible, unrewarded, and larger than any stylesheet."
 #~ msgstr "Направляемый диалог — это не допрос. Самый большой выигрыш в доступности — это вопрос, который вам не пришлось задавать: каждый факт, который агент считывает из файловой системы, избавляет от еще одного вопроса. Этот выигрыш невидим, за него никто не похвалит, но он ценнее любых таблиц стилей."
+
+#~ msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
+#~ msgstr "Более короткие предложения, расшифровка профессионального жаргона при первом употреблении, отсутствие вложенных придаточных предложений и предсказуемый порядок действий. Именно отсюда на самом деле берется ограничение «не более четырех вариантов» — руководство W3C COGA и WCAG 3.1 — и это также просто правильный выбор по умолчанию для читателя, читающего на неродном языке, а для руководств WHO SMART Guidelines это подавляющая часть аудитории."

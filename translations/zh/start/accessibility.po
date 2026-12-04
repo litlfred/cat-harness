@@ -161,10 +161,6 @@ msgstr "朗读起来清晰流畅的回答：正文中不夹杂代码围栏（cod
 msgid "2.4 Cognitive load and plain language"
 msgstr "2.4 认知负荷与平实语言"
 
-#: docs/start/accessibility.md:94
-msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
-msgstr "更短的句子、在初次使用时展开术语行话、没有嵌套从句，以及可预测的操作顺序。“四个选项”的限制实际上正是源自这里——W3C 的 COGA 指南与 WCAG 3.1——而这对于将英语作为第二语言的读者来说也正是恰当的默认设定，对于世卫组织（WHO）SMART 指南而言，大多数受众正是此类读者。"
-
 #: docs/start/accessibility.md:100
 msgid "2.5 Best practice, named so it can be checked"
 msgstr "2.5 明确命名的最佳实践，以便进行核对"
@@ -469,3 +465,6 @@ msgstr "另请参阅"
 
 #~ msgid "Guided does not mean interrogating. The largest accessibility win available is the question you did not have to ask — every fact the agent reads from the filesystem is one fewer. That win is invisible, unrewarded, and larger than any stylesheet."
 #~ msgstr "引导并不意味着审讯。 能够获得的最大无障碍收益，恰恰是那个你无需提出的问题——智能体从文件系统中读取的每一个事实，都让提问减少了一个。这种收益是隐形的、默默无闻的，但却比任何样式表都更为巨大。"
+
+#~ msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
+#~ msgstr "更短的句子、在初次使用时展开术语行话、没有嵌套从句，以及可预测的操作顺序。“四个选项”的限制实际上正是源自这里——W3C 的 COGA 指南与 WCAG 3.1——而这对于将英语作为第二语言的读者来说也正是恰当的默认设定，对于世卫组织（WHO）SMART 指南而言，大多数受众正是此类读者。"
