@@ -534,6 +534,20 @@ When a round of implementation is complete (one or more work items resolved):
    stakeholder closes it, or the agent closes it only when the BA
    explicitly says to. An agent must never assume completion.
 
+## Grouping and mockups (cross-cutting, every phase)
+
+The same rule as for data models, **fewer concepts, cohesive design**, applies
+to everything this workflow hands a person: requirement groups, impact lists,
+prioritised backlogs, options and outlines. Group what they must compare into
+3 to 5 chunks: [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
+
+When a requirement changes a rendered surface, the mockup is **shown to the
+requester in the conversation** (screenshots as images, or a rendered preview
+link) before Phase 6 builds anything. This is required, not optional: Design
+use of [`wireframe-design-review`](../../ui/ui-core/wireframe-design-review.md),
+step "Showing it to the requester", and its output records it in
+`chosen.shown`.
+
 ## Cross-references
 
 - [`../../../methodologies/crdm.md`](../../../methodologies/crdm.md) — the CRDM methodology node (PHII & PATH origin, three concentration areas, and platform adaptation)

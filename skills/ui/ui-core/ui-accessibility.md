@@ -104,6 +104,12 @@ stops being a picture the moment it becomes a set of controls, and turning one
 into controls is exactly where reading misses what axe catches. Neither half
 replaces the other. Run both.
 
+## Cognitive load is part of the standard
+
+WCAG 3 and W3C COGA treat cognitive load as accessibility. Group what a reader
+must compare into 3 to 5 chunks, and keep it visible together:
+[`chunk-capacity`](chunk-capacity.md), which also says how to check it.
+
 ## Traps
 
 **A colour written for one scheme and never rechecked in the other.** White on

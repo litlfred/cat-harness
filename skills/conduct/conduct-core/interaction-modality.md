@@ -462,7 +462,9 @@ Before any question, all five:
 - [ ] **Is there a recommended option, and is it first and marked?** A user who
       does not want to decide should be able to pick the first thing and be
       right.
-- [ ] **Is it four options or fewer?** Beyond that, split the question.
+- [ ] **Is it four options or fewer?** Beyond that, split the question. Why
+      four: working memory holds about 3 to 5 chunks; the evidence is in
+      [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
 - [ ] **Does no answer have a safe meaning?** Say what you will do if they say
       nothing, then do that. Silence must never block the work.
 - [ ] **Is it blocking at all?** Do everything that does not depend on the

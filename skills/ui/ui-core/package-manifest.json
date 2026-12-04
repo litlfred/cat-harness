@@ -7,6 +7,7 @@
     "auto-docs",
     "board-diagram-interchange",
     "board-windows",
+    "chunk-capacity",
     "docs-generation",
     "feature-staging",
     "harness-tiles",
