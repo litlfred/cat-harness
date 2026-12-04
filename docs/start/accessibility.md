@@ -92,7 +92,9 @@ Shorter sentences, jargon expanded on first use, no nested clauses, and a
 predictable order of operations. This is where the "four options" limit actually
 comes from — W3C's **COGA** guidance and **WCAG 3.1** — and it is also simply
 the right default for a second-language reader, which for a WHO SMART Guideline
-is most of the audience.
+is most of the audience. The working-memory evidence behind the number (3 to 5
+chunks, and why grouping beats cutting) is in the
+[`chunk-capacity`](../../skills/ui/ui-core/chunk-capacity.md) skill.
 
 ### 2.5 Best practice, named so it can be checked
 

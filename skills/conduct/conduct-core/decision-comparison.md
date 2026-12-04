@@ -75,6 +75,12 @@ reader who has read the preamble should be able to choose from the labels alone;
 a reader who has not should find nothing new hiding in them. If the labels are
 where the information is, the comparison was never made.
 
+## How many rows and columns
+
+A comparison is something a reader holds at once, so it obeys the same
+capacity as the options: 3 to 5 rows, and columns grouped when there are more
+than about five. Evidence: [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
+
 ## When this does not apply
 
 **A small, reversible choice does not earn a table**: the reader would pay
