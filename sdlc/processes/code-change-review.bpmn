@@ -87,6 +87,8 @@ The loop back through "root-cause the failure" is the point of drawing this at a
                an agent can tell "every step in this process" from "this lane
                only" — two different claims that a flat list would merge. -->
           <cat-harness.processes:convention ref="no-clean-run-over-an-empty-set"/>
+          <!-- Same lane, same reason: the lane that writes a check writes its messages. -->
+          <cat-harness.processes:convention ref="actionable-check-message"/>
         </bpmn:extensionElements>
         <bpmn:flowNodeRef>Start_Change</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ClaimBean</bpmn:flowNodeRef>
