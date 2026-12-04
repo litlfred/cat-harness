@@ -69,6 +69,8 @@ A_Dispatch is in this lane although the adjudicator is its SUBJECT rather than i
         <bpmn:flowNodeRef>GW_Adjudicable</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>A_Dispatch</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>A_Adjudicate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Clear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Clarify</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Adjudicated</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_NotAdjudicable</bpmn:flowNodeRef>
       </bpmn:lane>
@@ -124,6 +126,7 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
         <cat-harness.processes:fulfilment kinds="person agent" reason="an agent adjudicates here as legitimately as a person — `untainted-adjudicator` is a declared agent actor and `refresh-materialized` already says 'a human or agentic decision' — so drawing this as a userTask would assert a person the model does not require. Said explicitly rather than left to the abstract task's silence, because the kinds are a real constraint: a mechanical system may NOT take this step, which is the whole reason the process exists."/>
       </bpmn:extensionElements>
       <bpmn:incoming>F_3</bpmn:incoming>
+      <bpmn:incoming>F_Clarified</bpmn:incoming>
       <bpmn:outgoing>F_4</bpmn:outgoing>
     </bpmn:task>
 
@@ -131,7 +134,7 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
       <bpmn:documentation>The judgement and its reason, and nothing about what follows from them. What a caller DOES with the answer is the caller's — `criterion-adjudication.bpmn` scopes a criterion or grants a dispensation because that is what the QA-criterion question admits, and a caller asking which side of a conflict wins would do something else entirely.
 
 `A_RecordEntry`'s rule has not been relaxed by moving out of here: a judgement nobody wrote down is still indistinguishable from a checker that was never run. It is now the RECORDING CALLER's `relaxable="false"` step rather than this process's, which is the honest place for it, since the entry written depends on what was being adjudicated.</bpmn:documentation>
-      <bpmn:incoming>F_4</bpmn:incoming>
+      <bpmn:incoming>F_Clear</bpmn:incoming>
     </bpmn:endEvent>
 
     <bpmn:sequenceFlow id="F_1" sourceRef="Start_Disagreement" targetRef="A_StateFinding"/>
@@ -139,20 +142,40 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
     <bpmn:sequenceFlow id="F_Adjudicable" name="both sides present" sourceRef="GW_Adjudicable" targetRef="A_Dispatch"/>
     <bpmn:sequenceFlow id="F_NotAdjudicable" name="only one side" sourceRef="GW_Adjudicable" targetRef="End_NotAdjudicable"/>
     <bpmn:sequenceFlow id="F_3" sourceRef="A_Dispatch" targetRef="A_Adjudicate"/>
-    <bpmn:sequenceFlow id="F_4" sourceRef="A_Adjudicate" targetRef="End_Adjudicated"/>
+    <bpmn:exclusiveGateway id="GW_Clear" name="Decidable without asking?">
+      <bpmn:documentation>Can the adjudicator judge from what it was given, or does it need to know what the author or editor meant? `yes` records the judgement; `no` asks them, and the answer comes back here. Guessing at intent is not adjudicating (req:propose-and-cull#clarify-not-guess; owner, 2026-12-04).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <cat-harness.processes:judgement reason="Only the adjudicator knows whether what it was given settles the question; no recurring input distinguishes a sufficient brief from an insufficient one."/>
+      </bpmn:extensionElements>
+      <bpmn:incoming>F_4</bpmn:incoming>
+      <bpmn:outgoing>F_Clear</bpmn:outgoing>
+      <bpmn:outgoing>F_Ask</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:callActivity id="Call_Clarify" name="Ask the author or editor" calledElement="Process_Clarification">
+      <bpmn:documentation>The adjudicator's question goes to whoever wrote or owns the content, about intent only, so the adjudicator still never sees the artefact. If the answer is a general rule, the person is asked whether to keep it, and where.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="untainted-verification"/></bpmn:extensionElements>
+      <bpmn:incoming>F_Ask</bpmn:incoming>
+      <bpmn:outgoing>F_Clarified</bpmn:outgoing>
+    </bpmn:callActivity>
+
+    <bpmn:sequenceFlow id="F_4" sourceRef="A_Adjudicate" targetRef="GW_Clear"/>
+    <bpmn:sequenceFlow id="F_Clear" name="yes" sourceRef="GW_Clear" targetRef="End_Adjudicated"/>
+    <bpmn:sequenceFlow id="F_Ask" name="no" sourceRef="GW_Clear" targetRef="Call_Clarify"/>
+    <bpmn:sequenceFlow id="F_Clarified" sourceRef="Call_Clarify" targetRef="A_Adjudicate"/>
   </bpmn:process>
 
   <!-- Layout only. Nothing below changes what the process does. -->
   <bpmndi:BPMNDiagram id="BPMNDiagram_Adjudication">
     <bpmndi:BPMNPlane id="BPMNPlane_Adjudication" bpmnElement="Collab_Adjudication">
       <bpmndi:BPMNShape id="Shape_Participant_Adjudication" bpmnElement="Participant_Adjudication" isHorizontal="true">
-        <dc:Bounds x="160" y="80" width="880" height="440" />
+        <dc:Bounds x="160" y="80" width="1040" height="560" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_FeedbackProvider" bpmnElement="Lane_FeedbackProvider" isHorizontal="true">
-        <dc:Bounds x="190" y="80" width="850" height="170" />
+        <dc:Bounds x="190" y="80" width="1010" height="170" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Adjudicator" bpmnElement="Lane_Adjudicator" isHorizontal="true">
-        <dc:Bounds x="190" y="250" width="850" height="270" />
+        <dc:Bounds x="190" y="250" width="1010" height="390" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Start_Disagreement" bpmnElement="Start_Disagreement">
         <dc:Bounds x="236" y="142" width="36" height="36" />
@@ -172,8 +195,8 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
         <dc:Bounds x="677" y="280" width="120" height="120" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_End_Adjudicated" bpmnElement="End_Adjudicated">
-        <dc:Bounds x="827" y="322" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="870" y="313" width="150" height="54" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="987" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1030" y="313" width="150" height="54" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_End_NotAdjudicable" bpmnElement="End_NotAdjudicable">
         <dc:Bounds x="384" y="430" width="36" height="36" />
@@ -201,9 +224,29 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
         <di:waypoint x="647" y="340" />
         <di:waypoint x="677" y="340" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_GW_Clear" bpmnElement="GW_Clear" isMarkerVisible="true">
+        <dc:Bounds x="847" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="822" y="262" width="100" height="36" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_Clarify" bpmnElement="Call_Clarify">
+        <dc:Bounds x="812" y="480" width="120" height="120" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Edge_F_4" bpmnElement="F_4">
         <di:waypoint x="797" y="340" />
-        <di:waypoint x="827" y="340" />
+        <di:waypoint x="847" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Clear" bpmnElement="F_Clear">
+        <di:waypoint x="897" y="340" />
+        <di:waypoint x="987" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Ask" bpmnElement="F_Ask">
+        <di:waypoint x="872" y="365" />
+        <di:waypoint x="872" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Clarified" bpmnElement="F_Clarified">
+        <di:waypoint x="812" y="540" />
+        <di:waypoint x="737" y="540" />
+        <di:waypoint x="737" y="400" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

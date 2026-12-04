@@ -100,6 +100,24 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "clarify-not-guess",
+      "label": "An adjudicator asks; it does not guess at intent",
+      "conformance": "SHALL",
+      "requirement": "An adjudicator that cannot judge without knowing what the author or editor meant asks them, about intent only, and does not fill the gap with its own reading. When the answer is a rule that holds beyond the case, the person is asked whether to keep it, where the platform has somewhere to keep it, and a kept rule is saved in the place its scope names: the knowledge graph for a harness rule, the repository's rulings record for a repository rule, the person's memory for a personal working preference. Owner, 2026-12-04: 'if adjudicator has questions, needs to go back to author/editor for clarification. If clarification is general rule, ask if user want to add to memory (if it can) in appropriate place.'",
+      "successCriteria": [
+        {
+          "key": "clarification-path-drawn",
+          "criterion": "Process_Adjudication has a gateway after the judgement that sends an undecidable case to Process_Clarification and back.",
+          "verification": "inspection"
+        },
+        {
+          "key": "general-rule-offered",
+          "criterion": "Process_Clarification asks the person before keeping a general answer, and names where it would be kept.",
+          "verification": "inspection"
+        }
+      ]
     }
   ],
   "tags": [

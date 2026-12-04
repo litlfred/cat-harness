@@ -19,6 +19,7 @@ satisfies:
   - "req:propose-and-cull#blind-round-trip"
   - "req:propose-and-cull#mechanical-qa-everywhere"
   - "req:propose-and-cull#bounded-repair"
+  - "req:propose-and-cull#clarify-not-guess"
 ---
 
 # Propose and cull
@@ -83,6 +84,17 @@ Two culls apply to every step that keeps something an agent wrote
 
 The rest are context: the criteria of the content being written and of the
 process being run.
+
+## When the adjudicator has a question
+
+An adjudicator that cannot judge without knowing what was meant asks the
+author or editor, about intent only, through
+[`clarification.bpmn`](../../../processes/process/clarification.bpmn), and
+does not guess. If the answer is a rule that holds beyond this case, the person
+is asked whether to keep it, and a kept rule goes where its scope says: the
+knowledge graph for a harness rule, the repository's rulings record for a
+repository rule, the person's memory for a working preference
+(`req:propose-and-cull#clarify-not-guess`).
 
 ## Choosing the skill
 
