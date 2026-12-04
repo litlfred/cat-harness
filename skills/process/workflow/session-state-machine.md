@@ -5,6 +5,8 @@ description: >
   the non-determinism actually lives, why the diagram stays strict, the
   `cat-harness.processes:judgement` marker that makes a judgement point countable, and what the
   machine must never do on the actor's behalf.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Playing a state machine

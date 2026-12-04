@@ -8,6 +8,8 @@ description: >
   expendable, are declared per container and differ.
 allowed-tools: Read Grep Glob Bash AskUserQuestion
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Flushable containers

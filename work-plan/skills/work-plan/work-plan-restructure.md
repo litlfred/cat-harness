@@ -11,6 +11,8 @@ description: >
   type or status of more than a handful of work items at once.
 graph-typologies:
   - beans
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Restructuring a work plan — a reviewed plan, not a bulk edit

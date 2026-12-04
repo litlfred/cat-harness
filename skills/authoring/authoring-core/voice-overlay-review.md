@@ -5,6 +5,8 @@ description: >
   QA sidecar. The human/agent half of the voice overlay; the mechanical half is
   whatever `patterns` and `terminology` a rule carries.
 allowed-tools: Read Edit Bash Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Voice overlay review

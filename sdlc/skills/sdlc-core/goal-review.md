@@ -11,6 +11,8 @@ description: >
   next for X", or at the start of a session that inherits parallel work.
 user_invocable: true
 allowed-tools: Read Grep Glob Bash Agent AskUserQuestion
+input: schemas/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Goal review — cold start, sweep a window, prioritise against stated goals

@@ -9,6 +9,8 @@ adapters: [document, paper, dak]
 profiles: [document, paper]
 tested-by:
   - schemas/kg-affordances.test.ts
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Knowledge graph affordances — browse, materialise, instantiate, copy-into-folio

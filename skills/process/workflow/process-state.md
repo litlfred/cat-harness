@@ -9,6 +9,8 @@ description: >
   artefact.
 satisfies:
   - "req:agent-workflow#process-is-declared"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Process state — the task you are in, inside the process you are running

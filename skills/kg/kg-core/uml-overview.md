@@ -7,6 +7,8 @@ description: >
   by hand, so a wrong diagram is fixed at the declaration or the schema, and a
   dashed "could not determine" box is a finding about the registry.
 consulted: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # UML overview: generated from declarations and schemas, never drawn

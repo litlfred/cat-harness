@@ -9,6 +9,8 @@ description: >
   under which IRI and schema, and what is stripped from it.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # instance-publication — draft is a state, not an absence of one

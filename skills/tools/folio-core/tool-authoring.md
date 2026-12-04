@@ -10,6 +10,8 @@ governs:
   - cat-harness/tools
 satisfies:
   - "req:agent-workflow#native-crates-workspace-and-tools-kg"
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Tool Authoring — from capability to concrete mechanism

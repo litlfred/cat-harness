@@ -6,6 +6,8 @@ description: >
   REQ-### format with acceptance criteria, priority, and traceability.
 uses-methodology:
   - crdm
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Phase 3 — Requirements definition (detail)

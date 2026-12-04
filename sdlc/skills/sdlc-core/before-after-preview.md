@@ -12,6 +12,8 @@ description: >-
   rendered change, at the HCI validation gate, and whenever a reviewer asks
   "what did it look like before".
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /before-after-preview — show the reviewer the change, not a description of it

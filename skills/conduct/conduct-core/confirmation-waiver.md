@@ -9,6 +9,8 @@ description: >
 allowed-tools: Read Grep Glob Bash
 graph-typologies:
   - waiver
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # A confirmation can be waived — by the person who is owed it

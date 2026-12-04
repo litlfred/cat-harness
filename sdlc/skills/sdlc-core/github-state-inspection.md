@@ -7,6 +7,8 @@ description: >-
   or 404 question is `git ls-tree` of the publish ref.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Reading GitHub state — resolve the ref, do not compose the URL

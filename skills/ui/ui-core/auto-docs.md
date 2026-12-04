@@ -5,6 +5,8 @@ description: >
   deliberately does not, and the obligation on whoever authors a harness's
   docs: summarise what the index lists, by reusing it rather than restating
   it.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # auto-docs — the index is generated, the meaning is authored

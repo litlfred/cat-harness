@@ -9,6 +9,8 @@ description: >
   do not report "not installed" as if it were a finding about the work.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Finding software — get it, do not route around it

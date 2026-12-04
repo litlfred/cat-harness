@@ -12,6 +12,8 @@ description: >
   Generic platform skill.
 user_invocable: true
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # symbiotic-interaction — the three registers of author input

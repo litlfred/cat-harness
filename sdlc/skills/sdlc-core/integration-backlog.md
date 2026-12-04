@@ -15,6 +15,8 @@ description: >
   new events; this skill WORKS the backlog the watcher already
   catalogued.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill AskUserQuestion
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # /integration-backlog — drive the backlog to zero, one PR at a time

@@ -6,6 +6,8 @@ description: >
   expository.  The human/agent half of the `uses` QA axis; the
   mechanical half runs in `qa-checkers-uses.ts`.
 allowed-tools: Read Edit Bash Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # `uses[]` Editorial Review

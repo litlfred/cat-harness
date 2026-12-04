@@ -5,6 +5,8 @@ description: >
   unprompted, or asking for one and then asking for it to be uploaded. The
   channels are plural and open: `uploads/` is one, the conversation is another.
   Runs before document ingestion, which begins only once a file has landed.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Acquisition is the step before ingestion

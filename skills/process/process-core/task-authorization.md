@@ -10,6 +10,8 @@ description: >
   authorization, authentication, access rights, permission check, RBAC,
   rbac.ts, workflow_complete refused, not eligible for role.
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Task authorization — four questions before every task

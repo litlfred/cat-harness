@@ -7,6 +7,8 @@ description: >-
   (adjudication answers, namespace IRIs) instead of strings in code.
 graph-typologies:
   - code-list
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Code lists

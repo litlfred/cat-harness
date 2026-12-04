@@ -6,6 +6,8 @@ description: >-
   adjudication LEADS the criterion while the checker's entry is kept beneath
   it, and the dispensation that records the reason — scoped to a version,
   never precedent.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Adjudication — judgement, when the mechanism ran out of facts

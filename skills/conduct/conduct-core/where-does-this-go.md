@@ -9,6 +9,8 @@ allowed-tools: Read Grep Glob
 graph-typologies:
   - code
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Where does this go? — the question, then the skill that answers it

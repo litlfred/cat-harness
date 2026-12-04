@@ -5,6 +5,8 @@ description: >
   into a declared queue, the persona that performs one of them on somebody's
   behalf, and what each writer owes that the route does not do for them. The
   step before intake and after acquisition.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Two mechanisms and a persona
