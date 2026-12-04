@@ -4,6 +4,8 @@ description: >
   Landing remote content locally — the five gates, the three states, and the
   two purposes. One process, shared by catalogue import and harness bootstrap,
   plus the refresh that is not a re-import.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Materializing remote content

@@ -4,6 +4,8 @@ description: >
   Render a published knowledge-graph document so a person can read it — faceted
   index, node detail, followable edges, and an honest account of what the
   document is missing. Host-agnostic; the publishing is a separate Tool.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Rendering the knowledge graph

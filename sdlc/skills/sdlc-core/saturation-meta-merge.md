@@ -9,6 +9,8 @@ description: >
   "cancel everything and merge what's ready", "meta-merge", "consolidate the
   queue", and when the queue has not moved for an hour or more.
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Saturation meta-merge — drain the queue when the runners are full

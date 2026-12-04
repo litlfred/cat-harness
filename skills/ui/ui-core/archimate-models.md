@@ -13,6 +13,8 @@ description: >
   and no Archi HTML report is ever part of the pipeline. Read before adding,
   authoring, publishing or rendering an `.archimate` file, before citing an
   ArchiMate element from prose, and before reaching for Archi's own tooling in CI.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # ArchiMate models — every view, element and relationship a node

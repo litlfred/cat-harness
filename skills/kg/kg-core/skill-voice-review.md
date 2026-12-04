@@ -12,6 +12,8 @@ description: >
 allowed-tools: Read Bash Grep Glob
 graph-typologies:
   - voices
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Skill voice review

@@ -7,6 +7,8 @@ description: >
   recommendation, and the user decides the coordination. Called by CRDM when a
   requirement is initiated or updated in chat, and by methodology adoption.
   Process: processes/process/related-work.bpmn.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Related work: find it, sort it, ask

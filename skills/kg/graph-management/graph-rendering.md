@@ -5,6 +5,8 @@ description: >-
   any formal relation its content type adds, a detangle partition) so the picture is derived,
   checkable and readable. Ten rules, which engine to lay a graph out with and
   why, and how each graph typology here applies them.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Graph rendering: one set of rules for every drawn graph

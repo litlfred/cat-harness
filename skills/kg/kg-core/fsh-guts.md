@@ -9,6 +9,8 @@ description: >-
 published: false
 graph-typologies:
   - fsh-guts
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # `fsh-guts/` — the trashcan that is kept

@@ -9,6 +9,8 @@ description: >
   scripts, "closed" status, dashboards or named constants.
 allowed-tools: Read Bash Grep Glob Edit Write AskUserQuestion Skill
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Production vs exploratory vs numerology — the bright-line guide

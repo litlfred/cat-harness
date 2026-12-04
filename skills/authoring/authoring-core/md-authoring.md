@@ -1,5 +1,7 @@
 ---
 name: md-authoring
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Markdown Authoring Conventions

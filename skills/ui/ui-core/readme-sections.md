@@ -7,6 +7,8 @@ description: >
 adapters: [document, paper, dak]
 profiles: [document, paper]
 consulted: true
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # A folio's README — the folio owns the file, the platform owns the markers

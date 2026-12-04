@@ -14,6 +14,8 @@ description: >
   sibling-PR comment protocol, backlog-found PR spin-up, handover docs)
   from `sdlc-core/integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # /canonical-watcher

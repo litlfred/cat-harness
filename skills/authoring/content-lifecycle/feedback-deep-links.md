@@ -6,6 +6,8 @@ description: >-
   per changed page with the same page on main, pages taken from the change
   rather than chosen, the third state said rather than hidden, and the request
   placed where the person will look.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The deep-link rule — every request for feedback

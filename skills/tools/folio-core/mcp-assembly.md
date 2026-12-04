@@ -4,6 +4,8 @@ description: >
   Compose several Tool nodes into one MCP service — naming, collisions,
   grouping and versioning. Read when a service will expose more than one tool,
   or when two layers' tools land in the same namespace.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # MCP assembly — many Tools, one service, one namespace

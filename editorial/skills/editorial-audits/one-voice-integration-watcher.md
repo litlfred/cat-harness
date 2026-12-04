@@ -19,6 +19,8 @@ description: >
   flake, sibling-PR comment protocol) from
   `integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # /one-voice-integration-watcher

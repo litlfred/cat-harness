@@ -11,6 +11,8 @@ description: >
 consulted: true
 graph-typologies:
   - glossary
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Term disagreement — the extractor and the terminology disagree

@@ -6,6 +6,8 @@ description: >
   deployment, commit SHA stamping, and cleanup.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Feature-branch staging

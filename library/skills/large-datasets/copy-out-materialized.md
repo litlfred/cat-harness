@@ -4,6 +4,8 @@ description: >
   Materialized content is read-only. To work on it you take a copy into your
   own folio/, and the copy records what it is a copy of — the local-provenance
   edge, which is not the upstream one.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Working on materialized content — copy it out

@@ -6,6 +6,8 @@ description: >
   same step for a staging preview and for a release — only the root URL and
   the target differ. Names the target's Tool, never its steps: GitHub Pages
   (`gh-pages`) is one Tool, and it carries its own subprocess.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Render a Knowledge Graph to a CDN

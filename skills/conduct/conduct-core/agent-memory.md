@@ -11,6 +11,8 @@ consulted: true
 graph-typologies:
   - memory
   - waiver
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Subagent memory — what a durable entry may claim

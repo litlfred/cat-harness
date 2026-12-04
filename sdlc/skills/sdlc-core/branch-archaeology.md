@@ -10,6 +10,8 @@ description: >
   answering "which branches can go?" or "what work never landed?".
 graph-typologies:
   - beans
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Branch archaeology: what each branch holds that main does not

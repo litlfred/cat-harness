@@ -5,6 +5,8 @@ description: >
   published site, and report each defect with its source file and line. The
   generic half: what the HTML path is, which patterns break it, and how to look
   at the result. A content type adds its own rows through a refinement skill.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # HTML rendering QC

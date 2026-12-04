@@ -2,6 +2,8 @@
 name: swimlane-glossary
 graph-typologies:
   - swimlane-glossary
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Swimlane Glossary Skill

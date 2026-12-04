@@ -9,6 +9,8 @@ description: >
   source graph and hydrated materialized graph views.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # NPM Knowledge Graph Distribution

@@ -9,6 +9,8 @@ description: >-
   staging preview's pictures are missing.
 user_invocable: true
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Visual diff — see a figure change

@@ -9,6 +9,8 @@ description: >-
 governs:
   - The tools layer
   - cat-harness
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Bun Runtime, Toolchain, and Multi-Repo Conventions

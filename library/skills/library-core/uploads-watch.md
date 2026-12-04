@@ -3,6 +3,8 @@ name: uploads-watch
 description: >
   Notice what has landed in the acquisition queue, and tell an arrival from a
   backlog. Reports; it never deletes, and never ingests on its own say-so.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Watching the queue

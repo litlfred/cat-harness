@@ -9,6 +9,8 @@ description: >
   evidence rule, the one rebuttal round, overrides, and how a per-head verdict
   composes with a merge train.
 allowed-tools: Read Bash Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Adversarial code review

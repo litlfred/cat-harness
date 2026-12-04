@@ -10,6 +10,8 @@ description: >
   explained before it is granted, how a grant is recorded, and the rules that no
   grant relaxes: never self-granted, generated projections are CI's, and merging
   to main is never a standing permission.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Agent permissions — asked for, explained, granted by a person, recorded

@@ -10,6 +10,8 @@ description: >-
 user_invocable: true
 satisfies:
   - "req:content-lifecycle#online-sequence-and-invariant-databases"
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Online sequence, knot-census, and number-theory database lookup

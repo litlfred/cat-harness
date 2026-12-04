@@ -5,6 +5,8 @@ description: >
   its pro, its con, what it changes downstream, and how reversible it is — in
   the prose that precedes the question, never inside the option labels. Required
   whenever a choice is handed to a person.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The comparison goes BEFORE the question, not inside the options

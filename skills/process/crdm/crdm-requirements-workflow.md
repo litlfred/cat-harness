@@ -5,6 +5,8 @@ graph-typologies:
   - requirements
 uses-methodology:
   - crdm
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # CRDM requirements workflow
@@ -175,7 +177,7 @@ For each requirement:
 2. **Proposed implementation:**
    - Skill file (name, location, description)
    - MCP tool registration (if applicable)
-   - Schema changes (Zod types, block kinds, constraints)
+   - Schema changes (Zod types, block kinds, constraints). **Fewer concepts, not more reuse.** Before proposing a schema, look for the one existing schema the design should sit in — the KG's schema nodes, `schemas/`, `bootstrap/schemas/`, the shared skill contracts in `schemas/skills/shared/` — and extend it by `$ref`. Do not stitch several unrelated schemas together: a design that needs many reused fragments is not cohesive and adds load. Record which schema the design extends, and why, if it needs a new one. See [`data-modelling`](../../kg/kg-core/data-modelling.md) §"Reduce, reuse, recycle".
    - Pipeline changes (validators, renderers, scripts)
 3. **Acceptance criteria** — testable conditions
 4. **Consumer burden** — see below. A requirement that shifts work onto the
@@ -243,7 +245,7 @@ without first deriving a filename. See
 
 **Input:** defined requirements
 
-1. **Schema impact** — which types, constraints, builders change?
+1. **Schema impact** — which types, constraints, builders change? Check the design against the reuse rule: name the one existing schema it extends, and flag for consolidation any design that adds a schema where one fits, or that pulls in more than three other schema documents (`kg:audit`'s `skill-contract-cohesive` enforces this for skill contracts). See [`data-modelling`](../../kg/kg-core/data-modelling.md) §"Reduce, reuse, recycle".
 2. **Pipeline impact** — which scripts under `pipeline/` are affected?
 3. **Adapter impact** — paper, document, dak? Does it ripple?
 4. **QA impact** — new criteria? Modified criteria? Registry changes?

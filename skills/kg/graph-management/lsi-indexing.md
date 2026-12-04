@@ -14,6 +14,8 @@ graph-typologies:
 uses-methodology:
   - lsi
   - correspondence-analysis
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # LSI indexing — the platform's application of `methodologies/lsi.md`

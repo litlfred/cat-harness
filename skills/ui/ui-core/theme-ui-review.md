@@ -6,6 +6,8 @@ description: >
   determine what the assets and the UI will be. At ingestion only; called from
   ingest-theme. Measures rather than asserts, and raises
   findings rather than fixing them.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # At ingestion, and only at ingestion

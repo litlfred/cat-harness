@@ -9,6 +9,8 @@ conformsTo:
   - w3c-n-quads
 graph-typologies:
   - skills
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Named Query Execution across CLI, MCP, and Web

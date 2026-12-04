@@ -10,6 +10,8 @@ profiles: [document, paper]
 consulted: true
 graph-typologies:
   - processes
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Processes are BPMN, and the diagrams are executable

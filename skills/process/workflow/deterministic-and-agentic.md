@@ -8,6 +8,8 @@ description: >
 consulted: true
 uses-methodology:
   - hybrid-llm-deterministic
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # The deterministic-to-agentic spectrum

@@ -9,6 +9,8 @@ description: >
   usually says "this is not a new kind".
 consulted: true
 allowed-tools: Read Grep Glob Bash
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Layer kinds — naming one, and what a new kind must declare

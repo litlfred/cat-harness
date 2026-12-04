@@ -13,6 +13,8 @@ description: >
   `check:journey-refs` gate that every reference they name resolves. Read
   before writing a journey or a workshop, before declaring the viewer, and
   before building a journey walkthrough app of your own.
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Journey maps — journeys and workshops as nodes

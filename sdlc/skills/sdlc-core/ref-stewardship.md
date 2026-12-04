@@ -10,6 +10,8 @@ description: >
   writes to this branch", "coalesce these pushes", and before giving any ref a
   concurrency policy.
 user_invocable: false
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Ref stewardship — one ref, many writers, one steward

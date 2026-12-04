@@ -7,6 +7,8 @@ description: >-
   how requirements project to open standards (ReqIF, OSLC-RM) while keeping bootstrap
   strictly decoupled.
 user_invocable: false
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Specification and requirements management

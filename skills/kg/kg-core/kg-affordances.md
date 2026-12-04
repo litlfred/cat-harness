@@ -9,6 +9,8 @@ adapters: [document, paper, dak]
 profiles: [document, paper]
 tested-by:
   - schemas/kg-affordances.test.ts
+input: schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Knowledge graph affordances — browse, materialise, instantiate, copy-into-folio

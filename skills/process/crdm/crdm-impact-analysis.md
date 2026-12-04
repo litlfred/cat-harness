@@ -5,6 +5,8 @@ description: >
   Systematic scan across 7 dimensions: schema, pipeline, adapter, folio,
   skill, migration, and test/documentation impact. Produces a structured
   assessment for posting to the GitHub issue.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/message.schema.json
 ---
 
 # Phase 4 — Impact analysis (detail)
