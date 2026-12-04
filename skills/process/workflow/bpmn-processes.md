@@ -10,6 +10,8 @@ profiles: [document, paper]
 consulted: true
 graph-typologies:
   - processes
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Processes are BPMN, and the diagrams are executable

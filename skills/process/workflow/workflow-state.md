@@ -7,6 +7,8 @@ description: >
   one answer rather than two.
 graph-typologies:
   - workflow-state
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # State in a running process

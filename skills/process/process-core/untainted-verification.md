@@ -5,6 +5,8 @@ description: >-
   checker and an adjudicator are dispatched with controlled context, the three
   rules that make it a measurement rather than a ritual, and the third state
   that lets it gate at all.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Untainted verification — the producer never writes the verdict

@@ -1,5 +1,7 @@
 ---
 name: qa-report-signing
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # QA report signing — two routes, chosen by the performer's reach

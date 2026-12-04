@@ -5,6 +5,8 @@ description: >
   what, how feedback maps to work items, and the path from review to approval to
   release. Works with prepare-merge-auto for mechanics and release-lifecycle
   for the broader flow.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Code review process — from PR to release approval

@@ -5,6 +5,8 @@ description: >-
   decided and why, what is left open — with the memory tools, so
   the next person or agent to pick the work up starts where you stopped. Read
   when you are handed a piece of work, and before you stop working on it.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Keep the context of your work

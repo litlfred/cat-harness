@@ -18,6 +18,14 @@ A criterion's reviewer entries disagree and no mechanism can settle them: this i
 - Skill: `content-feedback`.
 - What: Each provider says what it found and on what evidence.
 - Record it: `workflow_complete` with `node: "A_StateFinding"`.
+- next: → `A_RunChecks` (Run every mechanical check; record each verdict)
+
+### 2. Run every mechanical check; record each verdict (`A_RunChecks`)
+
+- Who: the `Feedback provider` lane (role `feedback-provider`).
+- Skill: `platform-gates`.
+- What: Before anything is adjudicated, every mechanical check that applies has RUN and its verdict is in the QA report.
+- Record it: `workflow_complete` with `node: "A_RunChecks"`.
 - next: → `GW_Adjudicable` (Are both sides present?)
 
 ### Decide — Are both sides present? (`GW_Adjudicable`)
@@ -27,7 +35,7 @@ A criterion's reviewer entries disagree and no mechanism can settle them: this i
   - «both sides present» → `A_Dispatch` (Dispatch with adjudicator_sees — never the artefact)
   - «only one side» → `End_NotAdjudicable` (Not adjudicable — it is a review, a gate, or a bug report)
 
-### 2. Dispatch with adjudicator_sees — never the artefact (`A_Dispatch`)
+### 3. Dispatch with adjudicator_sees — never the artefact (`A_Dispatch`)
 
 - Who: the `Adjudicator` lane (role `adjudicator`).
 - Skill: `untainted-verification`.
@@ -39,14 +47,29 @@ A criterion's reviewer entries disagree and no mechanism can settle them: this i
 
 - The instance completes here: Each of those has somewhere else to go, and sending it there is the outcome rather than a failure of this process. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-### 3. Adjudicate the disagreement (`A_Adjudicate`)
+### 4. Adjudicate the disagreement (`A_Adjudicate`)
 
 - Who: the `Adjudicator` lane (role `adjudicator`).
 - Skill: `adjudication`.
 - What: The judgement itself, and the one step nothing here can check: if a mechanism could decide it, the process would not have been entered.
 - Record it: `workflow_complete` with `node: "A_Adjudicate"`.
-- next: → `End_Adjudicated` (Adjudicated, with the reason recorded)
+- next: → `GW_Clear` (Decidable without asking?)
+
+### Decide — Decidable without asking? (`GW_Clear`)
+
+- Can the adjudicator judge from what it was given, or does it need to know what the author or editor meant?
+- Call `workflow_complete` with `node: "GW_Clear"` and `outcome` set to the label that holds:
+  - «yes» → `End_Adjudicated` (Adjudicated, with the reason recorded)
+  - «no» → `Call_Clarify` (Ask the author or editor)
 
 ## Done — Adjudicated, with the reason recorded (`End_Adjudicated`)
 
 - The instance completes here: The judgement and its reason, and nothing about what follows from them. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
+
+### 5. Ask the author or editor (`Call_Clarify`)
+
+- Who: the `Adjudicator` lane (role `adjudicator`).
+- Skill: `untainted-verification`.
+- What: The adjudicator's question goes to whoever wrote or owns the content, about intent only, so the adjudicator still never sees the artefact.
+- A subprocess (`Process_Clarification`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
+- next: → `A_Adjudicate` (Adjudicate the disagreement)

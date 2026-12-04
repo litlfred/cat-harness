@@ -4,6 +4,8 @@ description: >
   Why every scrim is measured over PURE BLACK rather than over the art actually
   in use, what the AAA floor is, and why the high-contrast pair declares no
   backdrop at all. The CONSUMER stage that says what the ink must survive.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Contrast: measured over the darkest thing that could be there

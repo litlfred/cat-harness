@@ -1,6 +1,8 @@
 ---
 satisfies:
   - "req:serving-a-rendering#declared-media-type"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Serving a rendering — endpoints, MIME types, and what each host can enforce

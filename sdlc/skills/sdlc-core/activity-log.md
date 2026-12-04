@@ -1,3 +1,7 @@
+---
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
+---
 # Activity log — what an agent did, kept out of the graph
 
 **Write an entry when you start a task, when you end one, and whenever you

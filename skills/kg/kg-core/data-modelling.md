@@ -6,6 +6,10 @@ description: >
   the tools can read it. Process-agnostic technique; the CRDM phase that
   invokes it is `crdm-data-model`.
 allowed-tools: Read Grep Glob Bash
+satisfies:
+  - req:skill-io-contract#reuse-first
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Data modelling — the entities, before the fields
@@ -77,6 +81,23 @@ declared `schemas` directory, and a node kind that `kg-export` knows —
 **And ship a reader in the same change**, because a field that is only
 documentation goes inert. A field with no consumer is not a model, it is a
 comment with punctuation.
+
+### 6a. Reduce, reuse, recycle — fewer concepts, not more reuse
+
+**The goal is less for a reader to hold in their head** (owner, 2026-12-04:
+*"reduce overall cognitive load (so dont scatter and get a million things to
+reuse if not a cohesive design)"*). Reuse serves that goal; it is not the goal.
+
+1. **Reduce.** Search what exists first: the KG's schema nodes, `schemas/`,
+   `bootstrap/schemas/` and the shared skill contracts (`message` in bootstrap, the rest in
+   `schemas/skills/shared/`).
+2. **Reuse.** Extend the ONE schema the design sits in by `$ref` (`allOf`).
+3. **Recycle.** Change a close-but-wrong schema rather than copy it.
+4. **Do not scatter.** More than three schema documents in one design means consolidate.
+5. **Record** which schema the design extends, and why, if it needs a new one.
+
+Skill I/O contracts follow the same rule: four shared cores, markdown first
+(`req:skill-io-contract`; see `skill-registration`).
 
 ### 7. Model VARIATION as inheritance, and earn a new kind with BEHAVIOUR
 

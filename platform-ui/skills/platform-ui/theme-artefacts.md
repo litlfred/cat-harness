@@ -4,6 +4,8 @@ description: >
   The per-surface SPECIALISATION layer — sticky, landing board, docs
   background, navbar avatar. Only what DIFFERS lives here; the general rule
   lives in its stage. Read this last, after the stage that owns your question.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Per-artefact specialisation

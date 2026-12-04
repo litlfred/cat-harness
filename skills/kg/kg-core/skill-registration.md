@@ -6,6 +6,11 @@ description: >
   leaves to you, why running it once is not enough, and the two orphan directions
   it reports rather than fixes. Read this before adding, renaming or removing a
   skill.
+satisfies:
+  - req:skill-io-contract#contract-declared
+  - req:skill-io-contract#markdown-root
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Adding a skill
@@ -41,6 +46,17 @@ file is also committed on `main` and `kg:audit:check` reads it, so
 `skill:register` writes it — but a judgement about your skill (an agent's voice review, a pair
 attestation) does not go in it: that is `test/attestations/kg-qa/…`, on `main`,
 because no writer can regenerate it.
+
+**And the skill file itself owes its I/O contract** (owner, 2026-12-04;
+`req:skill-io-contract`): front matter naming `input:` and `output:`. A skill
+that talks with a person or an agent starts from the almost schema-free
+markdown message bootstrap publishes (`schemas/skills/shared/message.schema.json` there), and everything
+else enriches it: `target`, `findings`, `change-set`. Write the skill's own
+contract only for fields none of the four has, extending one by `$ref`
+([`data-modelling`](data-modelling.md) §6a). A system-to-system contract is a
+plain schema without markdown. `kg:audit` fails a skill without a contract
+(`skill-contract-declared`) and flags a duplicate or scattered one
+(`skill-contract-cohesive`).
 
 Then a cascade: the schema reference, the glossary and its SKOS export, the
 auto-docs index and the detangle measurements all read something that just

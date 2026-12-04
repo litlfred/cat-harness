@@ -5,6 +5,8 @@ description: >
   whoever adjudicates a gate, and of the agent that assembles the citations for
   them. Every overrule of a mechanical finding carries a note, and every note
   cites corpus evidence.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # A decision is not a finding, and neither is a substitute for the other

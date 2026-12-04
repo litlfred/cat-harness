@@ -7,6 +7,8 @@ description: >
 consulted: true
 graph-typologies:
   - qa
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QA witnesses — the published projection of every verdict

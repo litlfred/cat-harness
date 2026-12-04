@@ -12,6 +12,8 @@ description: >
 adapters: [document, paper, dak]
 profiles: [document, paper]
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # `index.config.json`: what this checkout instantiates

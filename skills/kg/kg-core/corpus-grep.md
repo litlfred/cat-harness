@@ -9,6 +9,8 @@ description: >
   only after all four paths come back empty (modulo the originating
   file itself).
 allowed-tools: Grep Glob Read Bash
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Corpus-Grep Skill

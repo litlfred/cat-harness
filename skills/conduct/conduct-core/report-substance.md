@@ -6,6 +6,8 @@ description: >
   is a defect: correcting your own claim, and absence-of-evidence results.
   Raising a decision anywhere is asking a question. And how to link the files
   you changed so the links survive.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # A short report cuts ceremony, never content

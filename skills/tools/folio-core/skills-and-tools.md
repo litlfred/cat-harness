@@ -6,6 +6,8 @@ description: >
   about to name a vendor, a CLI, a binary or an API endpoint.
 governs:
   - cat-harness/tools
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Skills and Tools — the skill says what, the Tool says how
@@ -327,8 +329,12 @@ a **finding**, not a false positive to suppress. Two names for one input, across
 a skill and the Tool claiming to implement it, means an agent reading the
 contract cannot call the Tool.
 
-**Three states, as everywhere.** No contract (the common case, not a defect) is
-`undefined`; a contract requiring nothing is `[]` and passes; a contract that is
+**Three states, as everywhere.** No contract is `undefined` — a defect since
+2026-12-04, which `kg:audit`'s `skill-contract-declared` reports, not this
+check; a contract requiring nothing is `[]` and passes; a contract from the
+shared agent-facing set (`schemas/skills/shared/`) is how the skill talks with
+a person or an agent, not the system contract a Tool's ports implement, so it
+is not compared; a contract that is
 declared but missing or unparseable is reported and **fails**, never counted as
 agreement. An external `https://` contract is not fetched by this offline check.
 

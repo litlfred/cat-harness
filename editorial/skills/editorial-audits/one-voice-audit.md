@@ -1,5 +1,7 @@
 ---
 name: one-voice-audit
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # One-Voice Audit

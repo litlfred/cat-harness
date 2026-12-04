@@ -5,6 +5,8 @@ description: >-
   whenever any step after the publish button fails —
   the verifier set, how to add a verifier, what is in scope, and how the
   publication manager triages the one alert.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Publish verification, and the one alert

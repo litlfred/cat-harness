@@ -9,6 +9,8 @@ description: >
   "the build restored nothing", "who refreshes this cache", and when adding a
   new cache to a folio.
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Repository cache manager — the other caches, one lane

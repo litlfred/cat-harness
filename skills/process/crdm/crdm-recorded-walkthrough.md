@@ -8,6 +8,8 @@ description: >
   point at the screen, and every requirement traced to a timestamp. Use when
   someone uploads a meeting recording, a Teams/Zoom transcript (.vtt, .docx)
   or both, and asks for requirements from it.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Requirements from a recorded walkthrough

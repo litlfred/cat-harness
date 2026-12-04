@@ -9,6 +9,8 @@ consulted: true
 graph-typologies:
   - external-schema
   - schemas
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Managing a schema — the graph, the viewer, and the three answers that are not "fine"
@@ -149,6 +151,9 @@ reader *and* stale relations in the drawing.
 
 1. **Model first** — [`data-modelling`](data-modelling.md). A field on the
    wrong entity is the error no schema check can catch.
+   Then **reduce, reuse, recycle** (its §6a): search the existing schemas
+   first, extend the one the design sits in, and add a new schema only when
+   none fits, recording which were considered. Fewer concepts, not more reuse.
 2. Write the Zod schema in `.ts`. The type is `z.infer<typeof Schema>`, never
    declared alongside it.
 3. **Tag the module** — `@graphNode schema`, or `@graphNode none — <reason>`

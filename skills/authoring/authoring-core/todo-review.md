@@ -6,6 +6,8 @@ description: >
   Provide overview, let them pick a chapter/section, then review and
   iterate until done.
 allowed-tools: Read Edit Bash Grep Glob WebFetch AskUserQuestion Agent
+input: schemas/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Todo Review Skill

@@ -5,6 +5,8 @@ description: >
   declaration, generation, contrast — with producer/consumer as the direction
   each stage faces, and per-artefact specialisation last. Read this to find
   which stage owns the fact you need; read the stage for the fact.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Theming, split on the stage it fails at

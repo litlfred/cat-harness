@@ -7,6 +7,8 @@ description: >
   an undeclared declarer is counted, and the stored record holds the relation
   rather than the census.
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Audit coverage — measured, with denominators

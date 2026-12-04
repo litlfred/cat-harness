@@ -22,6 +22,8 @@ description: >
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
 uses-methodology:
   - consensus-grounded-subject-evaluation
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # /devils-advocate-watcher

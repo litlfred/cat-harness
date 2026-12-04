@@ -10,6 +10,8 @@ description: >-
 user_invocable: true
 satisfies:
   - "req:content-lifecycle#online-sequence-and-invariant-databases"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Online sequence, knot-census, and number-theory database lookup

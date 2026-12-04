@@ -8,6 +8,8 @@ description: >
   check consistent KG-kind-bound empirical and trusted-data-observatory references.
 user_invocable: true
 allowed-tools: Read Edit Bash Grep Glob
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Negative-Voice, Subject-Matter Audience & Empirical Reference Review

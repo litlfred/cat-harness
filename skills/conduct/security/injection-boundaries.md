@@ -5,6 +5,8 @@ description: >
   strings, and archive members. What the gate covers, why a step output carries
   a severity rather than having one, and the argv rule.
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Injection — the value became program

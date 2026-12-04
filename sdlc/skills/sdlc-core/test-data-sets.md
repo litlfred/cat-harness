@@ -17,6 +17,8 @@ lifecycle-stages:
   - author
   - test
   - review
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Test Data Sets & SME Case/Verdict Review

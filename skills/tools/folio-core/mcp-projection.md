@@ -5,6 +5,8 @@ description: >
   skill/Tool vocabulary onto the current MCP standard. Read before exposing a
   CLI tool over MCP, or when asked how an agent stands a service up.
 consulted: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # MCP projection — turning a Tool node into an MCP service

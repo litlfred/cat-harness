@@ -8,6 +8,8 @@ description: >
   defect. Applies to a bug fix, a schema change, a detector, or a claim in a
   paper. Use after the fix works and before the pull request.
 user_invocable: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Generalise the fix, then attack the generalisation

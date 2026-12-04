@@ -1,5 +1,7 @@
 ---
 name: editor
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Editor Skill

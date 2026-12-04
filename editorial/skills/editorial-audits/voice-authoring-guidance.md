@@ -7,6 +7,8 @@ description: >
 allowed-tools: Read Edit Bash Grep Glob
 graph-typologies:
   - voices
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Voice authoring guidance

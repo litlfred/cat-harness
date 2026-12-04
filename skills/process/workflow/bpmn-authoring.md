@@ -211,6 +211,11 @@ rendered SVG.
 
 Do not import these from style guides or model output; each was checked:
 
+- **"Miller's law" as a 7-element cap.** Miller's 1956 limit is on chunks a
+  reader holds at once (now measured at 3 to 5), not on elements in a diagram.
+  Use it to group lanes, subprocesses and gateway branches a reader compares,
+  not to count tasks: [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
+
 - **Mandatory left-to-right flow.** Figl & Strembeck 2015 (44 people) found
   no significant difference in accuracy or time across four directions.
   Lay out left-to-right for consistency, not because it reads faster.

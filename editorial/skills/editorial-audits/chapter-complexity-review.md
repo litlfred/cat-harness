@@ -7,6 +7,8 @@ description: >
   Uses Graphviz for visualisation and brute-force permutation search
   for optimal section ordering.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Chapter Complexity Review

@@ -7,6 +7,8 @@ description: >-
   seventeen moves for measurement, ordering, judgement and enforcement.
 satisfies:
   - "req:content-lifecycle#one-nonconstructive-axiom"
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Graph detanglement — the practice, not the migration

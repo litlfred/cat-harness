@@ -8,6 +8,8 @@ description: >
   the three pdf.js behaviours that were measured rather than assumed. Read
   before putting a PDF on a page, before bumping the pdf.js pin, and when an
   embedded viewer shows an empty frame.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Inline PDF viewer — a pinned pdf.js, installed at build time

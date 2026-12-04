@@ -8,6 +8,8 @@ description: >-
   answer.
 agents:
   - platform-boundary-guard
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Offering the knowledge graph

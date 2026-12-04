@@ -12,6 +12,8 @@ description: >
   for review. Locale sign-off is a separate act, not this one.
 graph-typologies:
   - translation-sources
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Translation adjudication — the review loop

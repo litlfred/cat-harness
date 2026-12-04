@@ -16,6 +16,8 @@ metadata_fields:
   - "Feature Branch"
   - "Created"
   - "Status"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Feature Specification: [Feature Name]

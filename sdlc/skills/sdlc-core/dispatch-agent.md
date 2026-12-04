@@ -6,6 +6,8 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, Schedule
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
   - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Parallel worker dispatch with live progress telemetry and human-consumable monitoring

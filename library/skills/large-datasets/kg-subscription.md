@@ -7,6 +7,8 @@ description: >
   repository a substrate, choosing subgraphs, assets and harnesses, the five
   gates, instantiating a harness so it reaches the navbar, moving the pin, and
   what never to do.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Subscribing to a knowledge graph
