@@ -92,7 +92,11 @@ columns are where it already exists in the graph.
 
 ### The pattern as a process
 
-[`processes/process/propose-and-cull.bpmn`](../processes/process/propose-and-cull.bpmn)
+[`processes/process/propose-and-cull.bpmn`](../processes/process/propose-and-cull.bpmn),
+run by the skill
+[`propose-and-cull`](../skills/process/process-core/propose-and-cull.md) (its
+I/O contract carries the facts the outcome table
+[`cull-outcome.dmn`](../processes/process/decisions/cull-outcome.dmn) reads),
 draws the loop every process instantiates: choose the skill, propose, run the
 declared culls, then one of four outcomes — **accept**, **repair and
 re-propose** (bounded), **adjudicate** (a cull could not decide), or **hand to
