@@ -10,7 +10,7 @@
     {
       "harness": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761"
+      "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b"
     }
   ],
   "instances": [
@@ -46,7 +46,7 @@
     {
       "instance": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "sha": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
+      "sha": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
       "upstreamRoot": "",
       "path": "bootstrap-tools",
       "via": "bootstrap-tools",
@@ -60,15 +60,15 @@
           "id": "*",
           "path": "bootstrap-tools",
           "upstreamPath": ".",
-          "treeDigest": "6f55872e8b346457098e928d6b1dd7a50987f015fadf2b01660770e842344ba5",
-          "files": 138
+          "treeDigest": "0ec5c0054a7fec1a354c0044b713c768ad1cf091c3b9466d6c44f97a5341242e",
+          "files": 139
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-24",
-        "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
+        "on": "2026-12-04",
+        "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
         "approver": "declared",
         "standing": {
           "follows": "main",
