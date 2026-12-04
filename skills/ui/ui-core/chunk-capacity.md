@@ -125,7 +125,8 @@ cannot judge whether a grouping is *meaningful*; that is the reviewer's job, in
 
 - [`wireframe-design-review`](wireframe-design-review.md): every new or changed
   UI is mocked up and **shown to the requester in the conversation** before it
-  is built; apply this skill in the design intent and the review.
+  is built, as the bare design with explanations beside it; apply this skill
+  in the design intent and the review.
 - [`ui-accessibility`](ui-accessibility.md): cognitive load is an accessibility
   concern (WCAG 3 / COGA).
 - [`interaction-modality`](../../conduct/conduct-core/interaction-modality.md),

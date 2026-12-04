@@ -543,7 +543,7 @@ prioritised backlogs, options and outlines. Group what they must compare into
 
 When a requirement changes a rendered surface, the mockup is **shown to the
 requester in the conversation** (screenshots as images, or a rendered preview
-link) before Phase 6 builds anything. This is required, not optional: Design
+link) before Phase 6 builds anything. The mockup is the bare design; explanations sit beside it, never inside it, and a change is shown as separate before and after images, each explained outside the image. This is required, not optional: Design
 use of [`wireframe-design-review`](../../ui/ui-core/wireframe-design-review.md),
 step "Showing it to the requester", and its output records it in
 `chosen.shown`.

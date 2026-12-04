@@ -140,7 +140,8 @@
           "type": "object",
           "required": [
             "inConversation",
-            "at"
+            "at",
+            "clean"
           ],
           "description": "Proof the candidates were put in front of the person before they chose, in the conversation they are working in (not only in an issue or pull request). Required: a choice recorded without it is not a choice the person made on seeing the design.",
           "properties": {
@@ -158,6 +159,19 @@
               "type": "string",
               "format": "uri",
               "description": "A link to the message or comment that showed them, where one exists."
+            },
+            "clean": {
+              "type": "boolean",
+              "const": true,
+              "description": "The images shown are the design only: no explanations, callouts or narrative drawn into them. Explanations were attached beside each image as separate text, after one plain line saying what is mocked up."
+            },
+            "before": {
+              "type": "string",
+              "description": "For a change to an existing surface: repository-relative path of the clean BEFORE image, shown separately from the after image."
+            },
+            "after": {
+              "type": "string",
+              "description": "For a change to an existing surface: repository-relative path of the clean AFTER image."
             }
           }
         }
