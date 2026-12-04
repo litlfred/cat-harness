@@ -107,3 +107,7 @@ and Lean API docs belong to the paper layer: see `build-pdf` and
 - `before-after-preview` and
   `rendered-impact`: reviewing a
   rendered change.
+
+**Grouping API reference.** Overview pages group modules and types into 3 to 5
+named groups by task and keep the order stable across versions:
+[`chunk-capacity`](chunk-capacity.md) §API and library reference documentation.

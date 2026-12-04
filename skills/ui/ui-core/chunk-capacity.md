@@ -5,7 +5,8 @@ description: >
   simultaneous comparison (Cowan), with 7±2 only as the older warning line, and
   the limit counted in chunks, which grouping raises (Miller). Applies to any
   classification or category scheme, menus and navigation, tables of contents
-  and chapter outlines, decision-card options, QA and status reports, and
+  and chapter outlines, overviews and syntheses of notes or discussion for a
+  paper, chapter or section, API and library reference documentation, decision-card options, QA and status reports, and
   charts. Says how to group rather than cut, when a long list is fine, how to
   exempt one, and how to run the check (check:chunk-capacity). The evidence and
   what it does NOT support: methodology chunk-capacity.
@@ -68,6 +69,36 @@ menus.
 - A chapter introduction names its 3–5 parts and what each is for.
 - Order siblings by the reader's path (dependency, chronology, importance),
   and keep that order the same wherever the outline appears.
+
+### Overviews and syntheses of notes or discussion
+
+Overviews of a paper, a chapter or a section, and summaries of notes or a
+discussion, follow the same rule.
+
+- Lead with **3–5 key points**, each one sentence, ordered by importance.
+  Everything else hangs under one of them or goes.
+- Group by what the reader needs, not in the order the notes or the
+  discussion happened. Merge points that say the same thing before counting.
+- Each point links to where it is developed (section, block, thread), so the
+  overview indexes by location rather than making the reader search (Larkin
+  and Simon 1987).
+- Write sentences, not nested bullets. A bullet hierarchy loses the relations
+  between points (Tufte, lists notebook).
+- Decisions and open questions are their own group, kept apart from findings.
+
+### API and library reference documentation
+
+- The overview page groups modules, classes or endpoints into **3–5 named
+  groups** by what a user is trying to do. Alphabetical order belongs in the
+  index, not the overview.
+- Within a type, group members by task (create, query, change, convert) when
+  there are more than about 7.
+- Keep the grouping and order stable across versions, so people find things
+  where they saw them before (Todi 2021).
+- A full alphabetical index is a scanned list, so exempt it.
+
+These two are applications of the capacity finding. No study in the evidence
+tests API documentation or meeting summaries directly.
 
 ### Decision cards and questions
 
