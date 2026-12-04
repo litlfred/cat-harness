@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_269 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_270 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (17)
 
@@ -255,7 +255,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`upload-routes`](library/skills/library-core/upload-routes.md) | How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the… |
 | [`uploads-watch`](library/skills/library-core/uploads-watch.md) | Notice what has landed in the acquisition queue, and tell an arrival from a backlog. |
 
-**`sdlc/skills/sdlc-core/`** (66) (opt-in `cat-harness.sdlc`)
+**`sdlc/skills/sdlc-core/`** (67) (opt-in `cat-harness.sdlc`)
 
 | Skill | What it is for |
 |---|---|
@@ -317,6 +317,7 @@ _269 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `stalled-agent-triage` | Triage incoming work from stalled agents AND govern returning-agent re-entry after another session advanced the repository. |
 | `swarm-management` | Decide whether to run parallel agents at all, and if so how many, at which model level, against which decomposition. |
 | `swarm-monitor` | Supervises any active multi-agent swarm bound to a parent Swarm Work Item (`epic` or `milestone` in `beans`) on event-driven wakeups and a 2-to-4-minute fallback timer: maintains measurable exit… |
+| `swarm-status-report` | Write a read-only status snapshot of a multi-agent swarm for a person: a header with local and UTC time and one line on whether anything needs them, then fixed tables (merge queue and host health,… |
 | `test-data-sets` | Curating fixed (committed, cited, SME-reviewed) and generated (template + params + seed recipe, never stored materialised) test data sets in separately declared graph directories, with… |
 | `test-engineer` | Test Engineer Skill |
 | `test-plan-execution` | Run a `test-plan/v1` against a system under test and take it to a certification decision — the five lanes of `test-plan-execution.bpmn` (requester, tester, untainted checker, certifier, attestation… |

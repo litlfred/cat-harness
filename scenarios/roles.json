@@ -865,6 +865,7 @@
         "work-plan-restructure",
         "dispatch-agent",
         "swarm-monitor",
+        "swarm-status-report",
         "research-manager",
         "turn-reporting",
         "interaction-modality"
@@ -883,6 +884,7 @@
       ],
       "skills": [
         "swarm-monitor",
+        "swarm-status-report",
         "dispatch-agent",
         "idle-backlog",
         "handover-report",
