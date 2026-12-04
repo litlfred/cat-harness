@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/cat-harness/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/cat-harness/v0/"
     }
   ],
   "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/cat-harness/source/miller-1956-magical-number-seven",
@@ -24,7 +24,6 @@
     "doc_id": "miller-1956-magical-number-seven",
     "title_source": "referenced",
     "title_from": "referenced.json identity.title",
-    "source_url": "https://labs.la.utexas.edu/gilden/files/2016/04/MagicNumberSeven-Miller1956.pdf",
-    "disposition": "referenced source — recorded, text withheld by licence"
+    "disposition": "referenced source — an external publication, nothing copied"
   }
 }
