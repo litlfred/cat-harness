@@ -566,7 +566,16 @@
     li.appendChild(el("span", {
       class: "fa-workplan-bean-status is-" + b.status,
     }, b.status === "in-progress" ? "in progress" : b.status));
-    if (withId) li.appendChild(el("code", { class: "fa-workplan-bean-id" }, b.id.replace(/^.*-/, "")));
+    // The id links to the bean too (owner, 2026-12-04: "links to bean should
+    // be clickable"), so a reader who reaches for the id lands on the bean.
+    if (withId) {
+      var idCode = el("code", { class: "fa-workplan-bean-id" }, b.id.replace(/^.*-/, ""));
+      if (href) {
+        var idLink = el("a", { class: "fa-workplan-bean-id-link", href: href, title: b.id });
+        idLink.appendChild(idCode);
+        li.appendChild(idLink);
+      } else li.appendChild(idCode);
+    }
     li.appendChild(name);
     // A blocked bean says so here rather than only in the findings panel: the
     // reader who opened this epic is asking what is in it, and "blocked" is
