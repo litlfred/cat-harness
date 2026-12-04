@@ -7,8 +7,8 @@ description: >
   does it describe the SUBJECT or the RUN?
 adapters: [document, paper, dak]
 profiles: [document, paper]
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # "NOT clean" is a verdict about the RUN, not about your diff

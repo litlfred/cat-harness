@@ -9,8 +9,8 @@ description: >-
   or asks why coverage or QA say "no data"; and before adding a column.
 user_invocable: true
 allowed-tools: Read Grep Glob
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Review heat map — where to look first

@@ -4,8 +4,8 @@ description: >
   The general pattern for caching expensive compiled artefacts (Lean .oleans,
   FHIR ASTs) across builds. Defines branch-based storage, validity checking,
   exit code protocol, safety guards, and the restore→build→contribute loop.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Compiled Artefact Cache

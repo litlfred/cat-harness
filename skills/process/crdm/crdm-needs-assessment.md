@@ -5,8 +5,8 @@ description: >-
   Guide the BA through stakeholder identification, source material gathering,
   and synthesising a domain-language needs statement. Post to the GitHub issue
   and iterate until the BA confirms the need is correctly captured.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Phase 1 — Needs assessment (detail)

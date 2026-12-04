@@ -7,7 +7,7 @@ description: >
   or risky step, or whenever a steward or the owner says "prepare for
   handover". It is the producing half; `handover-report` is the format and
   `stalled-agent-triage` is the reader.
-input: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 

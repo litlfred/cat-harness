@@ -8,8 +8,8 @@ description: >
   Read this only when the deployment's work-plan Tool is the git branch.
 graph-typologies:
   - beans
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # The work plan on a git state branch

@@ -7,7 +7,7 @@ description: >
   any source you have not opened. Its central rule: a blocked network is not a
   missing document, and the two must never share a report.
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Literature search — finding the source a citation points at

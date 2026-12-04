@@ -4,8 +4,8 @@ description: >
   A skill can be satisfied by the neighbours of its mechanism while the mechanism
   is reachable from no Tool node. Read before concluding from check:tools that a
   command is reachable, and before adding a Tool node or a `maintains` claim.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Covered is not reachable — and `check:tools` cannot tell you which

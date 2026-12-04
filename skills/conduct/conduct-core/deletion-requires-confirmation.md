@@ -6,8 +6,8 @@ description: >
   counts as durable, the non-destructive move for each kind, and the rule that
   a workflow whose shape deletes something counts as a deletion nobody decided.
 allowed-tools: Read Grep Glob Bash
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Deletion requires explicit confirmation

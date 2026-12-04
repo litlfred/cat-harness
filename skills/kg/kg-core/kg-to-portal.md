@@ -5,8 +5,8 @@ description: >
   "the graph is in the repository" and "a reader's browser has the bytes", why
   a CDN is a layer rather than a publication host, and which decisions are the
   deployment's to make rather than the pipeline's.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # KG → package → distribution → portal

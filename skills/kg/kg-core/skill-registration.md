@@ -50,7 +50,7 @@ because no writer can regenerate it.
 **And the skill file itself owes its I/O contract** (owner, 2026-12-04;
 `req:skill-io-contract`): front matter naming `input:` and `output:`. A skill
 that talks with a person or an agent starts from the almost schema-free
-markdown message, `schemas/skills/shared/message.schema.json`, and everything
+markdown message bootstrap publishes (`schemas/skills/shared/message.schema.json` there), and everything
 else enriches it: `target`, `findings`, `change-set`. Write the skill's own
 contract only for fields none of the four has, extending one by `$ref`
 ([`data-modelling`](data-modelling.md) §6a). A system-to-system contract is a

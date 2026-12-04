@@ -5,7 +5,7 @@
   "description": "The message, enriched with what the skill changed. The output of a skill that writes: files, nodes, branches, pull requests or work items. The message says why; the fields say where, so a reviewer can open every change.",
   "allOf": [
     {
-      "$ref": "message.schema.json"
+      "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
     }
   ],
   "type": "object",

@@ -5,8 +5,8 @@ description: >
   a URL path versus a single identifier — why collapsing them is a defect,
   and how to find every sink that needs a check.
 consulted: true
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Path containment — two questions that look like one

@@ -4,8 +4,8 @@ description: >-
   How a domain-specific rule is kept out of the platform without being lost —
   the opt-in axis mechanism, why a profile is not a fence, and the test for
   whether a rule generalizes at all.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Domain fencing — keeping one folio's rules out of everybody's platform

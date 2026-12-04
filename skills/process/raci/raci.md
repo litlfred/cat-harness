@@ -10,8 +10,8 @@ allowed-tools: Read Grep Glob Bash
 consulted: true
 uses-methodology:
   - raci
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # RACI — involvement, over the graph that already exists

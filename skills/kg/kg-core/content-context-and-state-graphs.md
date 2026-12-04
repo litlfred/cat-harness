@@ -6,8 +6,8 @@ description: >
   classification of every kind with its reason, what a consumer may assume of
   each layer, and why agent memory is context rather than state.
 consulted: true
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Content, context and state graphs

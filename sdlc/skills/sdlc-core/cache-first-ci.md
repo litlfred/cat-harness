@@ -9,8 +9,8 @@ description: >
   classes, what a committer publishes, the 10 GB budget, and the hit-rate report.
 adapters: [document, paper, dak]
 profiles: [document, paper]
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Cache-first CI — a step is a pure function of its inputs

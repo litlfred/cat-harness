@@ -7,8 +7,8 @@ description: >
   shell and GitHub workflows, with the data and build formats left to their
   existing gates. Read it before writing or reviewing code in a language you
   have not touched here, and when adding a lint rule or gate.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Language expectations

@@ -6,8 +6,8 @@ description: >
   separately, with reasons — what it refuses.
 allowed-tools: Read Grep Glob Bash
 consulted: true
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Spec Kit — spec-driven development

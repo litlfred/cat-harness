@@ -8,8 +8,8 @@ description: >
   quantitative method-selection criteria from the MCDM literature.
 graph-typologies:
   - methodology
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Decision methodology selector

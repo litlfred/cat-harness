@@ -7,7 +7,7 @@ description: >
   iterate until done.
 allowed-tools: Read Edit Bash Grep Glob WebFetch AskUserQuestion Agent
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Todo Review Skill

@@ -8,7 +8,7 @@ description: >
   on a personal account, the recommended mechanism.
 adapters: [document, paper, dak]
 profiles: [document, paper]
-input: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 

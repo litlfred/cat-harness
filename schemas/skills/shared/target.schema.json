@@ -5,7 +5,7 @@
   "description": "The message, enriched with what the skill acts on. The input of a skill that works on named things: files, knowledge-graph nodes, pull requests, branches or work items.",
   "allOf": [
     {
-      "$ref": "message.schema.json"
+      "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
     }
   ],
   "type": "object",

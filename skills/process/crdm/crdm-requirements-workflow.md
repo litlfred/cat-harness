@@ -5,7 +5,9 @@ graph-typologies:
   - requirements
 uses-methodology:
   - crdm
-input: schemas/skills/shared/message.schema.json
+satisfies:
+  - req:skill-io-contract#reuse-first
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 

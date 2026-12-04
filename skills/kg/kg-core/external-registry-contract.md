@@ -8,8 +8,8 @@ description: >
   against, not instructions to read.
 tested-by:
   - schemas/external-registry-contract.test.ts
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # External registry — the role's contract
