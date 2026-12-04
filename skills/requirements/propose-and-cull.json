@@ -118,6 +118,24 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "checks-before-adjudication",
+      "label": "Mechanical checks run before adjudication, and their QA report goes to the adjudicator",
+      "conformance": "SHALL",
+      "requirement": "Before a case is adjudicated, every mechanical check that applies to it has been run and its verdict recorded. The checks must have RUN; they need not have passed, since a failing check is often why the case is being adjudicated. The QA report holding those verdicts, failures included, is part of what the adjudicator is given for its review. A check that could not run is reported as could-not-run, never as passed and never left out. Owner, 2026-12-04: 'mechanical checks need to be run (not passed) before adjudication. qa given to adjudication as part of review.'",
+      "successCriteria": [
+        {
+          "key": "checks-drawn-before-judgement",
+          "criterion": "Process_Adjudication runs the mechanical checks before the 'both sides present' gateway, so no path reaches A_Adjudicate without them.",
+          "verification": "inspection"
+        },
+        {
+          "key": "qa-report-in-brief",
+          "criterion": "A_Dispatch names the QA report, with every verdict including failures and could-not-run, as part of what the adjudicator sees.",
+          "verification": "inspection"
+        }
+      ]
     }
   ],
   "tags": [
