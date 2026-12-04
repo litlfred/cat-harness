@@ -73,6 +73,7 @@ The judgement and its reason, or a question for the author or editor. The adjudi
 | `scopedTo` | string | no | The subject hash the judgement holds for. It lapses when the subject changes and is never precedent. |
 | `qaReportConsidered` | array<string> | **yes** | The QA check ids the adjudicator read, so a judgement made without the report is visible. |
 | `questions` | array<string> | no | Required when status is needs-clarification: what the author or editor must say about intent. Never a question about the artefact's content the adjudicator was not given. |
+| `stagingLinks` | any | no | When the question asks the person to look at changed pages: the staging preview, one deep link per changed page with the same page on main, shown in the chat copy. When there is no preview, say so in `missing`. Rule: cat-harness skills/authoring/content-lifecycle/feedback-deep-links.md. |
 
 
 [Raw schema](https://github.com/litlfred/cat-harness/blob/main/schemas/skills/adjudication/output.schema.json){: data-fa-link="source" data-src="schemas/skills/adjudication/output.schema.json" data-repo="litlfred/cat-harness" } · [✎ Edit](https://github.com/litlfred/cat-harness/edit/main/schemas/skills/adjudication/output.schema.json){: .fa-edit-source data-fa-link="edit" data-src="schemas/skills/adjudication/output.schema.json" data-repo="litlfred/cat-harness" }
