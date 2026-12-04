@@ -11,6 +11,8 @@ satisfies:
   - "req:session-start#detect-role"
 graph-typologies:
   - policies
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Roles are swimlanes

@@ -5,6 +5,8 @@ description: >
   deliberately excluded from declared knowledge-graph typologies. Contrast with
   QA review mode, where reports land (build/benchmarks/ or reports/), and path
   guards preventing benchmark data from polluting the knowledge graph.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Benchmarking mode — reports across models, deliberately excluded from the KG

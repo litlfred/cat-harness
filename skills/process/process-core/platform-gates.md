@@ -6,6 +6,8 @@ description: >
   what a `*:check` failure is actually telling you to do.
 adapters: [document, paper, dak]
 profiles: [document, paper]
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # The platform's own gates — run what CI will run

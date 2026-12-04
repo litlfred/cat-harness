@@ -5,6 +5,8 @@ description: >
   other structured store: scope it, let materialize-remote gate it, land it in
   the library (permanent) or the kept, unpublished trashcan (trial), import it,
   and test the import. The gates are called, never copied.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Sample import

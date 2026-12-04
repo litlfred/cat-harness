@@ -8,6 +8,8 @@ triggers:
   - "narrative style"
   - "before committing narrative"
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # One-Voice Style Guide — Author Voice Profile

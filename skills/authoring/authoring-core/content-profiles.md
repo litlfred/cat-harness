@@ -6,6 +6,8 @@ description: >
   which needs only rules, and what profile enforcement catches that schema
   validation structurally cannot.
 consulted: true
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Content types — `document` is the base, a paper extends it

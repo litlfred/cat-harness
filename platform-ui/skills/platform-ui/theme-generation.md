@@ -4,6 +4,8 @@ description: >
   Turning a declared theme into CSS — `bun run cat themes:css` — and the single
   consumer-side failure this stage exists to stop: a theme with no CSS rule
   falls back to an opaque surface and paints over its own art.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Generating a theme's CSS

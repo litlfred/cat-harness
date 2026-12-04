@@ -9,6 +9,8 @@ adapters: [document, paper, dak]
 profiles: [document, paper]
 graph-typologies:
   - issue-marks
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Working an issue — announce, then re-check

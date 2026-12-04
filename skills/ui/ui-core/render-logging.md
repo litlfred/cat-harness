@@ -9,6 +9,8 @@ description: >-
 agents:
   - platform-boundary-guard
   - ci-health-watcher
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Render logging — the publish branch keeps its own history

@@ -8,6 +8,8 @@ description: >
   identifiers the standards already define. Signing is done by the parties'
   own systems; the harness verifies. Read before you add a signature slot, a
   trust anchor, a verifier, or a process that signs anything.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Signing — the process, not the code

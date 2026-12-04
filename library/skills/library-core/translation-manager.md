@@ -10,6 +10,8 @@ description: >-
   trip as run, and the per-locale QA report.
 graph-typologies:
   - translation-sources
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Translation manager

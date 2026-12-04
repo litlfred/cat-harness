@@ -7,6 +7,8 @@ description: >
   `methodology` graph and is not repeated here.
 uses-methodology:
   - swot
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Running a SWOT scan

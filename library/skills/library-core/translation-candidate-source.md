@@ -10,6 +10,8 @@ description: >
   producing candidates for review.
 graph-typologies:
   - translation-sources
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Translation candidate source — one interface, many engines

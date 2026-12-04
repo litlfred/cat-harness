@@ -9,6 +9,8 @@ description: >
   main, merge it only where the layer declares merge-when-green, and report source
   mistakes as one issue. Use for "refresh the translations", "a template check
   failed", and when scheduling or running the watcher.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # Translation refresh — the watcher

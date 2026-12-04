@@ -8,6 +8,8 @@ description: >
   where a grep fails in both directions the subject has to be narrowed rather
   than the signals.
 user_invocable: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Artefact reachability — load is not evaluability, and a test is not a caller

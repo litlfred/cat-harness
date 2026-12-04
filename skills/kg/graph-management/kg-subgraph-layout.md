@@ -8,6 +8,8 @@ description: >-
   find, keyboard control and draggable nodes. The DOT is a third rendering of
   the model the PlantUML and Mermaid already draw, coloured from the same
   stylesheet. Tool `uml-overview`.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # KG subgraph layout: one diagram per declared sub-graph, laid out in the browser

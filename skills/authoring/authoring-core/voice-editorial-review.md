@@ -8,6 +8,8 @@ description: >
 allowed-tools: Read Edit Bash Grep Glob
 graph-typologies:
   - voices
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Voice editorial review

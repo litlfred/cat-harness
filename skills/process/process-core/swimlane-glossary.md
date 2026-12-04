@@ -2,6 +2,8 @@
 name: swimlane-glossary
 graph-typologies:
   - swimlane-glossary
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Swimlane Glossary Skill

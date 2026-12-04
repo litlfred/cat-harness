@@ -6,6 +6,8 @@ description: >
   KG, before adding a node type to the export, and before minting or
   authoring any subject IRI — subjects are `<doc dir>/<kind>/<id>`,
   never `#fragments`.
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # KG export — publishing the graph as linked data, not as a page

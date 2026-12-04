@@ -5,6 +5,10 @@ graph-typologies:
   - requirements
 uses-methodology:
   - crdm
+satisfies:
+  - req:skill-io-contract#reuse-first
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: schemas/skills/shared/change-set.schema.json
 ---
 
 # CRDM requirements workflow
@@ -175,7 +179,7 @@ For each requirement:
 2. **Proposed implementation:**
    - Skill file (name, location, description)
    - MCP tool registration (if applicable)
-   - Schema changes (Zod types, block kinds, constraints)
+   - Schema changes (Zod types, block kinds, constraints). **Fewer concepts, not more reuse.** Before proposing a schema, look for the one existing schema the design should sit in — the KG's schema nodes, `schemas/`, `bootstrap/schemas/`, the shared skill contracts in `schemas/skills/shared/` — and extend it by `$ref`. Do not stitch several unrelated schemas together: a design that needs many reused fragments is not cohesive and adds load. Record which schema the design extends, and why, if it needs a new one. See [`data-modelling`](../../kg/kg-core/data-modelling.md) §"Reduce, reuse, recycle".
    - Pipeline changes (validators, renderers, scripts)
 3. **Acceptance criteria** — testable conditions
 4. **Consumer burden** — see below. A requirement that shifts work onto the
@@ -243,7 +247,7 @@ without first deriving a filename. See
 
 **Input:** defined requirements
 
-1. **Schema impact** — which types, constraints, builders change?
+1. **Schema impact** — which types, constraints, builders change? Check the design against the reuse rule: name the one existing schema it extends, and flag for consolidation any design that adds a schema where one fits, or that pulls in more than three other schema documents (`kg:audit`'s `skill-contract-cohesive` enforces this for skill contracts). See [`data-modelling`](../../kg/kg-core/data-modelling.md) §"Reduce, reuse, recycle".
 2. **Pipeline impact** — which scripts under `pipeline/` are affected?
 3. **Adapter impact** — paper, document, dak? Does it ripple?
 4. **QA impact** — new criteria? Modified criteria? Registry changes?
@@ -533,6 +537,20 @@ When a round of implementation is complete (one or more work items resolved):
 2. **Never close the issue without explicit authorization** — the BA or
    stakeholder closes it, or the agent closes it only when the BA
    explicitly says to. An agent must never assume completion.
+
+## Grouping and mockups (cross-cutting, every phase)
+
+The same rule as for data models, **fewer concepts, cohesive design**, applies
+to everything this workflow hands a person: requirement groups, impact lists,
+prioritised backlogs, options and outlines. Group what they must compare into
+3 to 5 chunks: [`chunk-capacity`](../../ui/ui-core/chunk-capacity.md).
+
+When a requirement changes a rendered surface, the mockup is **shown to the
+requester in the conversation** (screenshots as images, or a rendered preview
+link) before Phase 6 builds anything. The mockup is the bare design; explanations sit beside it, never inside it, and a change is shown as separate before and after images, each explained outside the image. This is required, not optional: Design
+use of [`wireframe-design-review`](../../ui/ui-core/wireframe-design-review.md),
+step "Showing it to the requester", and its output records it in
+`chosen.shown`.
 
 ## Cross-references
 

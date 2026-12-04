@@ -6,6 +6,8 @@ description: >
   plan to do it and what would falsify the approach. Scales with
   irreversibility, not line count.
 allowed-tools: Read Grep Glob AskUserQuestion
+input: schemas/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Opening brief — brief the topic before you touch anything

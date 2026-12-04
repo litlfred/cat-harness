@@ -1,3 +1,7 @@
+---
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
+---
 # Evidence Appraisal
 
 Appraise and grade a **body of evidence** against the grading system the folio

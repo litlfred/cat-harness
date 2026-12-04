@@ -22,6 +22,8 @@ description: >
   returning turn, pick up where they left off.
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # One task, two agents, one human between them

@@ -6,6 +6,8 @@ description: >
   weighting prose/KG lower than code, and distinguishing size from complexity.
 allowed-tools: Read Grep Glob Bash
 consulted: true
+input: schemas/skills/shared/target.schema.json
+output: schemas/skills/shared/findings.schema.json
 ---
 
 # Change Size Rule — Threshold, Basis, and Complexity Weighting
