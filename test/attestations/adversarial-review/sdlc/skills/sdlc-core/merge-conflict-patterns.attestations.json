@@ -233,7 +233,58 @@
           "status": "resolved"
         }
       ]
+    },
+    {
+      "reviewer": {
+        "by": "agent",
+        "session": "session_01VQDpPgYMbrZDWw2KLk3ira",
+        "model": "not-disclosed"
+      },
+      "author_sessions": [
+        "session_0151ZZK1VsCkXtEucwHtYqSU"
+      ],
+      "skill_hash": "hash:adversarial-checklist:v1",
+      "at": "2026-12-04T20:40:00.000Z",
+      "coverage": {
+        "files_total": 1,
+        "files_reviewed": 1,
+        "skipped": []
+      },
+      "result": "pass",
+      "flags": [],
+      "findings": [
+        {
+          "id": "adv-merge-conflict-patterns-r3-delta-scope",
+          "category": "provenance",
+          "severity": "minor",
+          "weight": "suggestion",
+          "where": "sdlc/skills/sdlc-core/merge-conflict-patterns.md:13-14 (front matter)",
+          "evidence": "The attested source_hash 4a2cf04c8d91 is the sha256 prefix of the file at fa00a5c50 (2026-11-08, the P3 wording pass, re-hashed in 36c8d9c97). The only commit since is b7417ce25 (#1463), whose diff on this file is exactly two added front-matter lines, input: schemas/skills/shared/target.schema.json and output: schemas/skills/shared/change-set.schema.json. The body is byte-identical to the text the 2026-11-05 pass (with the 11-08 rehash) covers, so that pass stands for the body; this review covers the two new lines.",
+          "detail": "Delta confirmed by git log and git show on the file; new source_hash 0bd76a2a7b77 is the sha256 prefix of the file at b7417ce25.",
+          "status": "resolved"
+        },
+        {
+          "id": "adv-merge-conflict-patterns-r3-contract-fit",
+          "category": "correctness",
+          "severity": "minor",
+          "weight": "suggestion",
+          "where": "sdlc/skills/sdlc-core/merge-conflict-patterns.md:13-14 (front matter)",
+          "evidence": "Both paths exist in this layer and each $refs the bootstrap message contract, as req:skill-io-contract (markdown-root) requires. target fits: the skill acts on a PR or branch (or, when adding a pattern, a path). change-set fits the merge: it writes a merge commit on a branch, and its changed list allows an empty set with the reason in the markdown, which is how an all-or-nothing refusal (rule 1) reads. The siblings merge-queue and prepare-merge declare the same pair, so the choice is consistent with them.",
+          "detail": "No defect.",
+          "status": "resolved"
+        },
+        {
+          "id": "adv-merge-conflict-patterns-r3-refusal-unstructured",
+          "category": "correctness",
+          "severity": "minor",
+          "weight": "suggestion",
+          "where": "sdlc/skills/sdlc-core/merge-conflict-patterns.md:13-14 vs description and \u00a7\"When a merge-train member is refused\"",
+          "evidence": "The skill's most consequential outcome is a refusal that lists the authored or undeclared paths, and the steward path ends with a PR comment and a closed PR. change-set has no field for refused paths, and its changed list names paths, nodes and work items but not a PR comment or a close; pullRequest is 'the pull request the change is in'. Those outcomes can be carried only in the markdown prose.",
+          "detail": "Acceptable under the 'markdown plus enrichment' rule and the reuse-first limit, so not blocking. If a consumer ever needs the refused paths as data, extend change-set (or pair it with findings) by $ref rather than adding a new contract.",
+          "status": "open"
+        }
+      ]
     }
   ],
-  "source_hash": "4a2cf04c8d91"
+  "source_hash": "0bd76a2a7b77"
 }
