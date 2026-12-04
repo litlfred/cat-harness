@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `heer-bostock-2010-crowdsourcing-graphical-perception`.
+
+| | |
+|---|---|
+| document id | `heer-bostock-2010-crowdsourcing-graphical-perception` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

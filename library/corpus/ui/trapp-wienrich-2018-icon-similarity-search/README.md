@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # App icon similarity and its impact on visual search efficiency on mobile touch devices
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `trapp-wienrich-2018-icon-similarity-search`.
+
+| | |
+|---|---|
+| document id | `trapp-wienrich-2018-icon-similarity-search` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

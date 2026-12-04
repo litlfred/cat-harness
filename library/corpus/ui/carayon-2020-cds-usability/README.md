@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Human-centered design of clinical decision support for pulmonary embolism diagnosis
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `carayon-2020-cds-usability`.
+
+| | |
+|---|---|
+| document id | `carayon-2020-cds-usability` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

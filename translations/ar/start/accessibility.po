@@ -161,10 +161,6 @@ msgstr "إجابات يمكن قراءتها بصوت عالٍ بوضوح: لا 
 msgid "2.4 Cognitive load and plain language"
 msgstr "2.4 العبء المعرفي واللغة المبسطة"
 
-#: docs/start/accessibility.md:94
-msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
-msgstr "جمل أقصر، وتوضيح المصطلحات التخصصية عند أول استخدام، وتجنب العبارات المتداخلة، وترتيب متوقع للعمليات. من هنا يأتي في الواقع حد \"الخيارات الأربعة\" — من إرشادات W3C الخاصة بـ COGA ومعيار WCAG 3.1 — وهو أيضاً ببساطة الوضع الافتراضي الصحيح للقارئ الذي يقرأ بلغة ثانية، وهو ما يمثل غالبية الجمهور في حالة إرشادات منظمة الصحة العالمية SMART."
-
 #: docs/start/accessibility.md:100
 msgid "2.5 Best practice, named so it can be checked"
 msgstr "2.5 أفضل الممارسات، محددة بالاسم لإمكانية التحقق منها"
@@ -469,3 +465,6 @@ msgstr "انظر أيضاً"
 
 #~ msgid "Guided does not mean interrogating. The largest accessibility win available is the question you did not have to ask — every fact the agent reads from the filesystem is one fewer. That win is invisible, unrewarded, and larger than any stylesheet."
 #~ msgstr "الإرشاد لا يعني الاستجواب. أكبر مكسب لإمكانية الوصول متاح هو السؤال الذي لم تضطر إلى طرحه — فكل حقيقة يقرؤها الوكيل من نظام الملفات تعني سؤالاً أقل. وهذا المكسب غير مرئي، ولا يُكافأ عليه، وهو أكبر من أي ورقة أنماط."
+
+#~ msgid "Shorter sentences, jargon expanded on first use, no nested clauses, and a predictable order of operations. This is where the \"four options\" limit actually comes from — W3C's COGA guidance and WCAG 3.1 — and it is also simply the right default for a second-language reader, which for a WHO SMART Guideline is most of the audience."
+#~ msgstr "جمل أقصر، وتوضيح المصطلحات التخصصية عند أول استخدام، وتجنب العبارات المتداخلة، وترتيب متوقع للعمليات. من هنا يأتي في الواقع حد \"الخيارات الأربعة\" — من إرشادات W3C الخاصة بـ COGA ومعيار WCAG 3.1 — وهو أيضاً ببساطة الوضع الافتراضي الصحيح للقارئ الذي يقرأ بلغة ثانية، وهو ما يمثل غالبية الجمهور في حالة إرشادات منظمة الصحة العالمية SMART."

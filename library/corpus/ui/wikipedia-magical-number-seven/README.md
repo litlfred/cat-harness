@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # The Magical Number Seven, Plus or Minus Two (Wikipedia article)
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `wikipedia-magical-number-seven`.
+
+| | |
+|---|---|
+| document id | `wikipedia-magical-number-seven` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

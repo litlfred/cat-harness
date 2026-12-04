@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Applying human factors principles to alert design increases efficiency and reduces prescribing errors
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `russ-2014-alert-design-human-factors`.
+
+| | |
+|---|---|
+| document id | `russ-2014-alert-design-human-factors` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

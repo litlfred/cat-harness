@@ -87,6 +87,18 @@ The wireframe renderings and the choice: each candidate's source HTML and its we
 | `candidate` | string | **yes** | The chosen candidate's id. |
 | `chosenBy` | string | **yes** | The requester or BA who chose it. |
 | `recordedAt` | string (uri) | no | Where the choice is recorded: the issue or pull request comment, or, when it was made in the conversation, the proposal section that records it. |
+| `shown` | object | **yes** | Proof the candidates were put in front of the person before they chose, in the conversation they are working in (not only in an issue or pull request). Required: a choice recorded without it is not a choice the person made on seeing the design. |
+
+#### `chosen.shown`
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `inConversation` | `true` (const) | **yes** | The candidates' screenshots (as images) or rendered preview links were posted in the requester's conversation. |
+| `at` | string (date-time) | **yes** | When they were shown. |
+| `link` | string (uri) | no | A link to the message or comment that showed them, where one exists. |
+| `clean` | `true` (const) | **yes** | The images shown are the design only: no explanations, callouts or narrative drawn into them. Explanations were attached beside each image as separate text, after one plain line saying what is mocked up. |
+| `before` | string | no | For a change to an existing surface: repository-relative path of the clean BEFORE image, shown separately from the after image. |
+| `after` | string | no | For a change to an existing surface: repository-relative path of the clean AFTER image. |
 
 
 [Raw schema](https://github.com/litlfred/cat-harness/blob/main/schemas/skills/wireframe-design-review/output.schema.json){: data-fa-link="source" data-src="schemas/skills/wireframe-design-review/output.schema.json" data-repo="litlfred/cat-harness" } · [✎ Edit](https://github.com/litlfred/cat-harness/edit/main/schemas/skills/wireframe-design-review/output.schema.json){: .fa-edit-source data-fa-link="edit" data-src="schemas/skills/wireframe-design-review/output.schema.json" data-repo="litlfred/cat-harness" }

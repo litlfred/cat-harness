@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Designing Annotations in Visualization: Considerations from Visualization Practitioners and Educators
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `rahman-2026-designing-annotations`.
+
+| | |
+|---|---|
+| document id | `rahman-2026-designing-annotations` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

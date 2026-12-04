@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # UW Data Visualization Curriculum
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `uw-visualization-curriculum`.
+
+| | |
+|---|---|
+| document id | `uw-visualization-curriculum` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

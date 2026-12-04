@@ -366,6 +366,20 @@
       "persona": "Arrives with two source-language texts and the question whether they say the same thing. Needs the drift definition in both halves, so that inflection and word order are not ruled as drift."
     },
     {
+      "id": "blind-checker",
+      "title": "Blind checker",
+      "description": "Reconstructs what a piece of agent-written content says from the content alone, without having written it and without tools, so that an adjudicator can compare the reconstruction with what the content was meant to say (blind-round-trip.bpmn, req:propose-and-cull#blind-round-trip). Inherits `reviewer`: a blind checker reads and reports, and never settles.",
+      "actorKinds": [
+        "person",
+        "agent"
+      ],
+      "inherits": [
+        "reviewer"
+      ],
+      "skills": [],
+      "persona": "Arrives at content it has never seen, with nothing but what the criterion lets it see, and says in its own words what the content claims."
+    },
+    {
       "id": "adjudicator",
       "title": "Adjudicator",
       "description": "Settles a criterion whose reviewer entries disagree, and records WHY. Inherits `reviewer` because an adjudicator is a reviewer with one added entitlement \u2014 the `adjudication` permission \u2014 and the separation is the point: a reviewer reports, an adjudicator settles, and a process where every reviewer could settle has no way to say who decided. The KNOWLEDGE spreads (several roles carry the `adjudication` skill, because each has to tell an adjudicable disagreement from a complaint); the ENTITLEMENT does not, and lives on the actor as a permission.",

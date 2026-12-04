@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `cleveland-mcgill-1984-graphical-perception`.
+
+| | |
+|---|---|
+| document id | `cleveland-mcgill-1984-graphical-perception` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

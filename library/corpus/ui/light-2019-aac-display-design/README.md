@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Designing effective AAC displays for individuals with developmental or acquired disabilities
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `light-2019-aac-display-design`.
+
+| | |
+|---|---|
+| document id | `light-2019-aac-display-design` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance

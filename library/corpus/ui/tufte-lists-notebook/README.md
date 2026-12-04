@@ -1,9 +1,21 @@
 <!-- kg:subgraph:begin -->
 # Lists: design and construction (Edward Tufte notebook)
 
-referenced source — recorded, text withheld by licence
+referenced source — an external publication, nothing copied
 
 Held in the library [`cat-harness/library/corpus/`](../../README.md) as `tufte-lists-notebook`.
+
+| | |
+|---|---|
+| document id | `tufte-lists-notebook` |
+| source file | `` |
+| provenance | ingested |
+
+| holds | count |
+|---|---|
+| [sections](sections/) | 0 |
+| [blocks](blocks/) | 0 |
+| images | 0 |
 
 <!-- kg:subgraph:end -->
 ## Provenance
