@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/cat-harness/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/cat-harness/v0/"
     }
   ],
   "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/cat-harness/source/wikipedia-magical-number-seven",
@@ -24,7 +24,6 @@
     "doc_id": "wikipedia-magical-number-seven",
     "title_source": "referenced",
     "title_from": "referenced.json identity.title",
-    "source_url": "https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two",
-    "disposition": "referenced source — recorded, text withheld by licence"
+    "disposition": "referenced source — an external publication, nothing copied"
   }
 }
