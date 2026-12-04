@@ -4,8 +4,8 @@ description: >
   Everything starts as its avatar; opening projects a window onto the board.
   The two mechanisms that must not be conflated, z-order, and the fixed chrome
   a content kind fills in.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Start in the avatar, open into a window

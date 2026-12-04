@@ -6,7 +6,7 @@ description: >
   skill, migration, and test/documentation impact. Produces a structured
   assessment for posting to the GitHub issue.
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Phase 4 — Impact analysis (detail)

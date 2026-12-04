@@ -10,7 +10,7 @@ conformsTo:
 graph-typologies:
   - skills
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Named Query Execution across CLI, MCP, and Web

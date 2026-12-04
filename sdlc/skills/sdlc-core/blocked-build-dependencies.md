@@ -10,8 +10,8 @@ description: >
   access instead.
 adapters: [document, paper, dak]
 profiles: [document, paper]
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Blocked build dependencies — read the refusal before you work around it

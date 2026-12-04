@@ -9,8 +9,8 @@ description: >-
 governs:
   - The tools layer
   - cat-harness
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Bun Runtime, Toolchain, and Multi-Repo Conventions

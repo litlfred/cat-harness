@@ -11,8 +11,8 @@ profiles: [document, paper]
 graph-typologies:
   - qa
   - attestations
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QA reports — derived results on a branch, judgements on `main`

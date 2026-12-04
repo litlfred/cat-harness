@@ -5,7 +5,7 @@
   "description": "The message, enriched with a verdict and findings. The output of a skill that checks, audits, reviews or verifies. A finding has the shape of KgFindingSchema in cat-harness-tools schemas/sdlc/kg-qa.ts (where, detail), plus an optional severity. 'unknown' is a verdict, never a pass: a check over nothing is not a clean run.",
   "allOf": [
     {
-      "$ref": "message.schema.json"
+      "$ref": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json"
     }
   ],
   "type": "object",

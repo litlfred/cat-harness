@@ -9,8 +9,8 @@ description: >
   command or agent definition) changes only with the owner's explicit consent
   to that change: the agent shows the exact diff and the reason, asks first,
   and records the consent. Read before staging any path under `.claude/`.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Harness projections: CI writes them, the owner consents to every hand edit

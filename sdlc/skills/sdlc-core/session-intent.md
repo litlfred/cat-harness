@@ -2,7 +2,7 @@
 name: session-intent
 description: Session-start intent declaration + session-end results recording, against the work plan's goals (milestone work items) and their open work items. Enforces the durable-handoff discipline so any agent can pick up another's thread.
 user_invocable: true
-input: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 

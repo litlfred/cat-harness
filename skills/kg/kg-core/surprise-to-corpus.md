@@ -6,8 +6,8 @@ description: >
   generating noise every turn, and the agent PROMPTS — it never writes corpus
   guidance unasked.
 allowed-tools: Read Grep Glob AskUserQuestion
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Surprise to corpus — notice it, filter it, then ask

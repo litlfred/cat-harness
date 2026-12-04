@@ -16,7 +16,7 @@ satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
   - "req:content-lifecycle#evidence-gathering-and-authoring-provenance"
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Research manager — alternatives on cards, chosen by priority, pursued by siblings

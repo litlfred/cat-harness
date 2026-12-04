@@ -4,8 +4,8 @@ description: >
   A board is a DIAGRAM OF a folio, not a container of one. The OMG split
   between the semantic model and its layout, why the arrow runs one way, and
   what a note may never carry.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Relationship first, visualisation later

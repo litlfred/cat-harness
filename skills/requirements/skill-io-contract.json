@@ -31,7 +31,7 @@
       "label": "Agentic contracts are markdown plus enrichment",
       "conformance": "SHALL",
       "kind": "functional",
-      "requirement": "A contract exchanged with a person or an agent SHALL extend the shared message contract (schemas/skills/shared/message.schema.json, required field `markdown`), directly or through target, findings or change-set. A system-to-system contract SHALL NOT require markdown.",
+      "requirement": "A contract exchanged with a person or an agent SHALL extend the shared message contract (https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json, required field `markdown`), directly or through target, findings or change-set. A system-to-system contract SHALL NOT require markdown.",
       "successCriteria": [
         {
           "key": "shared-cores-resolve",

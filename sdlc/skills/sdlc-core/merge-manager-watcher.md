@@ -10,7 +10,7 @@ description: >
   over the merge-steward lane.
 user_invocable: true
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Merge manager watcher — the loop that runs the merge-steward role

@@ -7,8 +7,8 @@ description: >
   paper publications, and project milestones. Complements package-release
   (which handles the mechanics of cutting a release) with the process
   and policy layer.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Release lifecycle — process and policy

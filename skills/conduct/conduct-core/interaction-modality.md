@@ -7,8 +7,8 @@ satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
 graph-typologies:
   - interaction
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # /interaction-modality — ask in a form the person can answer

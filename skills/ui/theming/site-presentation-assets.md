@@ -5,8 +5,8 @@ description: >
   stylesheet the site serves is a rendering of it. Read before adding a colour,
   an icon or a theme, before hand-editing any generated stylesheet, and before
   referencing a generated asset from a page.
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Site presentation assets — the node is the source, the stylesheet is a rendering

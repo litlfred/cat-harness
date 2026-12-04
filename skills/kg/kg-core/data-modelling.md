@@ -8,7 +8,7 @@ description: >
 allowed-tools: Read Grep Glob Bash
 satisfies:
   - req:skill-io-contract#reuse-first
-input: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 
@@ -89,7 +89,8 @@ comment with punctuation.
 reuse if not a cohesive design)"*). Reuse serves that goal; it is not the goal.
 
 1. **Reduce.** Search what exists first: the KG's schema nodes, `schemas/`,
-   `bootstrap/schemas/` and the shared skill contracts in `schemas/skills/shared/`.
+   `bootstrap/schemas/` and the shared skill contracts (`message` in bootstrap, the rest in
+   `schemas/skills/shared/`).
 2. **Reuse.** Extend the ONE schema the design sits in by `$ref` (`allOf`).
 3. **Recycle.** Change a close-but-wrong schema rather than copy it.
 4. **Do not scatter.** More than three schema documents in one design means consolidate.

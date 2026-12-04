@@ -12,7 +12,7 @@ description: >
 user_invocable: true
 allowed-tools: Read Grep Glob Bash Agent AskUserQuestion
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Goal review — cold start, sweep a window, prioritise against stated goals

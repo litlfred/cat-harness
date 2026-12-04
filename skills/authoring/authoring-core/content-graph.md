@@ -9,7 +9,7 @@ description: >
   approved moves.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Content Graph — Editorial Organisation Skill

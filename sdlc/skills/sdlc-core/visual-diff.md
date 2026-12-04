@@ -10,7 +10,7 @@ description: >-
 user_invocable: true
 allowed-tools: Read Grep Glob Bash
 input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Visual diff — see a figure change

@@ -6,8 +6,8 @@ description: >
   interpolating any value into a script, and before giving a Tool a
   command-line input.
 consulted: true
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Untrusted input — the value must never become program text

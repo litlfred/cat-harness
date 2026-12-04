@@ -7,8 +7,8 @@ description: >
   decision table, schema, tool or content object, and before writing any
   literal that names one folio.
 allowed-tools: Read Grep Glob Bash
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Placement — decide where it goes before you write it

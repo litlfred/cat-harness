@@ -8,8 +8,8 @@ description: >
 consulted: true
 uses-methodology:
   - specification-compiled-agents
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Specification-compiled agents

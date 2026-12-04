@@ -6,8 +6,8 @@ description: >
   about to name a vendor, a CLI, a binary or an API endpoint.
 governs:
   - cat-harness/tools
-input: schemas/skills/shared/message.schema.json
-output: schemas/skills/shared/message.schema.json
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Skills and Tools — the skill says what, the Tool says how
