@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/cat-harness/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/cat-harness/v0/"
     }
   ],
   "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/cat-harness/source/larkin-simon-1987-diagram-ten-thousand-words",
@@ -13,7 +13,6 @@
   "contains": [],
   "provenance": "ingested",
   "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library",
-  "license": "NOASSERTION",
   "licenceRecord": {
     "status": "unknown",
     "searched": [
@@ -29,7 +28,6 @@
     "doc_id": "larkin-simon-1987-diagram-ten-thousand-words",
     "title_source": "referenced",
     "title_from": "referenced.json identity.title",
-    "source_url": "https://doi.org/10.1111/j.1551-6708.1987.tb00863.x",
-    "disposition": "referenced source — recorded, text withheld by licence"
+    "disposition": "referenced source — an external publication, nothing copied"
   }
 }

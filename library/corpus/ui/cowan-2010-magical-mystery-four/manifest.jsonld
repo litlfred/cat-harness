@@ -2,7 +2,7 @@
   "@context": [
     "https://litlfred.github.io/cat-harness/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/"
+      "@base": "https://litlfred.github.io/cat-harness/v0/"
     }
   ],
   "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/cat-harness/source/cowan-2010-magical-mystery-four",
@@ -13,7 +13,6 @@
   "contains": [],
   "provenance": "ingested",
   "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library",
-  "license": "NOASSERTION",
   "licenceRecord": {
     "status": "unknown",
     "searched": [
@@ -29,7 +28,6 @@
     "doc_id": "cowan-2010-magical-mystery-four",
     "title_source": "referenced",
     "title_from": "referenced.json identity.title",
-    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/",
-    "disposition": "referenced source — recorded, text withheld by licence"
+    "disposition": "referenced source — an external publication, nothing copied"
   }
 }
