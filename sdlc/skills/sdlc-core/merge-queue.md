@@ -77,8 +77,8 @@ layers and the index) adds these to the generic list:
    CI, checklist, open question, mergeable, and content review. The
    `merge-guard` commit status is `success`. Where the guard and this list
    disagree, fix the guard.
-9. **Linked to its bean** (beans are the tracker; a GitHub issue, if the
-   work came in as one, is linked too and mirrored to the bean).
+9. **Linked to its work item** (work items are the tracker; a GitHub issue, if the
+   work came in as one, is linked too and mirrored to the work item).
 10. **Pins.** A PR that changes `index.lock.json` (a re-pin or an
     integration PR) moves each pinned layer to that layer's current main,
     with the pins agreeing with each other, and needs the full tier green on

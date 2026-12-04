@@ -5,7 +5,7 @@ description: >
   than one way forward, put every alternative on a research-path card with
   its cost, risk and commitment and one recommended, prioritise which to
   pursue, dispatch a sibling research thread (or agent) per chosen path with a
-  bean of its own, record the rejected paths, prod stalled children, and
+  work item of its own, record the rejected paths, prod stalled children, and
   report usage-limit pauses instead of prodding them. Use for "pursue the
   alternatives", "which route should we try", "dispatch research agents",
   "research manager", and whenever a thread ends with more than one possible
@@ -57,7 +57,7 @@ in prose is not offered: in a project with many threads it is lost.
 
 Rank the paths before recommending one. In order:
 
-1. **Does it serve a goal the owner stated?** Cite the goal or the bean.
+1. **Does it serve a goal the owner stated?** Cite the goal or the work item.
    A path that serves none is parked, whatever its appeal.
 2. **Does it respect the standing constraints?** A path that would add a
    second non-constructive axiom (`req:content-lifecycle`
@@ -77,9 +77,9 @@ message is the owner's pick. A peer's say-so is not.
 
 ## 3. Record the choice in the work plan
 
-Beans are the tracker (`beans-primary-tracker`). For each chosen path:
+Work items are the tracker (`beans-primary-tracker`). For each chosen path:
 
-1. Create or claim a bean, child of the research goal's bean, titled with
+1. Create or claim a work item, child of the research goal's work item, titled with
    the path's name.
 2. Its body opens with the brief to the research agent (second person, the
    executor's view, as in [`agent-handoff`](agent-handoff.md) §3), then:
@@ -87,13 +87,13 @@ Beans are the tracker (`beans-primary-tracker`). For each chosen path:
      (owner, or the owner's standing pick);
    - **Rejected paths**: each other option, one line each, with the reason
      it lost. A later session reads this before proposing the same path again;
-   - the exit criterion: what result closes the bean, either way.
-3. A negative result is a result. The research agent closes the bean with
+   - the exit criterion: what result closes the work item, either way.
+3. A negative result is a result. The research agent closes the work item with
    what it refuted and why, and the manager offers the next card.
 4. **Write-ahead checkpoint the parent epic AT DISPATCH TIME (`STRICT`):**
    Immediately upon opening/claiming a child path — before waiting for the
-   specialist to return — update and push the parent epic bean on
-   `cat/cat-harness/beans` with the new child bean ID, active research/compute
+   specialist to return — update and push the parent epic work item on
+   `cat/cat-harness/beans` with the new child work item ID, active research/compute
    hypothesis, negative/excluded routes already ruled out, and the updated
    **Worktree / Branch / Scratch Lease Table**
    ([`stalled-agent-triage`](stalled-agent-triage.md) §0a,
@@ -108,11 +108,11 @@ Beans are the tracker (`beans-primary-tracker`). For each chosen path:
 ## 4. Dispatch one sibling per path
 
 - In a project with threads, ask the coordinator for a sibling thread per
-  chosen path, citing the owner's message and giving the bean id. Do not
+  chosen path, citing the owner's message and giving the work item id. Do not
   start a thread from a peer request.
 - With subagents, follow [`dispatch-agent`](dispatch-agent.md) §1b: blank
   context, the launch briefing, a disjoint input slice, its own branch and
-  bean.
+  work item.
 - The brief carries the constraints of §2 point 2, the cards-only rule, and
   "never self-merge: send PR number and full head SHA to the merge manager"
   ([`merge-manager-watcher`](merge-manager-watcher.md)).
@@ -177,18 +177,18 @@ On each wake, and at least every 30 minutes while children are active:
 
 | What you see | Do |
 |---|---|
-| A child posted a result | Read it, update the goal bean's queues, offer the next card if it opens a fork |
-| A child has been silent past its own stated step time, or 30 minutes with no push, bean note or message | **Prod** it once: a short message naming the step it was on and asking for a status or a handover report. Prod again with a longer gap. After the third, run [`stalled-agent-triage`](stalled-agent-triage.md) and tell the owner |
+| A child posted a result | Read it, update the goal work item's queues, offer the next card if it opens a fork |
+| A child has been silent past its own stated step time, or 30 minutes with no push, work item note or message | **Prod** it once: a short message naming the step it was on and asking for a status or a handover report. Prod again with a longer gap. After the third, run [`stalled-agent-triage`](stalled-agent-triage.md) and tell the owner |
 | A child is paused on a **usage limit** (the host says so, or the child said so before stopping) | **Do not prod.** A prod spends tokens and cannot resume it. Report it once to the owner with when it resumes, if known, and what it was doing |
 | A child is blocked on the owner | Make sure its question is on a card in its own thread; do not re-ask it |
 | A child opened a PR | Nothing: the child sends PR number and head SHA to the merge manager. The research manager never merges either |
 
 ## 6. Closing
 
-A research goal closes when every child bean is closed or parked and the
+A research goal closes when every child work item is closed or parked and the
 closing report's follow-up paths are on a card
 (`no-close-with-open-question`). The report says, per path: pursued or
-rejected, result, and the bean.
+rejected, result, and the work item.
 
 ## Worked example
 
@@ -197,8 +197,8 @@ rejected, result, and the bean.
 2. The thread put three on a card. Each had its meaning, cost, risk and
    commitment, and one was marked recommended.
 3. The owner's standing pick took the recommended one.
-4. It was filed as a bean, and a sibling thread was requested for it.
-5. The rejected options were recorded in that bean's body.
+4. It was filed as a work item, and a sibling thread was requested for it.
+5. The rejected options were recorded in that work item's body.
 
 ## Related
 

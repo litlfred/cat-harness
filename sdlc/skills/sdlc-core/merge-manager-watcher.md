@@ -60,7 +60,7 @@ applies them. Where an older rule on this page differs, this section wins.
    was already on main is not the PR's.
 4. **Merges run under time-boxed merge grants.** The owner grants merges for
    named repositories for a stated period. Record each grant where the sweep
-   reads it (the merge manager's swarm bean or sweep note): the owner's
+   reads it (the merge manager's swarm work item or sweep note): the owner's
    words, the date, the repositories, and when it expires. A grant always
    has an end. If the owner's words give none, ask once on a card for one,
    recommending the end of the owner's day. Inside a live grant, a request
@@ -78,7 +78,7 @@ applies them. Where an older rule on this page differs, this section wins.
    repository cache ([`repo-cache-manager`](repo-cache-manager.md)) are kept
    by the merge manager, in the same sweep, so a refresh follows the merge
    that made it stale.
-8. **Work items are beans.** A merged PR's bean is updated (or the sibling
+8. **Work items are work items.** A merged PR's work item is updated (or the sibling
    is told to). GitHub issues are intake only (`beans-primary-tracker`).
 
 ## Only the merge manager merges and re-pins (STRICT)

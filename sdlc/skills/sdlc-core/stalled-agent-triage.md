@@ -5,7 +5,7 @@ description: >
   after another session advanced the repository. Enforces Bidirectional Relay
   Continuity: write-ahead epic checkpointing at dispatch time paired with the
   five-step non-destructive takeover and re-entry reconciliation (remote commit
-  and beans delta, epic Live Relay Snapshot, four-way open/draft PR
+  and work items delta, epic Live Relay Snapshot, four-way open/draft PR
   classification, non-destructive worktree/overlay/donor-cache inspection with
   `claude/salvage-*` rescue instead of `git reset --hard`, and lease-table plus
   Merge Steward queue resumption). Use when a session or swarm has stalled,
@@ -45,11 +45,11 @@ Coordinators and research managers MUST write-ahead checkpoint on the shared
 `beans` branch **at dispatch time** (never waiting until post-merge or
 end-of-turn), while strictly respecting the **post-claim single-writer lock**
 ([`agent-handoff`](agent-handoff.md) §1 — **never** mutate a claimed child
-executor bean's `.md` file after claim; write to parent Epic notes under
+executor work item's `.md` file after claim; write to parent Epic notes under
 `beans/notes/*` titled `checkpoint: <epic/wave> <UTC>`, `handover:`, `triage:`,
 or `reentry:`, and to the parent epic body):
 
-1. **New child beans & canonical 3-slot dispatch lines** registered immediately
+1. **New child work items & canonical 3-slot dispatch lines** registered immediately
    when spawned (`Do bean <bean-id> on branch <branch-to-create> of repo <owner>/<repo>.`);
 2. **Active research & compute hypotheses** currently under test (including
    pinned input SHAs, target theorems, and running probe commands);
@@ -69,9 +69,9 @@ five steps in order before dispatching any worker or mutating any branch:
    `origin/cat/cat-harness/beans` (explicit refspecs), then inspect
    `git log --oneline <last-known-sha>..origin/<default-branch>` to see every
    PR and skill/schema/proof change that landed while paused.
-2. **Read the epic's Live Relay Snapshot & bean deltas:** Read the parent epic
-   bean and its `checkpoint:` / `handover:` / `triage:` / `reentry:` notes;
-   inspect newly created, updated, or closed child beans, active hypotheses,
+2. **Read the epic's Live Relay Snapshot & work item deltas:** Read the parent epic
+   work item and its `checkpoint:` / `handover:` / `triage:` / `reentry:` notes;
+   inspect newly created, updated, or closed child work items, active hypotheses,
    excluded routes, and standing owner fences.
 3. **Classify all open & draft PRs into four disjoint buckets:**
    - `ready-to-merge` — verified green, non-draft, carrying `ready: <40-hex-sha>`
@@ -96,7 +96,7 @@ five steps in order before dispatching any worker or mutating any branch:
      commits (`@{u}..HEAD` non-empty) or dirty edits, it quarantine-saves onto
      `wip/reentry-<bean-id>-<short-session>`, records a `reentry:` pointer note,
      and yields cleanly.
-5. **Reconcile the epic lease table & resume queues:** Update the epic bean's
+5. **Reconcile the epic lease table & resume queues:** Update the epic work item's
    Worktree/Branch/Scratch Lease Table (or `checkpoint:` / `triage:` note) on
    `beans`, post brief sibling coordination notes where landed commits shifted
    scope, and resume the Merge Steward and worker queues.

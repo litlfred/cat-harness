@@ -148,7 +148,7 @@ A swarm has three standing lanes besides its workers. Each is a skill:
   goal has more than one way forward, every alternative goes on a
   `New research path` card with cost, risk and commitment and one
   recommended; a prioritisation picks what is pursued; each chosen path gets
-  a bean and a sibling; rejected paths are recorded in the bean. Stalled
+  a work item and a sibling; rejected paths are recorded in the work item. Stalled
   children are prodded; children paused on a usage limit are reported, not
   prodded.
 - **Merge manager** ([`merge-manager-watcher`](merge-manager-watcher.md)
@@ -163,7 +163,7 @@ A swarm has three standing lanes besides its workers. Each is a skill:
   and Mathlib pin drift) and [`repo-cache-manager`](repo-cache-manager.md)
   (LaTeX/PDF, FHIR AST, generated-artefact caches).
 
-Every worker brief also carries: questions only on cards, beans as the
+Every worker brief also carries: questions only on cards, work items as the
 tracker, no repository secrets, no second non-constructive axiom, and no
 unverified external report used as a source (`req:agent-workflow`,
 `req:content-lifecycle`).
