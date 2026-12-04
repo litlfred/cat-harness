@@ -923,10 +923,10 @@ function markRealisedRows(doc, rowId){
   });
 }
 
-    return { fetchRealisations, realisationsHtml, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n" };
+    return { fetchRealisations, realisationsHtml, markRealisedRows, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n" };
   })();
   const blkOf = (box) => (box && (box.closest(".fa-block") || box.closest("[data-src]") || box.parentElement)) || null;
-  const keyOfHref = (h) => { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch (e) { return ""; } };
+  const keyOfHref = (h) => { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch { return ""; } };
   const refsOf = (box) => {
     const b = blkOf(box), out = [], seen = {};
     if (!b) return out;
@@ -955,7 +955,7 @@ function markRealisedRows(doc, rowId){
       const route = JSON.parse(html.slice(i + 10, html.indexOf(";", i)));
       const u = new URL(href), at = u.pathname.indexOf(route);
       return at < 0 ? "" : u.origin + u.pathname.slice(0, at + 1);
-    } catch (e) { return ""; }
+    } catch { return ""; }
   };
   const usedHere = (s, label) => (s.usedBy || []).concat(...(s.realisations || []).map((f) => f.usedBy || [])).some((u) => u && u.label === label);
   const fillRef = (ref, holder, label) => {
@@ -969,7 +969,7 @@ function markRealisedRows(doc, rowId){
       // The entry's links are relative to its own page.
       for (const e of node.querySelectorAll("[href],[src]")) for (const at of ["href", "src"]) {
         const v = e.getAttribute(at);
-        if (v && !/^(data:|javascript:)/i.test(v)) try { e.setAttribute(at, new URL(v, ref.href).href); } catch (x) {}
+        if (v && !/^(data:|javascript:)/i.test(v)) try { e.setAttribute(at, new URL(v, ref.href).href); } catch {}
       }
       for (const h of node.querySelectorAll("h1,h2")) h.remove();
       holder.replaceChildren(node);
@@ -1418,7 +1418,7 @@ function markRealisedRows(doc, rowId){
       if (!lang || lang === "x-default" || lang === here || seen.has(lang) || !l.href) continue;
       seen.add(lang);
       let name = lang;
-      try { name = (names && names.of(lang)) || lang; } catch (e) {}
+      try { name = (names && names.of(lang)) || lang; } catch {}
       out.push({ lang: lang, name: name, href: l.href.split("#")[0] + (label ? "#" + encodeURIComponent(label) : "") });
     }
     return out;
