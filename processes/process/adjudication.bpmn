@@ -61,6 +61,7 @@ What stays shared is what must not vary: the entry condition nobody may declare 
 This lane knows the one thing the lane below does not: WHAT IT ACTUALLY LOOKED AT. A_StateFinding exists to move that across, and without it the adjudicator cannot tell a real disagreement from two parties reading different things — which looks identical from the sidecar and is not the same defect at all. The lane holds no gateway and reaches no end event on purpose: a provider states a finding and has no entitlement to settle it.</bpmn:documentation>
         <bpmn:flowNodeRef>Start_Disagreement</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>A_StateFinding</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_RunChecks</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Adjudicator" name="Adjudicator" partitionElementRef="adjudicator">
         <bpmn:documentation>Every decision and every write is here, and that concentration is the accountability: a reviewer reports, an adjudicator settles, and a process where the settling were spread across lanes would have no way to say who decided. The role admits person and agent — `refresh-materialized` already states the reason, "a human or agentic decision, never a merge rule" — and the judgement steps are drawn as plain tasks rather than user tasks so the diagram does not assert a person where an agent is legitimate.
@@ -85,6 +86,13 @@ A_Dispatch is in this lane although the adjudicator is its SUBJECT rather than i
       <bpmn:documentation>Each provider says what it found and on what evidence. A finding that does not show what it read is an opinion, and an adjudicator cannot tell it from a finding about some other version of the block.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="content-feedback"/></bpmn:extensionElements>
       <bpmn:incoming>F_1</bpmn:incoming>
+      <bpmn:outgoing>F_1b</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="A_RunChecks" name="Run every mechanical check; record each verdict">
+      <bpmn:documentation>Before anything is adjudicated, every mechanical check that applies has RUN and its verdict is in the QA report. Run, not passed: a failing check is often why the case is here, and its failure is evidence the adjudicator needs. A check that could not run is recorded as could-not-run, never as a pass and never dropped. Owner, 2026-12-04: "mechanical checks need to be run (not passed) before adjudication. qa given to adjudication as part of review" (req:propose-and-cull#checks-before-adjudication).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="platform-gates"/></bpmn:extensionElements>
+      <bpmn:incoming>F_1b</bpmn:incoming>
       <bpmn:outgoing>F_2</bpmn:outgoing>
     </bpmn:task>
 
@@ -108,7 +116,7 @@ A_Dispatch is in this lane although the adjudicator is its SUBJECT rather than i
     </bpmn:endEvent>
 
     <bpmn:task id="A_Dispatch" name="Dispatch with adjudicator_sees — never the artefact">
-      <bpmn:documentation>`UntaintedDispatch` on the criterion declares what each party is given; the caller names a subject and a criterion and does not hand-assemble a brief, because the party composing a brief by hand is the producer. `untaintedPartitionDefects` reports `overlap` when the checker and the adjudicator can read the same file — one of them is then grading its own input, and the verdict measures nothing while raising no error.</bpmn:documentation>
+      <bpmn:documentation>`UntaintedDispatch` on the criterion declares what each party is given; the caller names a subject and a criterion and does not hand-assemble a brief, because the party composing a brief by hand is the producer. The QA report from A_RunChecks, with every verdict including failures and could-not-run, is part of what the adjudicator sees; the artefact still is not. `untaintedPartitionDefects` reports `overlap` when the checker and the adjudicator can read the same file — one of them is then grading its own input, and the verdict measures nothing while raising no error.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="untainted-verification"/></bpmn:extensionElements>
       <bpmn:incoming>F_Adjudicable</bpmn:incoming>
       <bpmn:outgoing>F_3</bpmn:outgoing>
@@ -138,7 +146,8 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
     </bpmn:endEvent>
 
     <bpmn:sequenceFlow id="F_1" sourceRef="Start_Disagreement" targetRef="A_StateFinding"/>
-    <bpmn:sequenceFlow id="F_2" sourceRef="A_StateFinding" targetRef="GW_Adjudicable"/>
+    <bpmn:sequenceFlow id="F_1b" sourceRef="A_StateFinding" targetRef="A_RunChecks"/>
+    <bpmn:sequenceFlow id="F_2" sourceRef="A_RunChecks" targetRef="GW_Adjudicable"/>
     <bpmn:sequenceFlow id="F_Adjudicable" name="both sides present" sourceRef="GW_Adjudicable" targetRef="A_Dispatch"/>
     <bpmn:sequenceFlow id="F_NotAdjudicable" name="only one side" sourceRef="GW_Adjudicable" targetRef="End_NotAdjudicable"/>
     <bpmn:sequenceFlow id="F_3" sourceRef="A_Dispatch" targetRef="A_Adjudicate"/>
@@ -206,8 +215,17 @@ What could NOT be fixed by passing the codes as data, which was this bean's firs
         <di:waypoint x="272" y="160" />
         <di:waypoint x="342" y="160" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_A_RunChecks" bpmnElement="A_RunChecks">
+        <dc:Bounds x="527" y="100" width="120" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_1b" bpmnElement="F_1b">
+        <di:waypoint x="462" y="160" />
+        <di:waypoint x="527" y="160" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_2" bpmnElement="F_2">
-        <di:waypoint x="402" y="220" />
+        <di:waypoint x="587" y="220" />
+        <di:waypoint x="587" y="265" />
+        <di:waypoint x="402" y="265" />
         <di:waypoint x="402" y="315" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_F_Adjudicable" bpmnElement="F_Adjudicable">

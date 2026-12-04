@@ -6,13 +6,27 @@ description: >-
   adjudication LEADS the criterion while the checker's entry is kept beneath
   it, and the dispensation that records the reason — scoped to a version,
   never precedent.
-input: schemas/skills/shared/target.schema.json
-output: schemas/skills/shared/findings.schema.json
+input: schemas/skills/adjudication/input.schema.json
+output: schemas/skills/adjudication/output.schema.json
+satisfies:
+  - "req:propose-and-cull#checks-before-adjudication"
+  - "req:propose-and-cull#clarify-not-guess"
 ---
 
 # Adjudication — judgement, when the mechanism ran out of facts
 
 > Skill id: `adjudication` · Package: `sdlc-core`
+
+## What it is given, and what it returns
+
+Its I/O contract ([input](../../../schemas/skills/adjudication/input.schema.json),
+[output](../../../schemas/skills/adjudication/output.schema.json)) requires the
+QA report. Every mechanical check that applies has run before adjudication
+starts, and its verdict is in that report: failures and could-not-run included,
+because the checks must have run, not passed. The artefact is not an input. The
+output is either a judgement with a reason that names the findings and checks it
+rests on, or questions for the author or editor about intent
+(`req:propose-and-cull#checks-before-adjudication`, `#clarify-not-guess`).
 
 ## What it is
 

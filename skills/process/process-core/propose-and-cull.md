@@ -20,6 +20,7 @@ satisfies:
   - "req:propose-and-cull#mechanical-qa-everywhere"
   - "req:propose-and-cull#bounded-repair"
   - "req:propose-and-cull#clarify-not-guess"
+  - "req:propose-and-cull#checks-before-adjudication"
 ---
 
 # Propose and cull
@@ -84,6 +85,15 @@ Two culls apply to every step that keeps something an agent wrote
 
 The rest are context: the criteria of the content being written and of the
 process being run.
+
+## Before anything is adjudicated
+
+Every mechanical check that applies is run first, and its verdict is
+recorded. The checks must have run; they need not have passed, because a
+failing check is often the reason the case reached adjudication. The QA report
+with those verdicts, failures and could-not-run included, is part of what the
+adjudicator is given. It still never sees the artefact itself
+(`req:propose-and-cull#checks-before-adjudication`).
 
 ## When the adjudicator has a question
 
