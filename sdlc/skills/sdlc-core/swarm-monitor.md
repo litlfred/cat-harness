@@ -153,6 +153,16 @@ Present one structured row per exit track / sub-epic of the parent Swarm Work It
 
 When multiple milestones or epics are active, include the four-part plain-prose rollup beneath Table 2 where needed for narrative context: *(1) Verbatim track goal, (2) Landed/verified results with metrics, (3) Ready-for-merge PRs with one-line summaries, and (4) Currently computing/idle-backlog activity & next queued deliverables.*
 
+### Rule 3 — Project-chat reports: thread links, verified cards, no bare "tap" (`STRICT`)
+
+When the report is posted to a person in a chat project whose workers run as threads (owner rulings 2026-12-03 and 2026-12-05):
+
+- **Thread column.** Every row names the thread that owns it as a link (`[thread title](#cmsg_…)`) next to the PR or work item link. When asked "where are the cards/threads", answer with one table of thread link plus the open question, not a PR list.
+- **Verify before listing.** Read each thread's current state (for example `read_thread`) and list a card as open only if it is still unanswered. A list built from memory is a defect.
+- **Never say "tap" without a link.** Any ask of the person carries a direct link to the thing to act on (PR URL or thread link).
+- **Group by need.** Present *Needs you*, *Still working* and *Done* sections, each with the Thread column.
+
+
 ---
 
 ## 4. Worker health, memory/swap saturation, idle-on-compute backlog, and Andon-cord triage
