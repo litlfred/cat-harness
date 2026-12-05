@@ -55,6 +55,19 @@ Starting any swarm — or taking over cold after an active coordinator or merge 
    - **Resuming after a stall:** Read `beans show <epic-id>` and its latest `handover:` note first, verify its listed branches, pull requests, and worktrees against live remote/host state, claim or update the holder note (`bun run cat beans:claim <epic-id>`), and resume without re-deriving settled work.
    - **Starting a new swarm:** Create the parent `epic` (under its goal `milestone` when one exists), tag it with `process:Process_SwarmDispatchAndMonitor`, claim it via `Process_BeanOpen`, and populate the three mandatory sections below before launching workers.
 
+### Find the swarm manager, or be it (`STRICT`, owner 2026-12-05)
+
+Any project or agent working on a harnessed repository MUST work out who the **swarm manager** is before it starts, and coordinate with it. If none exists, it acts as its own swarm manager and binds a Swarm Work Item.
+
+A swarm manager belongs to a **swarm epic**, not to a repository. Several topical swarms can run on one repository at the same time, each with its own epic and its own manager (a different agent each). Pick the swarm whose epic covers your work. When two swarms touch the same repository, files or pull requests, their managers coordinate with each other, and a worker goes through its own manager rather than directly to the other swarm.
+
+Discover the swarm manager in this order:
+1. **Swarm epic:** `beans list` for an active Swarm Work Item; its holder note and latest `handover:` note name the swarm manager session and the merge steward.
+2. **Handover bean:** the epic's Cold-Start Handover Runbook lists active threads, branches and the current merge steward.
+3. **Project chat:** in a chat project, the Claude in the project chat is the swarm manager and the merge thread is the merge steward; ask it, or read the project memory.
+
+Then tell it your branch, work item and intent, take its answer on overlap, and report new results and open questions through it. A sibling launched by a swarm manager is told who it is in its briefing ([`swarm-management`](swarm-management.md) §"Mandatory fresh-context sibling launch briefing"). Silent for longer than the liveness window means a stall: follow the cold-takeover steps above.
+
 ### Three required sections of every Swarm Work Item (`< 60 s` cold-reader test)
 
 Any cold successor agent reading `beans show <epic-id>` (plus its branch-keyed `handover:` note) MUST be able to take over as Swarm Coordinator or Merge Steward in **under 60 seconds** without reading the prior session's chat transcript. Every active Swarm Work Item therefore maintains three sections:
@@ -152,6 +165,16 @@ Present one structured row per exit track / sub-epic of the parent Swarm Work It
 | **<Track name>** — `EC-1`: <plain-English exit condition and pass/open state> | `<d> / <a> / <q> / <i>` | <Plain-English statement of landed/verified deliverables and measured numbers — never bare PR ranges> | <Each ready PR with link + 1-line summary; each active branch/worktree with plain-language step + live progress metric; next queued item glossed> |
 
 When multiple milestones or epics are active, include the four-part plain-prose rollup beneath Table 2 where needed for narrative context: *(1) Verbatim track goal, (2) Landed/verified results with metrics, (3) Ready-for-merge PRs with one-line summaries, and (4) Currently computing/idle-backlog activity & next queued deliverables.*
+
+### Rule 3 — Project-chat reports: thread links, verified cards, no bare "tap" (`STRICT`)
+
+In a chat project whose workers run as threads, the Claude in the project chat is the **swarm manager** (it runs this Swarm Monitor loop), and this rule binds it for every status report, `on-demand` or `periodic` (owner rulings 2026-12-03 and 2026-12-05):
+
+- **Thread column.** Every row names the thread that owns it as a link (`[thread title](#cmsg_…)`) next to the PR or work item link. When asked "where are the cards/threads", answer with one table of thread link plus the open question, not a PR list.
+- **Verify before listing.** Read each thread's current state (for example `read_thread`) and list a card as open only if it is still unanswered. A list built from memory is a defect.
+- **Never say "tap" without a link.** Any ask of the person carries a direct link to the thing to act on (PR URL or thread link).
+- **Group by need.** Present *Needs you*, *Still working* and *Done* sections, each with the Thread column.
+
 
 ---
 
