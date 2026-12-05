@@ -55,6 +55,17 @@ Starting any swarm — or taking over cold after an active coordinator or merge 
    - **Resuming after a stall:** Read `beans show <epic-id>` and its latest `handover:` note first, verify its listed branches, pull requests, and worktrees against live remote/host state, claim or update the holder note (`bun run cat beans:claim <epic-id>`), and resume without re-deriving settled work.
    - **Starting a new swarm:** Create the parent `epic` (under its goal `milestone` when one exists), tag it with `process:Process_SwarmDispatchAndMonitor`, claim it via `Process_BeanOpen`, and populate the three mandatory sections below before launching workers.
 
+### Find the swarm manager, or be it (`STRICT`, owner 2026-12-05)
+
+Any project or agent working on a harnessed repository MUST work out who the **swarm manager** is before it starts, and coordinate with it. If none exists, it acts as its own swarm manager and binds a Swarm Work Item.
+
+Discover the swarm manager in this order:
+1. **Swarm epic:** `beans list` for an active Swarm Work Item; its holder note and latest `handover:` note name the swarm manager session and the merge steward.
+2. **Handover bean:** the epic's Cold-Start Handover Runbook lists active threads, branches and the current merge steward.
+3. **Project chat:** in a chat project, the Claude in the project chat is the swarm manager and the merge thread is the merge steward; ask it, or read the project memory.
+
+Then tell it your branch, work item and intent, take its answer on overlap, and report new results and open questions through it. A sibling launched by a swarm manager is told who it is in its briefing ([`swarm-management`](swarm-management.md) §"Mandatory fresh-context sibling launch briefing"). Silent for longer than the liveness window means a stall: follow the cold-takeover steps above.
+
 ### Three required sections of every Swarm Work Item (`< 60 s` cold-reader test)
 
 Any cold successor agent reading `beans show <epic-id>` (plus its branch-keyed `handover:` note) MUST be able to take over as Swarm Coordinator or Merge Steward in **under 60 seconds** without reading the prior session's chat transcript. Every active Swarm Work Item therefore maintains three sections:
