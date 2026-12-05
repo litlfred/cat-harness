@@ -1029,7 +1029,7 @@ function markRealisedRows(doc, rowId){
     icon: "🌐",
     title: "Translations",
     short: "Languages",
-    has: (box) => !box.querySelector(':scope > .ba-ic[data-pane="translation"]') && (blockTranslations(box.dataset.block || "").length > 0 || !!pageBadges()),
+    has: (box) => (box.classList.contains("fa-page-actions") || !box.querySelector(':scope > .ba-ic[data-pane="translation"]')) && (blockTranslations(box.dataset.block || "").length > 0 || !!pageBadges()),
     render: (label, body) => {
       const b = pageBadges();
       if (b) {
@@ -1147,6 +1147,8 @@ function markRealisedRows(doc, rowId){
     "html.fa-bp .fa-block-panel{z-index:2147483000;top:var(--fa-staging-offset,0px);background:var(--body-background-color,Canvas);color:var(--body-text-color,CanvasText)}" +
     "@media (max-width:49.99rem){html.fa-bp .fa-block-panel.bp-d{width:100vw}}" +
     "@media (min-width:72rem){html.fa-bp.fa-bp-docked body{padding-right:max(min(380px,100vw),33.333vw);box-sizing:border-box}html.fa-bp.fa-bp-docked .fa-block-panel.bp-d:not(.bp-full){box-shadow:none;border-left:1px solid var(--border-color,#e1e4e8)}html.fa-bp.fa-bp-docked .fa-translation-badges:not(.bp-body .fa-translation-badges){display:none}}" +
+    // The page box holds them (owner, 2026-12-05): never under the title, at any width.
+    "html.fa-bp.fa-bp-pagebox .fa-translation-badges:not(.bp-body .fa-translation-badges){display:none}" +
     ".bp-d .bp-body .fa-translation-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}" +
     ".bp-d .bp-top{flex:none;border-bottom:1px solid #8885}" +
     // The References pane: one closed row per cited source.
@@ -1372,7 +1374,7 @@ function markRealisedRows(doc, rowId){
     x.setAttribute("aria-label", "Close");
     x.onclick = close;
     const head = el("div", { className: "bp-head" }, [
-      el("div", { className: "bp-tt" }, [el("h3", { textContent: titleOf(box) || label }), el("div", { className: "bp-sub", textContent: label })]), exp, x]);
+      el("div", { className: "bp-tt" }, [el("h3", { textContent: titleOf(box) || label }), el("div", { className: "bp-sub", textContent: box.classList.contains("fa-page-actions") ? "This page" : label })]), exp, x]);
     const tray = el("div", { className: "bp-tray", role: "tablist" });
     tray.setAttribute("aria-label", "Actions on this block");
     for (const k of tabs) {
@@ -1624,9 +1626,42 @@ function markRealisedRows(doc, rowId){
     try { const m = JSON.parse(d.textContent); return m && m.blob ? m : null; } catch { return null; }
   };
   const norm = (s) => String(s).toLowerCase().replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  // A block page brings the panel's styles with its blocks; a plain page
+  // brings none, so the panel would render unstyled at the page's foot.
+  const panelCss = () => {
+    if (!document.getElementById("fa-bp-panel-css"))
+      // Before this runtime's own rules, which refine these and must win.
+      (document.head || document.documentElement).insertBefore(el("style", { id: "fa-bp-panel-css", textContent: "\nhtml.fa-bp .block-actions { display:flex; flex-direction:column; gap:4px; align-items:flex-end; font-size:.8rem; opacity:.3; }\nhtml.fa-bp .block-actions:hover, html.fa-bp .block-actions:focus-within, html.fa-bp *:hover > .block-actions, html.fa-bp p:hover + .block-actions { opacity:1; }\nhtml.fa-bp .block-actions > a, html.fa-bp .block-actions > .ba-existing { display:none; }\n.ba-ic { position:relative; width:28px; height:28px; padding:0; border:1px solid #8885; border-radius:7px; background:color-mix(in srgb, currentColor 5%, transparent); color:inherit; font-size:14px; line-height:1; cursor:pointer; }\n.ba-ic:hover, .ba-ic:focus-visible, .ba-ic[aria-expanded=\"true\"] { border-color:var(--link,#0b5cad); }\n.ba-ic[aria-expanded=\"true\"] { background:var(--link,#0b5cad); color:#fff; }\n.ba-ic .ba-n { position:absolute; top:-6px; right:-8px; min-width:1.1em; padding:1px 4px; border-radius:8px; background:#b35900; color:#fff; font:700 10px/1.2 sans-serif; }\n.fa-block-panel { position:fixed; top:var(--fa-staging-offset,0px); right:0; bottom:0; z-index:2147482000; width:min(380px,92vw); overflow-y:auto; box-sizing:border-box; padding:14px 18px;\n  background:var(--body-background-color,Canvas); color:var(--body-text-color,CanvasText); border-left:1px solid #8886; box-shadow:-8px 0 24px #0003;\n  font-size:.88rem; line-height:1.45; transform:translateX(105%); transition:transform .16s ease; }\n.fa-block-panel.open { transform:none; }\n@media (prefers-reduced-motion:reduce) { .fa-block-panel { transition:none; } }\n.fa-block-panel .bp-tabs { display:flex; gap:6px; margin:0 2rem .6rem 0; }\n.fa-block-panel .bp-x { position:absolute; top:10px; right:12px; border:0; background:none; color:inherit; font-size:18px; cursor:pointer; opacity:.7; }\n.fa-block-panel h3 { margin:.2rem 0 .1rem; font-size:1rem; }\n.fa-block-panel .bp-sub { opacity:.7; font-size:.8rem; margin-bottom:.6rem; }\nhtml.fa-bp .fa-block-panel .block-actions { float:none; display:block; opacity:1; white-space:normal; font-size:inherit; margin:0; }\nhtml.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; padding:.55rem .7rem; border:1px solid #8885; border-radius:8px; text-decoration:none; }\n.fa-block-panel .block-actions > a:hover { border-color:var(--link,#0b5cad); }\n.fa-block-panel .block-actions > a small { display:block; margin-top:.15rem; color:var(--body-text-color,#555); opacity:.85; font-size:.8rem; }\n.fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }\nhtml.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }\n.fa-block-panel .block-actions > .ba-ic { display:none; }\n" }), document.getElementById("fa-bp-link-css"));
+  };
+  // ── THE PAGE'S OWN BOX, ON ITS TITLE ────────────────────────────────────
+  // Owner, 2026-12-05 (bean qou-ufju): the row under a page's title (its
+  // languages, translation QA and details) and the page's "✎ Edit · Source ·
+  // 📣 Feedback" line "can all be in right panel". So a page that has either
+  // gets one box on its h1, in the gutter like a section's: the line's links
+  // become the panel's Improve pane, the badges its Languages pane, and
+  // neither stays in the text. A block page (.fa-doc) has its own boxes.
+  const pageBox = () => {
+    const main = document.querySelector(".main-content");
+    if (!main || main.querySelector(".fa-doc, .fa-page-actions")) return;
+    const h = main.querySelector("h1");
+    const chrome = main.querySelector("p.block-actions.fa-source-chrome");
+    if (!h || h.closest(".fa-block-panel, nav") || (!chrome && !pageBadges())) return;
+    if (!h.id) h.id = "fa-page-top";
+    const box = el("span", { className: "block-actions fa-sec-actions fa-page-actions" });
+    box.dataset.block = h.id;
+    box.dataset.sec = h.textContent.trim();
+    if (chrome) {
+      for (const a of chrome.querySelectorAll("a[data-fa-link], a.ba-suggest")) box.append(a);
+      chrome.remove();
+    }
+    h.classList.add("fa-sec-h");
+    h.after(box);
+    document.documentElement.classList.add("fa-bp-pagebox");
+    panelCss();
+  };
   const sectionBoxes = () => {
     const main = document.querySelector(".main-content");
-    if (!main || main.querySelector(".fa-doc, .block-actions")) return;
+    if (!main || main.querySelector(".fa-doc, .block-actions:not(.fa-page-actions)")) return;
     const ig = igLines();
     const own = ig ? null : pageLines();
     const ghRepo = ig ? (/^https:\/\/github\.com\/([^/]+\/[^/]+)/.exec(ig.blob) || [])[1] || "" : "";
@@ -1634,7 +1669,7 @@ function markRealisedRows(doc, rowId){
     const used = {};
     let made = false;
     for (const h of main.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")) {
-      if (h.closest(".fa-block-panel, nav")) continue;
+      if (h.closest(".fa-block-panel, nav") || h.classList.contains("fa-sec-h")) continue;
       if (ig ? !/^H[1-6]$/.test(h.tagName) : (!h.querySelector(":scope > .anchor-heading") || /^H[56]$/.test(h.tagName))) continue;
       const sec = h.textContent.trim();
       const box = el("span", { className: "block-actions fa-sec-actions" });
@@ -1701,9 +1736,7 @@ function markRealisedRows(doc, rowId){
     }
     // A block page brings the panel's styles with its blocks; a plain page
     // brings none, so the panel would render unstyled at the page's foot.
-    if (made && !document.getElementById("fa-bp-panel-css"))
-      // Before this runtime's own rules, which refine these and must win.
-      (document.head || document.documentElement).insertBefore(el("style", { id: "fa-bp-panel-css", textContent: "\nhtml.fa-bp .block-actions { display:flex; flex-direction:column; gap:4px; align-items:flex-end; font-size:.8rem; opacity:.3; }\nhtml.fa-bp .block-actions:hover, html.fa-bp .block-actions:focus-within, html.fa-bp *:hover > .block-actions, html.fa-bp p:hover + .block-actions { opacity:1; }\nhtml.fa-bp .block-actions > a, html.fa-bp .block-actions > .ba-existing { display:none; }\n.ba-ic { position:relative; width:28px; height:28px; padding:0; border:1px solid #8885; border-radius:7px; background:color-mix(in srgb, currentColor 5%, transparent); color:inherit; font-size:14px; line-height:1; cursor:pointer; }\n.ba-ic:hover, .ba-ic:focus-visible, .ba-ic[aria-expanded=\"true\"] { border-color:var(--link,#0b5cad); }\n.ba-ic[aria-expanded=\"true\"] { background:var(--link,#0b5cad); color:#fff; }\n.ba-ic .ba-n { position:absolute; top:-6px; right:-8px; min-width:1.1em; padding:1px 4px; border-radius:8px; background:#b35900; color:#fff; font:700 10px/1.2 sans-serif; }\n.fa-block-panel { position:fixed; top:var(--fa-staging-offset,0px); right:0; bottom:0; z-index:2147482000; width:min(380px,92vw); overflow-y:auto; box-sizing:border-box; padding:14px 18px;\n  background:var(--body-background-color,Canvas); color:var(--body-text-color,CanvasText); border-left:1px solid #8886; box-shadow:-8px 0 24px #0003;\n  font-size:.88rem; line-height:1.45; transform:translateX(105%); transition:transform .16s ease; }\n.fa-block-panel.open { transform:none; }\n@media (prefers-reduced-motion:reduce) { .fa-block-panel { transition:none; } }\n.fa-block-panel .bp-tabs { display:flex; gap:6px; margin:0 2rem .6rem 0; }\n.fa-block-panel .bp-x { position:absolute; top:10px; right:12px; border:0; background:none; color:inherit; font-size:18px; cursor:pointer; opacity:.7; }\n.fa-block-panel h3 { margin:.2rem 0 .1rem; font-size:1rem; }\n.fa-block-panel .bp-sub { opacity:.7; font-size:.8rem; margin-bottom:.6rem; }\nhtml.fa-bp .fa-block-panel .block-actions { float:none; display:block; opacity:1; white-space:normal; font-size:inherit; margin:0; }\nhtml.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; padding:.55rem .7rem; border:1px solid #8885; border-radius:8px; text-decoration:none; }\n.fa-block-panel .block-actions > a:hover { border-color:var(--link,#0b5cad); }\n.fa-block-panel .block-actions > a small { display:block; margin-top:.15rem; color:var(--body-text-color,#555); opacity:.85; font-size:.8rem; }\n.fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }\nhtml.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }\n.fa-block-panel .block-actions > .ba-ic { display:none; }\n" }), document.getElementById("fa-bp-link-css"));
+    if (made) panelCss();
   };
   const icons = (root) => {
     const r = root || document;
@@ -1851,8 +1884,8 @@ function markRealisedRows(doc, rowId){
       const st = el("style", { id: "fa-bp-link-css", textContent: LINK_CSS + TITLE_CSS });
       (document.head || document.documentElement).append(st);
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { sectionBoxes(); icons(); });
-    else { sectionBoxes(); icons(); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { pageBox(); sectionBoxes(); icons(); });
+    else { pageBox(); sectionBoxes(); icons(); }
     // A lazy page fills its blocks after load, so a page with none yet looks again.
     let dockTries = 0;
     const dock = () => {
