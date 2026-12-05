@@ -59,6 +59,8 @@ Starting any swarm — or taking over cold after an active coordinator or merge 
 
 Any project or agent working on a harnessed repository MUST work out who the **swarm manager** is before it starts, and coordinate with it. If none exists, it acts as its own swarm manager and binds a Swarm Work Item.
 
+A swarm manager belongs to a **swarm epic**, not to a repository. Several topical swarms can run on one repository at the same time, each with its own epic and its own manager (a different agent each). Pick the swarm whose epic covers your work. When two swarms touch the same repository, files or pull requests, their managers coordinate with each other, and a worker goes through its own manager rather than directly to the other swarm.
+
 Discover the swarm manager in this order:
 1. **Swarm epic:** `beans list` for an active Swarm Work Item; its holder note and latest `handover:` note name the swarm manager session and the merge steward.
 2. **Handover bean:** the epic's Cold-Start Handover Runbook lists active threads, branches and the current merge steward.
