@@ -155,7 +155,7 @@ When multiple milestones or epics are active, include the four-part plain-prose 
 
 ### Rule 3 — Project-chat reports: thread links, verified cards, no bare "tap" (`STRICT`)
 
-In a chat project whose workers run as threads, the project-chat coordinator is the Swarm Monitor, and this rule binds it for every status report, `on-demand` or `periodic` (owner rulings 2026-12-03 and 2026-12-05):
+In a chat project whose workers run as threads, the Claude in the project chat is the **swarm manager** (it runs this Swarm Monitor loop), and this rule binds it for every status report, `on-demand` or `periodic` (owner rulings 2026-12-03 and 2026-12-05):
 
 - **Thread column.** Every row names the thread that owns it as a link (`[thread title](#cmsg_…)`) next to the PR or work item link. When asked "where are the cards/threads", answer with one table of thread link plus the open question, not a PR list.
 - **Verify before listing.** Read each thread's current state (for example `read_thread`) and list a card as open only if it is still unanswered. A list built from memory is a defect.
