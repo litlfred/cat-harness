@@ -110,6 +110,7 @@ Starting a swarm is itself a **parent Swarm Work Item** (`--type epic` or `--typ
 - **Measurable Acceptance Criteria / End State (`EC-1..EC-k`):** explicit exit gates defining when the swarm is done;
 - **Structured child queues:** `completed`, `active`, `queued` (ready unblocked sub-beans and PR waves), and `idle-backlog` (right-scoped, non-compute-heavy items for workers waiting on single-core builds/solvers);
 - **User-selected status reporting mode (`on-demand` vs `periodic`):** whether the standardized two-table status report ([`swarm-monitor`](swarm-monitor.md) §3) runs only `on-demand` when requested (plus milestone closures) or also on a `periodic` timer;
+- **Handover report (strategic) and sibling work items:** the manager keeps a handover report current, alongside or inside the status report, and tells every sibling to keep its own work item and handover section current, routinely, because any session may stall and agents outside the session can only read documents ([`swarm-monitor`](swarm-monitor.md) §1, `req:agent-workflow#swarm-manager-handover`);
 - **Cold-Start Handover Runbook:** refreshed and pushed to `cat/cat-harness/beans` on every check-in via [`swarm-epic-sync`](../../tools/swarm-epic-sync/swarm-epic-sync.json) so any successor coordinator or merge steward can take over in `< 60 s` if this session stalls.
 
 One worker unit, one child sub-bean, with:
@@ -162,6 +163,8 @@ A swarm has three standing lanes besides its workers. Each is a skill:
   overlays, direct Lean verification for threads without Lean, toolchain
   and Mathlib pin drift) and [`repo-cache-manager`](repo-cache-manager.md)
   (LaTeX/PDF, FHIR AST, generated-artefact caches).
+
+- **Other swarm managers:** when more than one swarm manager is active, they agree work lanes through their handover or swarm-management documents and re-read each other's on every restart ([`swarm-monitor`](swarm-monitor.md) §1).
 
 Every worker brief also carries: questions only on cards, work items as the
 tracker, no repository secrets, no second non-constructive axiom, and no

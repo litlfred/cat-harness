@@ -100,6 +100,19 @@ five steps in order before dispatching any worker or mutating any branch:
    Worktree/Branch/Scratch Lease Table (or `checkpoint:` / `triage:` note) on
    `beans`, post brief sibling coordination notes where landed commits shifted
    scope, and resume the Merge Steward and worker queues.
+6. **Re-plan, then brief siblings (swarm managers).** Start from your own
+   [`handover-report`](handover-report.md): list what merged to the default
+   branch since its timestamp and read every pull request and work item opened,
+   changed or closed since (not only your own) for impact on your work items and
+   plan. Revise the strategy in the handover report, and only then send each
+   sibling the updated strategic and tactical direction (new goal order,
+   dropped or added routes, and the tactical status in
+   [`swarm-monitor`](swarm-monitor.md) §3). Siblings that do not answer are
+   told through their work items, not assumed current.
+7. **Check for another swarm manager.** If another manager is active, read its
+   handover or swarm-management document and agree work lanes through the two
+   documents (who owns which paths, work items and pull requests) before
+   dispatching anything that overlaps. Rule: `req:agent-workflow#swarm-manager-handover`.
 
 ## Inputs
 

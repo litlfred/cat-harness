@@ -20,6 +20,13 @@ next agent starts from fact rather than from guesswork.
 
 To produce one under time pressure, follow [`prepare-for-handover`](prepare-for-handover.md): it commits and pushes first, then writes this report citing the pushed SHAs.
 
+A swarm manager's handover report is the **strategic** record (goal, plan,
+ordering, rulings, excluded routes, work lanes) and links to the **tactical**
+status report ([`swarm-monitor`](swarm-monitor.md) §3) rather than repeating it;
+the two may be updated in one step. Siblings keep their own sections the same
+way, and a restarting manager reads this report first
+([`stalled-agent-triage`](stalled-agent-triage.md) §0b steps 6 and 7).
+
 This skill is not [`agent-handoff`](agent-handoff.md), which hands
 **one task** to a named agent in another environment. A handover report is a
 **snapshot of everything one agent is holding**, written for whoever turns up
