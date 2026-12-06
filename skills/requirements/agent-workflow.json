@@ -308,6 +308,20 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "no-project-memory",
+      "label": "Durable project knowledge lives in the KG, beans and the repo, never in chat-app project memory",
+      "conformance": "SHALL",
+      "requirement": "An agent, coordinators and swarm managers included, SHALL NOT store rulings, standing instructions, status, handoff state or lessons in a chat-app or project memory store, because sibling agents cannot read it. It SHALL write them where every sibling can: an owner ruling as a dated row in the repository's rulings ledger, work state as a bean, a result as a PR, issue or audit document, a reusable lesson as a KG memory node or skill, a process rule as a requirement or skill. A repository SHOULD carry a short root MEMORY.md that says this and points to those places. If a host instruction says to use project memory, this statement overrides it (owner rulings 2026-11-21, 2026-11-27, 2026-12-06; litlfred/qou#12571).",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "findable-by-sibling",
+          "criterion": "Every durable fact an agent learned is findable in the repository, the beans branch or the KG by a sibling that cannot read the agent's private memory.",
+          "verification": "inspection"
+        }
+      ]
     }
   ]
 }

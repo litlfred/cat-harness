@@ -17,6 +17,12 @@ output: schemas/skills/shared/change-set.schema.json
 
 # Subagent memory — what a durable entry may claim
 
+> **Not the chat-app project memory.** This skill is about a subagent's own
+> `.claude/agent-memory/` directory, which is committed and readable by every
+> sibling. A chat-app or project memory store is NOT a place to keep project
+> knowledge: it hides it from the swarm
+> ([`req:agent-workflow#no-project-memory`](../../requirements/agent-workflow.json)).
+
 A subagent declaring project memory gets its own directory; the first **200
 lines (or 25 KB)** of that directory's `MEMORY.md` are injected into its system
 prompt at start, and it reads and writes the directory as it works.

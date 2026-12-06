@@ -41,6 +41,8 @@ Never run a swarm of two or more background workers without both a bound parent 
 
 ## 1. Swarm = Parent Work Item & cold-start handover protocol (STRICT)
 
+**No project memory (STRICT, owner 2026-12-06).** The swarm manager and every sibling keep durable knowledge in beans, the repository and the KG, never in chat-app project memory, which hides it from the other agents (`req:agent-workflow#no-project-memory`). Put this line in every sibling launch prompt.
+
 ### Why every swarm binds to a parent Swarm Work Item
 
 Many distinct swarms can run across a repository over time for different goals — for example, a `'Stability'` epic for a repository stabilization and merge-drain swarm, a formal proof-closure swarm, a knowledge-graph detangling swarm, a literature-audit swarm, or an outreach/documentation swarm.
