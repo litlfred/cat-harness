@@ -43,6 +43,13 @@ Never run a swarm of two or more background workers without both a bound parent 
 
 **No project memory (STRICT, owner 2026-12-06).** The swarm manager and every sibling keep durable knowledge in beans, the repository and the KG, never in chat-app project memory, which hides it from the other agents (`req:agent-workflow#no-project-memory`). Put this line in every sibling launch prompt.
 
+**Swarm manager routine: handover, work items, restart, lanes (STRICT, owner 2026-12-06).** A swarm manager cannot know when it will stall, and the other agents are not in its session, so everything they need is shared through documents, not through inter-agent messages (`req:agent-workflow#swarm-manager-handover`):
+
+1. **Keep a handover report current.** It may be updated in the same step as the status report (§3), because the two are closely related. The status report is tactical (queues, pull requests, workers now); the handover report is strategic (goal, plan, ordering, rulings, excluded routes, lane split) and references the tactical report instead of copying it. Template and rules: [`handover-report`](handover-report.md).
+2. **Open a swarm work item at the start** (§1 above) and keep it updated as you go. Tell every sibling to keep its own child work item and handover section current in the same way, routinely and not only when a stall looks likely. Use messages only to nudge; the record is the documents.
+3. **On restart after a stall,** read your handover report first, then do the reconciliation in [`stalled-agent-triage`](stalled-agent-triage.md) §0b, including its steps 6 and 7: what merged to the default branch since, which pull requests and work items were active while you were away, and whether any of them changes your plan. Update the strategy, then send every sibling the new strategic and tactical direction.
+4. **If another swarm manager is active,** agree work lanes with them through your two handover or swarm-management documents (each names its lane and the paths, work items and pull requests it owns) and re-read theirs on every restart. Do not merge, close or re-scope their items; raise a conflict on their work item.
+
 ### Why every swarm binds to a parent Swarm Work Item
 
 Many distinct swarms can run across a repository over time for different goals — for example, a `'Stability'` epic for a repository stabilization and merge-drain swarm, a formal proof-closure swarm, a knowledge-graph detangling swarm, a literature-audit swarm, or an outreach/documentation swarm.
