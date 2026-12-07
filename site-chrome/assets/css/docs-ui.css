@@ -2138,6 +2138,7 @@ html:not([data-fa-scheme="light"]) .fa-page-bar {
   z-index: 1001;
   display: block;
   min-width: 13rem;
+  max-width: calc(100vw - 1rem);
   margin: 0;
   padding: 0.35rem 0;
   list-style: none;

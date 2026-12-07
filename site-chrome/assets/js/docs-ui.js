@@ -675,6 +675,19 @@
       container.setAttribute("data-open", open ? "true" : "false");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       glassBandActive("locale", open);
+      if (slot && open) keepLangListOnScreen();
+    }
+    /* ON SCREEN, WHEREVER THE BUTTON IS. The dropdown hangs from the button's
+     * inline-end edge, which is right when the button ends the bar. On a
+     * phone with a short title the button sits near the start, and the list
+     * opened off the left edge, over the contents (mathlib4 preview,
+     * 2026-12-07). Measured on each open and slid back inside the viewport. */
+    function keepLangListOnScreen() {
+      list.style.transform = "";
+      var r = list.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth;
+      var dx = r.left < 8 ? 8 - r.left : r.right > vw - 8 ? vw - 8 - r.right : 0;
+      if (dx) list.style.transform = "translateX(" + Math.round(dx) + "px)";
     }
     toggle.addEventListener("click", function () {
       paintLangOpen(container.getAttribute("data-open") !== "true");
