@@ -22,6 +22,9 @@
         },
         {
           "@id": "sdlc/skills/sdlc-core/dispatch-agent.md#provenance-4"
+        },
+        {
+          "@id": "sdlc/skills/sdlc-core/dispatch-agent.md#provenance-5"
         }
       ]
     },
@@ -78,6 +81,20 @@
       ],
       "dcterms:date": [
         "2026-11-28"
+      ]
+    },
+    {
+      "@id": "sdlc/skills/sdlc-core/dispatch-agent.md#provenance-5",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "1b. Mandatory Fresh-Context Sibling Launch Briefing & Canonical Prompt Templates (STRICT)",
+      "prov:value": "Updated 2026-12-08 (req:agent-workflow#shared-sibling-caches): Canonical Templates A and B, worktree provisioning, and anti-patterns require min(floor(N_cores / 2), floor(RAM_GB / 6)) hardware-bounded heavy-worker concurrency with staggered wakeups, mandatory --jobs 1 + LEAN_NUM_THREADS=1, 429 orphan-subprocess reaping, shared symlinked .lake and identical-lockfile node_modules, < 50 MB /tmp/lean-ovl-<LABEL> -o overlays deleted immediately post-verify, CAT_NO_REMOUNT=1, 0-byte symlink PDF/dataset staging, refspec-scoped git fetch origin +refs/heads/main:refs/remotes/origin/main, and < 250 MB per-sibling scratch/.",
+      "cat-harness:refs": [
+        "2026-12-08",
+        "req:agent-workflow#shared-sibling-caches"
+      ],
+      "dcterms:date": [
+        "2026-12-08"
       ]
     }
   ]

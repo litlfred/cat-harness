@@ -9,6 +9,7 @@ consulted: true
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
   - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
+  - "req:agent-workflow#shared-sibling-caches"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -66,7 +67,7 @@ shape; you have a task you have not understood yet.
 |---|---|
 | **size** | Start at 3. Go above 6 only when the corpus slices are genuinely disjoint and each unit is substantial. Beyond ~10 the coordination cost and the token cost both grow faster than the throughput. |
 | **model level** | Match the *hardest* judgement in the unit, not the average. A sweep that only classifies runs small; anything making a call a human would argue with runs large. Mixed swarms are fine and usually right: small workers, one large reviewer. For tasks with uncertain difficulty, use dynamic temporal routing (§"Cost-aware dynamic routing") rather than statically over-allocating frontier models. |
-| **CPU / concurrency** | Bounded by what the box can actually run. A swarm that thrashes is slower than half the swarm. If units shell out to a build or a solver, the real limit is that tool's parallelism, not the agent count. |
+| **CPU / concurrency** | Bounded by what the box can actually run (`req:agent-workflow#shared-sibling-caches`). Measure `hw.ncpu` / `nproc` and physical RAM before spawning or waking siblings, and cap concurrent heavy local workers (Lean compilation, OCR/Tesseract, Bun site builds, high-precision numeric sweeps) strictly to `min(floor(N_cores / 2), floor(RAM_GB / 6))` (for example `<= 3–4` active heavy workers on an `8`-core / `24-GB` host, since each `lean` process consumes `1.8–2.6 GB` RSS). Stagger wakeups after a quota reset or pause rather than reviving 15 workers simultaneously, and require explicit `--jobs 1` (`-j 1`) + `LEAN_NUM_THREADS=1` on every worker sweep. |
 | **wall-clock** | Give each unit a bound. An unbounded unit in a swarm is an unbounded swarm. |
 
 ## Cost-aware dynamic routing (SWE-Router / 2607.00053v1)
@@ -167,6 +168,74 @@ Every worker brief also carries: questions only on cards, work items as the
 tracker, no repository secrets, no second non-constructive axiom, and no
 unverified external report used as a source (`req:agent-workflow`,
 `req:content-lifecycle`).
+
+## Shared sibling cache architecture (`< 50 MB` per-sibling overlay, `STRICT`)
+
+In multi-agent worktree swarms (`N = 4..16` siblings on one host), independent
+per-sibling cache restores (`N × 5–8 GB` Lean `.lake` / Mathlib unpacks,
+`N × 400 MB` `node_modules` / platform mounts, or multi-gigabyte PDF copies in
+`scratch/`) exhaust root disk (`ENOSPC`, `0` bytes free) and thrash host I/O
+([`req:agent-workflow#shared-sibling-caches`](../../../skills/requirements/agent-workflow.json)).
+Every host-local worktree swarm MUST enforce a **single read-mostly base cache
+plus tiny per-sibling overlay (`< 50 MB`)** across all toolchains:
+
+- **Lean 4 / Mathlib (`.lake` & `.olean`s — [`lean-cache-manager`](lean-cache-manager.md) §5):**
+  - Seed or restore **once** in the canonical primary checkout
+    (`<primary>/.lake` and `<primary>/folio/<paper>/lean/.lake`), managed
+    solely by the Coordinator or the `lean-cache-manager` sub-lane of the Merge
+    Steward.
+  - Symlink `<worktree>/.lake` and `<worktree>/folio/<paper>/lean/.lake` across
+    all sibling worktrees (`ws1..wsN`) to that single shared directory, and
+    prune unused `.ir/`, `.c`, `.o`, and `.ilean` build intermediates on
+    disk-constrained hosts.
+  - Siblings compile modified or new modules strictly into a tiny per-sibling
+    `-o` shadow/overlay directory (`< 50 MB`, for example
+    `/tmp/lean-ovl-<slot>`) placed first on `LEAN_PATH` ahead of the shared
+    symlinked `.lake`, and `rm -rf` the overlay immediately after verification.
+  - **Hard ban:** Siblings MUST NEVER run `lake build` or unpack private
+    multi-gigabyte `leantar` (`~/.cache/mathlib/*.ltar`) or `lake-oleans.tgz`
+    archives into per-agent `scratch/` or `/tmp/`. If a missing base `.olean`
+    cone is ever needed, promote it once via same-filesystem hardlinks
+    (`os.link` / `cp -al`, `0` duplicate disk blocks) into the shared `.lake`.
+- **JS/TS toolchains & platform layer mounts (`node_modules`, `cat-mount` — [`repo-cache-manager`](repo-cache-manager.md)):**
+  - Symlink `node_modules` across worktrees sharing an identical lockfile
+    (`bun.lock` / `package-lock.json`) and pass `CAT_NO_REMOUNT=1` once
+    `index.lock.json` is mounted so siblings share `~/.cache/cat-mount`
+    read-only.
+- **LaTeX / Tectonic / document & dataset intake caches ([`repo-cache-manager`](repo-cache-manager.md)):**
+  - Share precompiled LaTeX `.fmt` and font caches across siblings; when
+    ingesting large PDFs/scans or datasets, stage inputs via `0`-byte symlinks
+    (never file copies) and slice/process one item at a time
+    (`garbage=4, deflate=True`), deleting transient slices immediately after
+    promotion.
+- **Git fetch discipline in shared-object worktrees:**
+  - Always use refspec-scoped
+    `git fetch origin +refs/heads/main:refs/remotes/origin/main` (never bare
+    `git fetch origin` or local `gh-pages` fetches that pull hundreds of
+    thousands of site/PDF blobs into `.git/objects/pack`), and periodically
+    prune orphaned `tmp_pack_*` files if a fetch is interrupted.
+- **Hardware-bounded active worker cap & staggered wakeups (`STRICT`):**
+  - Measure host cores (`sysctl -n hw.ncpu` / `nproc`) and physical RAM before
+    spawning or waking siblings, and cap concurrent heavy local workers (Lean,
+    OCR/Tesseract, Bun site builds, high-precision numeric sweeps) strictly to
+    `min(floor(N_cores / 2), floor(RAM_GB / 6))` (for example `<= 3–4` active
+    heavy workers on an `8`-core / `24-GB` host, where each `lean` process
+    takes `1.8–2.6 GB` RSS). Stagger post-pause or post-quota wakeups rather
+    than reviving 15 workers simultaneously.
+  - **Mandatory `--jobs 1` (`-j 1`) + `LEAN_NUM_THREADS=1`:** Explicitly forbid
+    multi-job Lean or build sweeps (a 4-worker sweep default allocates
+    `~9.5 GB` RSS from a single agent); every sibling passes `--jobs 1` / `-j 1`
+    with `LEAN_NUM_THREADS=1` and `nice -n 15`.
+- **Swarm Monitor §4a enforcement & `429` orphan-subprocess reaping ([`swarm-monitor`](swarm-monitor.md) §4a):**
+  - Every monitor sweep checks `df -h /` AND per-sibling `scratch/` +
+    `/tmp/lean-ovl-*` sizes (`du -sh`); any sibling `scratch/` exceeding
+    `250 MB` triggers immediate `os.link` hardlink-promotion of reusable
+    `.olean`s into the shared cache followed by cleanup.
+  - When a subagent stops on `HTTP 429 RESOURCE_EXHAUSTED` or timeout, its
+    detached child processes (`lean`, `tesseract`, `bun`, `python3`) continue
+    running unattended and can push host load above `50`; `swarm-monitor` MUST
+    reap orphaned subprocesses belonging to `errored`, `stopped`, or
+    quota-paused worker worktrees on every sweep before waking replacements.
 
 ## Foreground non-blocking delegation & research-agent niche continuity (`STRICT`)
 
