@@ -15,6 +15,7 @@ user_invocable: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, ScheduleWakeup, ToolSearch, AskUserQuestion
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
+  - "req:agent-workflow#shared-sibling-caches"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -99,7 +100,7 @@ Ask or honour the owner's choice of `on-demand` vs `periodic` when starting the 
 
 Never loop inside a turn or run a shell `sleep` to wait on workers. Each wake executes `Process_SwarmMonitorSweep` (`sdlc/processes/swarm-dispatch-and-monitor-sweep.bpmn`) followed by merge handoff and slot refill:
 
-1. **Extract live worker blocks & measure queues/headroom (`Mon_Sweep`):** Run the targeted JSONL extractor ([`dispatch-agent`](dispatch-agent.md) §3a — never reading full `*.output` transcripts), fetch `origin/<default-branch>`, query forge REST pull requests/issues and `beans`, and measure CPU load, root disk free space (`df -h /`), and **total memory plus compressed/swap footprint** (§4a). **Could not determine is never rendered as zero or clean.**
+1. **Extract live worker blocks & measure queues/headroom (`Mon_Sweep`):** Run the targeted JSONL extractor ([`dispatch-agent`](dispatch-agent.md) §3a — never reading full `*.output` transcripts), fetch `origin/<default-branch>` (`git fetch origin +refs/heads/<default-branch>:refs/remotes/origin/<default-branch>` — never bare `git fetch origin`), query forge REST pull requests/issues and `beans`, and measure CPU load, root disk free space (`df -h /`), per-sibling `scratch/` + `/tmp/lean-ovl-*` sizes (`du -sh`), and **total memory plus compressed/swap footprint** (§4a). **Could not determine is never rendered as zero or clean.**
 2. **Intervene on leaks, stalls, or structural drift (`Mon_Triage`, §4a–4d):** `SIGKILL` runaway swap-leaking subprocesses, nudge silent workers, triage dead sessions, or pull the Andon cord.
 3. **Assign non-heavy `idle-backlog` to compute-bound workers (`Task_AssignIdleComputeBacklog`, §4b):** Keep workers waiting on single-core builds/solvers productive without disrupting their running build checkout.
 4. **Refresh & push the Swarm Work Item handover runbook (`Task_RefreshSwarmHandover`, §1 & §6):** Update the Cold-Start Handover Runbook on `<epic-id>` and push immediately to `cat/cat-harness/beans`.
@@ -167,6 +168,7 @@ Each monitor sweep MUST inspect **total memory footprint plus compressed/swap us
 
 - **macOS:** Run `top -l 1 -o mem -stats pid,command,mem,cmprs | head -n 20` alongside `df -h /` (and `ls -lh /System/Volumes/VM/ 2>/dev/null` when swap grows). `mem` + `cmprs` exposes compressed regions that `ps -o rss` omits.
 - **Linux:** Inspect `free -h`, `df -h /`, and per-worker `/proc/<pid>/status` (`VmRSS` + `VmSwap` + `VmPeak`).
+- **Per-sibling `scratch/` & `-o` overlay caps (`req:agent-workflow#shared-sibling-caches`, `STRICT`):** Measure `du -sh <worktree>/scratch /tmp/lean-ovl-* 2>/dev/null` across every active sibling worktree alongside `df -h /` (and prune any orphaned `.git/objects/pack/tmp_pack_*` files left by interrupted fetches). Active `/tmp/lean-ovl-<slot>` overlays MUST remain `< 50 MB` and be deleted immediately after verification; per-sibling `scratch/` MUST remain `< 250 MB` (zero private `.ltar` / `lake-oleans.tgz` unpacks, zero duplicate `node_modules`, zero file-copied multi-gigabyte PDFs or datasets). **Any sibling `scratch/` exceeding `250 MB` triggers immediate same-filesystem hardlink promotion (`os.link` / `cp -al`, `0` duplicate disk blocks) of reusable `.olean`s into the shared canonical `.lake` cache followed by immediate cleanup of the oversized `scratch/` and transient slices.**
 - **CPU concurrency:** Check 1-minute load average (`uptime`) and active build/test subprocess counts against physical cores and any single-thread environment caps ([`swarm-management`](swarm-management.md) §"Sizing").
 
 **Immediate action on ceiling breach:** When any worker subprocess exceeds its per-worker memory+swap ceiling or drives free root disk toward the host safety floor (default: `< 10 GB` free on `/` or swap growth `> 50%` of physical RAM):

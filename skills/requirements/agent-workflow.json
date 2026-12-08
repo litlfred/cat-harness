@@ -322,6 +322,20 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "shared-sibling-caches",
+      "label": "Multi-agent worktree swarms share one read-mostly base cache per toolchain with tiny per-sibling overlays and bounded scratch",
+      "conformance": "SHALL",
+      "requirement": "In a multi-agent worktree swarm on a shared host, siblings SHALL share one canonical read-mostly base cache per toolchain managed solely by the coordinator or the merge manager's cache sub-lanes (lean-cache-manager, repo-cache-manager): symlinked shared .lake directories with per-sibling modified modules compiled strictly into a < 50 MB -o overlay prepended to LEAN_PATH and deleted immediately after verification, symlinked identical-lockfile node_modules with CAT_NO_REMOUNT=1 over shared ~/.cache/cat-mount, shared precompiled LaTeX/Tectonic caches with 0-byte symlink staging and single-item deflated slicing for large PDFs or datasets, and refspec-scoped git fetch calls. Siblings SHALL NOT run lake build, unpack multi-gigabyte archives (.ltar, lake-oleans.tgz) into per-agent scratch/ or /tmp/, copy large PDFs or datasets into scratch/, or run bare git fetch origin; reusable missing base .olean cones SHALL be promoted once via same-filesystem hardlinks (0 duplicate disk blocks), and swarm-monitor SHALL inspect df -h / plus per-sibling scratch/ and /tmp/lean-ovl-* sizes on every sweep, hardlink-promoting and cleaning any sibling scratch/ exceeding 250 MB.",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "shared-base-cache-and-scratch-cap",
+          "criterion": "Every sibling worktree symlinks shared base caches (.lake and identical-lockfile node_modules), uses < 50 MB -o overlays deleted after verification without lake build or private multi-GB archive unpacks, stages large inputs via 0-byte symlinks, fetches with explicit refspecs, and remains under the 250 MB per-sibling scratch/ ceiling checked on every swarm-monitor sweep.",
+          "verification": "inspection"
+        }
+      ]
     }
   ]
 }

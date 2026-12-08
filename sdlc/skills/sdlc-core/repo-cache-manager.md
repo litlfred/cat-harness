@@ -9,6 +9,9 @@ description: >
   "the build restored nothing", "who refreshes this cache", and when adding a
   new cache to a folio.
 user_invocable: true
+satisfies:
+  - "req:agent-workflow#caches-kept-by-merge-manager"
+  - "req:agent-workflow#shared-sibling-caches"
 input: schemas/skills/shared/target.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
@@ -51,6 +54,34 @@ A cache found only by its branch name is reported as undeclared, not used.
    key, per [`cache-first-ci`](cache-first-ci.md) §"The key is DERIVED".
 4. **Budget**: when a cache store nears its budget, evict by the cache's
    own policy, never by deleting a branch that a resolver still names.
+
+## Shared host caches, zero-copy intake, and fetch discipline across sibling worktrees (`STRICT`)
+
+In multi-agent worktree swarms (`N = 4..16` siblings on one host), independent
+`N × 400 MB` `node_modules` or platform-layer unpacks, multi-gigabyte PDF or
+dataset copies inside per-agent `scratch/`, and unscoped `git fetch origin`
+calls exhaust root disk (`ENOSPC`, `0` bytes free) and thrash host I/O
+([`req:agent-workflow#shared-sibling-caches`](../../../skills/requirements/agent-workflow.json),
+[`swarm-management`](swarm-management.md) §"Shared sibling cache architecture").
+Enforce shared read-mostly host caches across every sibling worktree:
+
+- **JS/TS toolchains & platform layer mounts (`node_modules`, `cat-mount`):**
+  Symlink `node_modules` across worktrees sharing an identical lockfile
+  (`bun.lock` / `package-lock.json`), and pass `CAT_NO_REMOUNT=1` once
+  `index.lock.json` is mounted so siblings share `~/.cache/cat-mount`
+  read-only.
+- **LaTeX / Tectonic & zero-copy document/dataset intake caches:**
+  Share precompiled LaTeX `.fmt` and font caches across siblings. When
+  ingesting large PDFs, scans, or datasets, stage inputs via `0`-byte symlinks
+  (never file copies in `scratch/`) and slice or process one item at a time
+  (`garbage=4, deflate=True`), deleting transient slices immediately after
+  promotion.
+- **Refspec-scoped Git fetch discipline in shared-object worktrees:**
+  Always run `git fetch origin +refs/heads/main:refs/remotes/origin/main`
+  (never bare `git fetch origin` or local `gh-pages` fetches that pull
+  hundreds of thousands of site/PDF blobs into `.git/objects/pack`), and
+  periodically prune orphaned `.git/objects/pack/tmp_pack_*` files left by
+  interrupted fetches.
 
 ## Pre-merge versus post-merge
 

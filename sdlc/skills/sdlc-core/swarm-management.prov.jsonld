@@ -13,6 +13,9 @@
       "prov:wasInfluencedBy": [
         {
           "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-1"
+        },
+        {
+          "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-2"
         }
       ]
     },
@@ -28,6 +31,20 @@
       ],
       "dcterms:date": [
         "2026-11-28"
+      ]
+    },
+    {
+      "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-2",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "Shared sibling cache architecture (< 50 MB per-sibling overlay, STRICT)",
+      "prov:value": "Codified 2026-12-08 (req:agent-workflow#shared-sibling-caches): in 4-to-16-worktree swarms on one host, independent per-sibling Lean .lake/Mathlib unpacks, duplicate node_modules mounts, multi-gigabyte PDF copies in scratch/, and bare git fetch origin calls exhausted root disk (ENOSPC). Swarms share one read-mostly canonical cache per toolchain (.lake, identical-lockfile node_modules, CAT_NO_REMOUNT=1 cat-mount, LaTeX .fmt/font caches) with < 50 MB per-sibling -o overlays, zero-copy symlink staging, refspec-scoped git fetches, and a 250 MB per-sibling scratch/ ceiling enforced by swarm-monitor §4a.",
+      "cat-harness:refs": [
+        "2026-12-08",
+        "req:agent-workflow#shared-sibling-caches"
+      ],
+      "dcterms:date": [
+        "2026-12-08"
       ]
     }
   ]

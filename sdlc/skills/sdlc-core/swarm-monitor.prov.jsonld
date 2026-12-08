@@ -19,6 +19,9 @@
         },
         {
           "@id": "sdlc/skills/sdlc-core/swarm-monitor.md#provenance-3"
+        },
+        {
+          "@id": "sdlc/skills/sdlc-core/swarm-monitor.md#provenance-4"
         }
       ]
     },
@@ -62,6 +65,20 @@
       ],
       "dcterms:date": [
         "2026-11-24"
+      ]
+    },
+    {
+      "@id": "sdlc/skills/sdlc-core/swarm-monitor.md#provenance-4",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "4. Worker health, memory/swap saturation, idle-on-compute backlog, and Andon-cord triage",
+      "prov:value": "Extended 2026-12-08 (req:agent-workflow#shared-sibling-caches): §2 step 1 and §4a check per-sibling scratch/ and /tmp/lean-ovl-* sizes (du -sh) alongside df -h / on every monitor sweep, enforcing < 50 MB active Lean -o overlays and a 250 MB per-sibling scratch/ ceiling; any scratch/ exceeding 250 MB triggers immediate os.link / cp -al same-filesystem hardlink promotion of reusable .oleans into the canonical shared .lake cache followed by cleanup.",
+      "cat-harness:refs": [
+        "2026-12-08",
+        "req:agent-workflow#shared-sibling-caches"
+      ],
+      "dcterms:date": [
+        "2026-12-08"
       ]
     }
   ]

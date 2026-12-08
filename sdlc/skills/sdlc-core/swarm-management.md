@@ -9,6 +9,7 @@ consulted: true
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
   - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
+  - "req:agent-workflow#shared-sibling-caches"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -167,6 +168,57 @@ Every worker brief also carries: questions only on cards, work items as the
 tracker, no repository secrets, no second non-constructive axiom, and no
 unverified external report used as a source (`req:agent-workflow`,
 `req:content-lifecycle`).
+
+## Shared sibling cache architecture (`< 50 MB` per-sibling overlay, `STRICT`)
+
+In multi-agent worktree swarms (`N = 4..16` siblings on one host), independent
+per-sibling cache restores (`N × 5–8 GB` Lean `.lake` / Mathlib unpacks,
+`N × 400 MB` `node_modules` / platform mounts, or multi-gigabyte PDF copies in
+`scratch/`) exhaust root disk (`ENOSPC`, `0` bytes free) and thrash host I/O
+([`req:agent-workflow#shared-sibling-caches`](../../../skills/requirements/agent-workflow.json)).
+Every host-local worktree swarm MUST enforce a **single read-mostly base cache
+plus tiny per-sibling overlay (`< 50 MB`)** across all toolchains:
+
+- **Lean 4 / Mathlib (`.lake` & `.olean`s — [`lean-cache-manager`](lean-cache-manager.md) §5):**
+  - Seed or restore **once** in the canonical primary checkout
+    (`<primary>/.lake` and `<primary>/folio/<paper>/lean/.lake`), managed
+    solely by the Coordinator or the `lean-cache-manager` sub-lane of the Merge
+    Steward.
+  - Symlink `<worktree>/.lake` and `<worktree>/folio/<paper>/lean/.lake` across
+    all sibling worktrees (`ws1..wsN`) to that single shared directory, and
+    prune unused `.ir/`, `.c`, `.o`, and `.ilean` build intermediates on
+    disk-constrained hosts.
+  - Siblings compile modified or new modules strictly into a tiny per-sibling
+    `-o` shadow/overlay directory (`< 50 MB`, for example
+    `/tmp/lean-ovl-<slot>`) placed first on `LEAN_PATH` ahead of the shared
+    symlinked `.lake`, and `rm -rf` the overlay immediately after verification.
+  - **Hard ban:** Siblings MUST NEVER run `lake build` or unpack private
+    multi-gigabyte `leantar` (`~/.cache/mathlib/*.ltar`) or `lake-oleans.tgz`
+    archives into per-agent `scratch/` or `/tmp/`. If a missing base `.olean`
+    cone is ever needed, promote it once via same-filesystem hardlinks
+    (`os.link` / `cp -al`, `0` duplicate disk blocks) into the shared `.lake`.
+- **JS/TS toolchains & platform layer mounts (`node_modules`, `cat-mount` — [`repo-cache-manager`](repo-cache-manager.md)):**
+  - Symlink `node_modules` across worktrees sharing an identical lockfile
+    (`bun.lock` / `package-lock.json`) and pass `CAT_NO_REMOUNT=1` once
+    `index.lock.json` is mounted so siblings share `~/.cache/cat-mount`
+    read-only.
+- **LaTeX / Tectonic / document & dataset intake caches ([`repo-cache-manager`](repo-cache-manager.md)):**
+  - Share precompiled LaTeX `.fmt` and font caches across siblings; when
+    ingesting large PDFs/scans or datasets, stage inputs via `0`-byte symlinks
+    (never file copies) and slice/process one item at a time
+    (`garbage=4, deflate=True`), deleting transient slices immediately after
+    promotion.
+- **Git fetch discipline in shared-object worktrees:**
+  - Always use refspec-scoped
+    `git fetch origin +refs/heads/main:refs/remotes/origin/main` (never bare
+    `git fetch origin` or local `gh-pages` fetches that pull hundreds of
+    thousands of site/PDF blobs into `.git/objects/pack`), and periodically
+    prune orphaned `tmp_pack_*` files if a fetch is interrupted.
+- **Swarm Monitor §4a enforcement ([`swarm-monitor`](swarm-monitor.md) §4a):**
+  - Every monitor sweep checks `df -h /` AND per-sibling `scratch/` +
+    `/tmp/lean-ovl-*` sizes (`du -sh`); any sibling `scratch/` exceeding
+    `250 MB` triggers immediate `os.link` hardlink-promotion of reusable
+    `.olean`s into the shared cache followed by cleanup.
 
 ## Foreground non-blocking delegation & research-agent niche continuity (`STRICT`)
 

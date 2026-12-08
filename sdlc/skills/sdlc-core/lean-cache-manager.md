@@ -9,6 +9,9 @@ description: >
   on this", "the restore missed", "bump Lean / Mathlib", "contribute the
   oleans", and whenever a merge request names a `.lean` file.
 user_invocable: true
+satisfies:
+  - "req:agent-workflow#caches-kept-by-merge-manager"
+  - "req:agent-workflow#shared-sibling-caches"
 input: schemas/skills/shared/target.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
@@ -115,11 +118,45 @@ cache restore that missed in any sibling's report, and a sibling asking
 whether a module has an olean yet. Each is answered in the merge manager's
 sweep, not in a separate loop.
 
+## 5. Shared sibling worktree `.lake` and `< 50 MB` `-o` overlays (`STRICT`)
+
+In multi-agent worktree swarms (`N = 4..16` siblings on one host), independent
+per-sibling `.lake` / Mathlib unpacks (`N × 5–8 GB`) exhaust root disk
+(`ENOSPC`, `0` bytes free) and thrash host I/O
+([`req:agent-workflow#shared-sibling-caches`](../../../skills/requirements/agent-workflow.json),
+[`swarm-management`](swarm-management.md) §"Shared sibling cache architecture").
+Every host-local swarm MUST share one canonical base `.lake` with tiny
+per-sibling `-o` overlays:
+
+- **Single canonical seed/restore:** Seed or restore `.lake` **once** in the
+  canonical primary checkout (`<primary>/.lake` and
+  `<primary>/folio/<paper>/lean/.lake`), managed solely by the Coordinator or
+  this `lean-cache-manager` sub-lane of the Merge Steward.
+- **Symlink across sibling worktrees & prune intermediates:** Symlink
+  `<worktree>/.lake` and `<worktree>/folio/<paper>/lean/.lake` across all
+  sibling worktrees (`ws1..wsN`) to that single shared directory; prune unused
+  `.ir/`, `.c`, `.o`, and `.ilean` build intermediates on disk-constrained
+  hosts.
+- **Tiny per-sibling `-o` shadow/overlay (`< 50 MB`):** Siblings compile
+  modified or new modules strictly into an isolated per-sibling `-o`
+  shadow/overlay directory (`< 50 MB`, for example `/tmp/lean-ovl-<slot>`)
+  placed first on `LEAN_PATH` ahead of the shared symlinked `.lake`, and
+  `rm -rf` the overlay immediately after verification.
+- **Hard ban on sibling `lake build` and private archive unpacks:** Siblings
+  MUST NEVER run `lake build` or unpack private multi-gigabyte `leantar`
+  (`~/.cache/mathlib/*.ltar`) or `lake-oleans.tgz` archives into per-agent
+  `scratch/` or `/tmp/`. If a missing base `.olean` cone is ever needed,
+  promote it once via same-filesystem hardlinks (`os.link` / `cp -al`, `0`
+  duplicate disk blocks) into the shared `.lake` ([`swarm-monitor`](swarm-monitor.md)
+  §4a enforces a `250 MB` per-sibling `scratch/` ceiling).
+
 ## Safety (STRICT)
 
 - Never force-push or delete a cache branch. Reseed to a new name.
 - Never `contribute` from a partial build, a sparse checkout, or a PR head.
   Only main's head, after the merge.
+- Never run `lake build` or unpack `.ltar` / `lake-oleans.tgz` archives in a
+  sibling worktree's `scratch/` or `/tmp/`.
 - No repository secrets are added or used to reach the cache
   (`never-self-merge`). Use the session's own git credentials.
 - Never merge. The cache manager is the merge manager's lane: merges follow
