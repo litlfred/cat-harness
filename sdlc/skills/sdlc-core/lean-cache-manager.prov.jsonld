@@ -21,7 +21,7 @@
       "@type": "prov:Entity",
       "cat-harness:provenanceKind": "history",
       "cat-harness:section": "5. Shared sibling worktree .lake and < 50 MB -o overlays (STRICT)",
-      "prov:value": "Codified 2026-12-08 (req:agent-workflow#shared-sibling-caches): host-local worktree swarms restore .lake once in the primary checkout, symlink .lake across sibling worktrees, prune unused .ir/.c/.o/.ilean intermediates on disk-constrained hosts, compile modified modules strictly into < 50 MB /tmp/lean-ovl-<slot> overlays removed immediately after verification, forbid per-sibling lake build or .ltar/lake-oleans.tgz unpacks into scratch/, and promote reusable missing .olean cones once via same-filesystem hardlinks (0 duplicate disk blocks).",
+      "prov:value": "Codified 2026-12-08 (req:agent-workflow#shared-sibling-caches): host-local worktree swarms restore .lake once in the primary checkout, symlink .lake across sibling worktrees, prune unused .ir/.c/.o/.ilean intermediates on disk-constrained hosts, compile modified modules strictly into < 50 MB /tmp/lean-ovl-<slot> overlays with mandatory --jobs 1 (-j 1) + LEAN_NUM_THREADS=1 (forbidding multi-job sweep defaults where 4 lean workers allocate ~9.5 GB RSS) and remove overlays immediately after verification, forbid per-sibling lake build or .ltar/lake-oleans.tgz unpacks into scratch/, and promote reusable missing .olean cones once via same-filesystem hardlinks (0 duplicate disk blocks).",
       "cat-harness:refs": [
         "2026-12-08",
         "req:agent-workflow#shared-sibling-caches"

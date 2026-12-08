@@ -137,11 +137,14 @@ per-sibling `-o` overlays:
   sibling worktrees (`ws1..wsN`) to that single shared directory; prune unused
   `.ir/`, `.c`, `.o`, and `.ilean` build intermediates on disk-constrained
   hosts.
-- **Tiny per-sibling `-o` shadow/overlay (`< 50 MB`):** Siblings compile
-  modified or new modules strictly into an isolated per-sibling `-o`
-  shadow/overlay directory (`< 50 MB`, for example `/tmp/lean-ovl-<slot>`)
-  placed first on `LEAN_PATH` ahead of the shared symlinked `.lake`, and
-  `rm -rf` the overlay immediately after verification.
+- **Tiny per-sibling `-o` shadow/overlay (`< 50 MB`) & mandatory `--jobs 1` + `LEAN_NUM_THREADS=1`:**
+  Siblings compile modified or new modules strictly into an isolated per-sibling
+  `-o` shadow/overlay directory (`< 50 MB`, for example `/tmp/lean-ovl-<slot>`)
+  placed first on `LEAN_PATH` ahead of the shared symlinked `.lake`, always pass
+  `--jobs 1` (`-j 1`) alongside `LEAN_NUM_THREADS=1` and `nice -n 15` (multi-job
+  library sweep defaults such as 4 concurrent `lean` workers consume `~9.5 GB`
+  RSS from a single agent, since each `lean` process allocates `1.8–2.6 GB`
+  RSS), and `rm -rf` the overlay immediately after verification.
 - **Hard ban on sibling `lake build` and private archive unpacks:** Siblings
   MUST NEVER run `lake build` or unpack private multi-gigabyte `leantar`
   (`~/.cache/mathlib/*.ltar`) or `lake-oleans.tgz` archives into per-agent
