@@ -179,7 +179,8 @@
         "gate",
         "agent-choice",
         "public-comment",
-        "change-set"
+        "change-set",
+        "named-choice"
       ],
       "description": "What sort of decision. The process is the same for all of them. A change-set (a pull request, or a SMART-RA changeset/1.0.0 grouping comments into one edit) is an open decision until it is adjudicated: proposed = raised, discussing = recommended, editing = decided, merged = enacted, closed unmerged = withdrawn."
     },
@@ -364,6 +365,14 @@
     "outcome": {
       "type": "string",
       "description": "The closed-set code of the deciding process, e.g. for a reference: supports, partially-supports, does-not-support, wrong-reference, cannot-verify; for an adjudication: stands, scope, dispensation; for a gate: approve, request-changes, reject."
+    },
+    "milestone": {
+      "type": "string",
+      "description": "The milestone (a work-plan bean or tracker milestone id) this question belongs to. Every open question sits under one; closing the milestone means every record under it is closed."
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Kind-specific columns a generated view needs verbatim (e.g. a named-choice row's group, statement markup and 'rests on' cell), so the table that is rendered from records reproduces the authored one. Never used for the decision itself."
     }
   },
   "allOf": [

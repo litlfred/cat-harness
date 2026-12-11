@@ -115,6 +115,16 @@ The PR or changeset is a `pull-request` (or `decision`) source, its author a
 closes it the `decider`. The PRs that never landed stay in the closed list,
 which is the provenance of what was tried and not taken.
 
+## Every open question sits under a milestone
+
+A record names its `milestone` (a work-plan milestone or epic id). The
+milestone is the unit a person tracks; it is done when every record under it
+is closed. A register of open questions, such as a paper's table of named
+choices, is one milestone, and its table is generated from the records
+(`extensions` keeps the columns the table needs), so the register and the log
+cannot drift apart. The same viewer serves the log and every such register,
+filtered by milestone.
+
 ## Open and closed items
 
 A decision record is a todo kind. **Open**: `raised`, `triaged`,
