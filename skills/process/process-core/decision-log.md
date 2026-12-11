@@ -125,6 +125,14 @@ choices, is one milestone, and its table is generated from the records
 cannot drift apart. The same viewer serves the log and every such register,
 filtered by milestone.
 
+## Large tables: 19 inline, the rest behind "see more"
+
+Owner, 2026-12-11: a generated table of open questions shows at most **19
+top-level open items** inline. Past that, the website puts the rest (and the
+closed items) behind a "see more" control, and the PDF moves them to an
+appendix that the inline table links to. A registry as large as the
+reference architecture's open questions is the case this is for.
+
 ## Open and closed items
 
 A decision record is a todo kind. **Open**: `raised`, `triaged`,
