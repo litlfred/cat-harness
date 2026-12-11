@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://litlfred.github.io/folio-assistant/cat-harness/skills/decision-log/decision-record.schema.json",
   "title": "Decision record",
-  "description": "One decision of any kind, by a person, an agent or a gate, as an item of the decision log: what was decided, who took part, which alternatives were considered, what was debated, on whose authority, where the evidence is, and what it changed. A record is a todo kind: an OPEN record is a decision still to be taken, a CLOSED one has been decided, enacted, withdrawn, merged as a duplicate or superseded, so one list holds both. The lifecycle generalises the public-comment adjudication of folio-assistant-core (Process_PublicComment: ingest, triage, recommendation by a committee, decision by an editor, the edit by an author, change-set review). Reuse: options carry the columns of cat-harness-tools schemas/process/decision-request.ts (DecisionOptionSchema: does, pro, con, downstream, reversibility), here optional because a back-filled decision often records only the option taken; history entries carry the public-comment `history[]` shape (at, transition, by, task, note); a gate's outcome is the qa-review Decision (schemas/sdlc/qa-review.ts), cited in `sources`. Skill: skills/process/process-core/decision-log.md. Process: processes/process/decision-log.bpmn (Process_DecisionLog).",
+  "description": "One decision of any kind, by a person, an agent or a gate, as an item of the decision log: what was decided, who took part, which alternatives were considered, what was debated, on whose authority, where the evidence is, and what it changed. A record is a todo kind: an OPEN record is a decision still to be taken, a CLOSED one has been decided, enacted, withdrawn, merged as a duplicate or superseded, so one list holds both. The lifecycle generalises the public-comment adjudication of folio-assistant-core (Process_PublicComment: ingest, triage, recommendation by a committee, decision by an editor, the edit by an author, change-set review). Reuse: options carry the columns of cat-harness-tools schemas/process/decision-request.ts (DecisionOptionSchema: does, pro, con, downstream, reversibility), here optional because a back-filled decision often records only the option taken; history entries carry the public-comment `history[]` shape (at, transition, by, task, note); a gate's outcome is the qa-review Decision (schemas/sdlc/qa-review.ts), cited in `sources`. Skill: skills/process/process-core/decision-log.md. Process: processes/process/decision-log.bpmn (Process_DecisionLog). A record also carries the todo/1.0.0 fields (summary, createdAt, tags, priority, origin), so the platform's todos state-viewer and boards read it as a todo kind with no viewer of its own.",
   "type": "object",
   "required": [
     "$schema",
@@ -373,6 +373,40 @@
     "extensions": {
       "type": "object",
       "description": "Kind-specific columns a generated view needs verbatim (e.g. a named-choice row's group, statement markup and 'rests on' cell), so the table that is rendered from records reproduces the authored one. Never used for the decision itself."
+    },
+    "workItem": {
+      "type": "string",
+      "description": "The work item (bean) that carries this question in the work plan. Hierarchy and dependencies come from the work plan's own nesting (milestone -> epic -> item, parent and blocked_by), not from fields here."
+    },
+    "summary": {
+      "type": "string",
+      "description": "todo/1.0.0 field: same as title."
+    },
+    "createdAt": {
+      "type": "string",
+      "description": "todo/1.0.0 field."
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "targetLabel": {
+      "type": "string",
+      "description": "todo/1.0.0 field: the KG node the question is about (block label, file, PR)."
+    },
+    "priority": {
+      "type": "string",
+      "description": "todo/1.0.0 field (TodoPriority)."
+    },
+    "origin": {
+      "type": "string",
+      "description": "todo/1.0.0 field (TodoOrigin): human or agent."
+    },
+    "comment": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object",
+      "description": "todo/1.0.0 KG tags (roles, processes, tasks, identities, references, artefacts), so a record is also a todo node and the todos viewer reads it."
     }
   },
   "allOf": [
