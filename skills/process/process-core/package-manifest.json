@@ -7,6 +7,7 @@
     "ci-health",
     "compiled-artefact-cache",
     "decision-audit",
+    "decision-log",
     "decision-methodology-selector",
     "git-friendly-churn",
     "methodology-adoption",
