@@ -28,7 +28,16 @@
     if (url) facts.push("**On the site:** " + url);
     q.set("body", facts.concat(["", "**Type:** general | technical | editorial", "", "**Comment:**", "", "", "**Proposed change:**", ""]).join("\n"));
   }
-  return { edit: "https://github.com/" + repo + "/edit/" + branch + "/" + path, suggest: "https://github.com/" + repo + "/edit/" + branch + "/" + path, source: src, feedback: "https://github.com/" + c.repo + "/issues/new?" + q };
+  var out = { edit: "https://github.com/" + repo + "/edit/" + branch + "/" + path, suggest: "https://github.com/" + repo + "/edit/" + branch + "/" + path, source: src, feedback: "https://github.com/" + c.repo + "/issues/new?" + q };
+  (c.feedbackKinds || []).forEach(function (k) {
+    var kq = new URLSearchParams();
+    kq.set("title", k.title + (c.content ? " [" + c.content + "]" : "") + ": " + (b.section ? b.section + " — " : "") + b.label);
+    kq.set("template", k.template);
+    (k.fields || []).forEach(function (f) { var v = values[(k.prefill && k.prefill[f]) || f]; if (v) kq.set(f, v); });
+    out["kind:" + k.name] = "https://github.com/" + c.repo + "/issues/new?" + kq;
+  });
+  out.facts = values;
+  return out;
 }
   function faSuggestTokens(contributed) {
   var re = function (s) { if (s instanceof RegExp) return s; var i = s.lastIndexOf("/"); return new RegExp(s.slice(1, i), s.slice(i + 1)); };
@@ -87,15 +96,18 @@
     const c = host.dataset.branch ? Object.assign({}, c0, { branch: host.dataset.branch }) : c0;
     if (!c.repo && !host.dataset.repo) return;
     host.dataset.ready = "1";
-    const label = host.dataset.block || host.dataset.src;
-    const u = faBlockUrls(c, { label: label, source: host.dataset.src, section: host.dataset.sec,
-      line: host.dataset.line ? Number(host.dataset.line) : undefined, repo: host.dataset.repo, page: host.dataset.page || c.page,
-      pageUrl: location.href.split("#")[0] + "#" + encodeURIComponent(label) });
+    const u = urlsOf(host, c);
     const links = host.matches("a[data-fa-link]") ? [host] : host.querySelectorAll("a[data-fa-link]");
     // Only this host's own links: a nested host (a Lean link inside a block's row) fills itself.
     for (const a of links) if ((a === host || a.closest("[data-src]") === host) && u[a.dataset.faLink]) a.href = u[a.dataset.faLink];
   };
-  const fill = (root) => { addSuggest(root); for (const h of (root || document).querySelectorAll("[data-src], a[data-fa-link]")) ready(h); };
+  const urlsOf = (host, c) => {
+    const label = host.dataset.block || host.dataset.src;
+    return faBlockUrls(c, { label: label, source: host.dataset.src, section: host.dataset.sec,
+      line: host.dataset.line ? Number(host.dataset.line) : undefined, repo: host.dataset.repo, page: host.dataset.page || c.page,
+      pageUrl: location.href.split("#")[0] + "#" + encodeURIComponent(label) });
+  };
+  const fill = (root) => { addSuggest(root); addKinds(root); for (const h of (root || document).querySelectorAll("[data-src], a[data-fa-link]")) ready(h); };
   // A page that learns its repository later (the folio site reads it from its outline) says so here.
   const configure = (c) => { cfg = c; };
   // ── ✍ suggest: a block's Markdown in a WYSIWYG editor, the change as a prefilled issue ──
@@ -216,13 +228,18 @@
     ? profilesOf(c).find((p) => p.id === s.mode)
     : profilesOf(c).find((p) => fileOk(p, s.src) && (!p.kinds || p.kinds.indexOf(kind) >= 0));
   // The issue: prefilled by URL, or, past GitHub's URL limit, carried on the clipboard.
-  const openIssue = async (repo, title, body, template, status) => {
-    const q = { title: title, body: body };
+  // With a form (`form`: the suggestion form's field values), the
+  // change goes in its `change` field, and past the limit that field
+  // alone moves to the clipboard.
+  const openIssue = async (repo, title, body, template, status, form) => {
+    const q = form ? Object.assign({ title: title }, form) : { title: title, body: body };
     if (template) q.template = template;
     let url = "https://github.com/" + repo + "/issues/new?" + new URLSearchParams(q);
     if (url.length > 7000) {
-      try { await navigator.clipboard.writeText(body); } catch { status.textContent = "Too long for a link, and the clipboard is blocked."; return false; }
-      url = "https://github.com/" + repo + "/issues/new?" + new URLSearchParams({ title: title, body: "The suggested change is on the clipboard: paste it here." });
+      const key = form ? "change" : "body";
+      try { await navigator.clipboard.writeText(q[key]); } catch { status.textContent = "Too long for a link, and the clipboard is blocked."; return false; }
+      q[key] = "The suggested change is on the clipboard: paste it here.";
+      url = "https://github.com/" + repo + "/issues/new?" + new URLSearchParams(q);
     }
     window.open(url, "_blank", "noopener");
     return true;
@@ -454,6 +471,11 @@
     }
     const facts = ["**Block:** \u0060" + s.label + "\u0060", "**Source:** https://github.com/" + repo + "/blob/" + branch + "/" + path, "**On the site:** " + location.href.split("#")[0] + "#" + encodeURIComponent(s.label)];
     const reason = () => (why.value.trim() ? why.value.trim() : "");
+    // The folio's suggestion form, when it has one: the same facts, as its fields.
+    const suggestForm = (diff) => c.suggestTemplate
+      ? { block: s.label, source: "https://github.com/" + repo + "/blob/" + branch + "/" + path, url: location.href.split("#")[0] + "#" + encodeURIComponent(s.label), change: diff, why: reason() }
+      : null;
+    const fileChange = (title, body, diff) => openIssue(c.repo || repo, title, body, c.suggestTemplate, status, suggestForm(diff));
     // A mode: its own editor, the same issue flow over the text it hands back.
     // get() may be async (an editor in another window answers by postMessage);
     // it is read on submit, not polled.
@@ -506,8 +528,9 @@
       const sourceIssue = async () => {
         const now = srcArea.value;
         if (now === original) { status.textContent = "Nothing has changed yet."; return; }
-        const body = facts.concat(["", "**Suggested change**, made in the source (" + path + "):", "", "\u0060\u0060\u0060diff", lineDiff(original, now), "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
-        if (await openIssue(c.repo || repo, "Suggested edit: " + s.label, body, undefined, status)) close.onclick();
+        const diff = lineDiff(original, now);
+        const body = facts.concat(["", "**Suggested change**, made in the source (" + path + "):", "", "\u0060\u0060\u0060diff", diff, "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
+        if (await fileChange("Suggested edit: " + s.label, body, diff)) close.onclick();
       };
       send.disabled = false;
       send.onclick = async () => {
@@ -529,8 +552,13 @@
         // A mode's own body keeps the reader's reason: appended when the body does not already carry it.
         const why = reason();
         const own = custom && custom.body ? (why && custom.body.indexOf(why) < 0 ? custom.body + "\n\n**Why:**\n" + why + "\n" : custom.body) : null;
-        const issueBody = own || facts.concat(["", "**Suggested change**, made in the " + (prof.id || "profile") + " editor:", "", "\u0060\u0060\u0060diff", lineDiff(text, now), "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
-        if (await openIssue(c.repo || repo, title, issueBody, custom && custom.template, status)) close.onclick();
+        const diff = lineDiff(text, now);
+        const issueBody = own || facts.concat(["", "**Suggested change**, made in the " + (prof.id || "profile") + " editor:", "", "\u0060\u0060\u0060diff", diff, "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
+        // A mode's own form or body wins; otherwise the folio's suggestion form.
+        const done = custom && (custom.template || custom.body)
+          ? await openIssue(c.repo || repo, title, issueBody, custom.template, status)
+          : await fileChange(title, issueBody, diff);
+        if (done) close.onclick();
       };
       return;
     }
@@ -708,8 +736,9 @@
       const errs = syntaxErrors(now).concat(findings(now).filter((f) => f.severity === "error").map((f) => f.message));
       if (errs.length) { status.textContent = "Fix the syntax first: " + errs.map((e) => e.slice(0, 60)).join(" \u00b7 "); return; }
       const how = surface.name === "raw" ? "in the raw editor" : "in the visual editor (the diff is against the editor's rendering of the source)";
-      const issue = facts.concat(["", "**Suggested change**, made " + how + ":", "", "\u0060\u0060\u0060diff", lineDiff(surface.base, now), "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
-      if (await openIssue(c.repo || repo, "Suggested edit: " + s.label, issue, undefined, status)) close.onclick();
+      const diff = lineDiff(surface.base, now);
+      const issue = facts.concat(["", "**Suggested change**, made " + how + ":", "", "\u0060\u0060\u0060diff", diff, "\u0060\u0060\u0060", "", "**Why:**", reason(), ""]).join("\n");
+      if (await fileChange("Suggested edit: " + s.label, issue, diff)) close.onclick();
     };
   };
   const SUGGEST_TITLE = "Suggest a change in a visual editor (opens a GitHub issue)";
@@ -719,7 +748,11 @@
     const r = root || document;
     if (!r || typeof r.querySelectorAll !== "function") return;
     for (const a of r.querySelectorAll('a[data-fa-link="edit"], a.ba-edit')) {
-      if (a.nextElementSibling && a.nextElementSibling.dataset.faLink === "suggest") continue;
+      // Owner, 2026-12-11: "why two suggest a change?". The panel's ✎ pane
+      // reorders a block's links (suggest, feedback, edit), so after the
+      // first opening the ✍ is no longer the ✎'s next sibling: look for one
+      // anywhere among the ✎'s siblings, or every reopening adds another.
+      if (a.parentElement && Array.from(a.parentElement.children).some((n) => n.dataset && n.dataset.faLink === "suggest")) continue;
       const s = sourceOf(a);
       if (!s || !suggestable(config(), s)) continue;
       const b = el("a", { className: "ba-suggest", href: a.getAttribute("href") || "#", title: SUGGEST_TITLE, textContent: "✍ suggest", tabIndex: 0 });
@@ -727,6 +760,147 @@
       a.after(b);
     }
   };
+  // One link per feedback kind the folio declares, beside the block's 📣
+  // feedback link, which they replace: each opens that kind's own issue
+  // form. A block whose links already carry them is left alone, so a
+  // reopened panel never adds a second set.
+  const addKinds = (root) => {
+    const r = root || document;
+    if (!r || typeof r.querySelectorAll !== "function") return;
+    const kinds = (config() || {}).feedbackKinds || [];
+    if (!kinds.length) return;
+    for (const a of r.querySelectorAll('a[data-fa-link="feedback"], a.ba-feedback')) {
+      const sibs = a.parentElement ? Array.from(a.parentElement.children) : [];
+      let at = a;
+      for (const k of kinds) {
+        const id = "kind:" + k.name;
+        const had = sibs.find((n) => n.dataset && n.dataset.faLink === id);
+        if (had) { at = had; continue; }
+        const b = el("a", { className: "ba-kind", href: "#", title: k.heading + " (opens a GitHub issue form)", textContent: k.heading, tabIndex: 0 });
+        b.dataset.faLink = id;
+        at.after(b);
+        at = b;
+        // A host already filled fills again, so the new link gets its URL.
+        const host = b.closest("[data-src]");
+        if (host) delete host.dataset.ready;
+      }
+      a.hidden = true;
+    }
+  };
+  // ── A feedback kind's form, in the panel ──
+  //
+  // Owner, 2026-12-11: "panel should have nice UI for (semi)structured input
+  // that then gets sent to github issue w/ template". A kind whose config
+  // carries its form opens it here, beside the text: the block's facts are
+  // shown, not asked for; a choice is a row of large buttons, not a menu;
+  // code is monospace. Send opens GitHub's form for the kind with every field
+  // filled in (template=<form> and one parameter per field id), for the
+  // reader to submit. A link too long for GitHub copies its longest fields to
+  // the clipboard, to paste. Ctrl/⌘-click still opens GitHub's form directly.
+  const KIND_CSS = [
+    ".fa-kind-form{display:flex;flex-direction:column;gap:.85rem;margin:.25rem 0 1rem}",
+    ".fa-kind-form h4{margin:0;font-size:1.05rem}",
+    ".fa-kind-form .fk-facts{font-size:.85rem;opacity:.85;margin:0;overflow-wrap:anywhere}",
+    ".fa-kind-form label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}",
+    ".fa-kind-form .fk-help{font-weight:400;font-size:.85rem;opacity:.8}",
+    ".fa-kind-form input,.fa-kind-form textarea{font:inherit;font-weight:400;padding:.55rem .6rem;border:1px solid #8889;border-radius:6px;background:transparent;color:inherit}",
+    ".fa-kind-form textarea{min-height:6rem;resize:vertical}",
+    ".fa-kind-form .fk-mono{font-family:var(--fa-font-mono,Menlo,Consolas,monospace);font-size:.88rem;min-height:8rem}",
+    ".fa-kind-form .fk-chips{display:flex;flex-wrap:wrap;gap:.4rem}",
+    ".fa-kind-form button{min-height:44px;padding:0 .9rem;border:1px solid #8889;border-radius:22px;background:transparent;color:inherit;font:inherit;cursor:pointer}",
+    ".fa-kind-form .fk-chips button[aria-checked=true]{background:var(--link,#0b5cad);border-color:var(--link,#0b5cad);color:#fff}",
+    ".fa-kind-form .fk-row{display:flex;gap:.5rem;flex-wrap:wrap}",
+    ".fa-kind-form .fk-send{background:var(--link,#0b5cad);border-color:var(--link,#0b5cad);color:#fff;font-weight:600}",
+    ".fa-kind-form .fk-status{font-size:.9rem;margin:0}.fa-kind-form .fk-status:empty{display:none}",
+    ".fa-kind-form .fk-bad{border-color:#b3261e}",
+  ].join("");
+  const kindUrlFor = (c, k, facts, vals) => {
+    const q = new URLSearchParams();
+    q.set("title", k.title + (c.content ? " [" + c.content + "]" : "") + ": " + (facts.section ? facts.section + " — " : "") + facts.block);
+    q.set("template", k.template);
+    for (const f of k.fields || []) { const v = facts[(k.prefill && k.prefill[f]) || f]; if (v) q.set(f, v); }
+    for (const id of Object.keys(vals)) if (vals[id]) q.set(id, vals[id]);
+    return "https://github.com/" + c.repo + "/issues/new?" + q;
+  };
+  const kindForm = (a) => {
+    const c = config();
+    const k = ((c && c.feedbackKinds) || []).find((x) => "kind:" + x.name === a.dataset.faLink);
+    const host = a.closest("[data-src]");
+    if (!k || !k.form || !k.form.length || !host || !c.repo) return false;
+    if (!document.getElementById("fa-kind-css")) document.head.append(el("style", { id: "fa-kind-css", textContent: KIND_CSS }));
+    const u = urlsOf(host, c);
+    const facts = Object.assign({}, u.facts, { block: host.dataset.block || host.dataset.src });
+    const prefilled = (id) => !!facts[(k.prefill && k.prefill[id]) || id] && (k.fields || []).includes(id);
+    const form = el("form", { className: "fa-kind-form", noValidate: true });
+    const back = el("button", { type: "button", textContent: "‹ Back" });
+    form.append(el("div", { className: "fk-row" }, [back]), el("h4", { textContent: k.heading }));
+    form.append(el("p", { className: "fk-facts", textContent: "About " + [facts.section, facts.block].filter(Boolean).join(" — ") + ". This is filled in for you." }));
+    const get = {};
+    for (const f of k.form) {
+      if (f.type === "markdown" || prefilled(f.id)) continue;
+      const help = f.description ? el("span", { className: "fk-help", textContent: f.description }) : null;
+      const name = f.label + (f.required ? "" : " (optional)");
+      if (f.type === "dropdown") {
+        const box = el("div", { className: "fk-chips" });
+        box.setAttribute("role", "radiogroup");
+        box.setAttribute("aria-label", f.label);
+        let chosen = "";
+        for (const o of f.options || []) {
+          const b = el("button", { type: "button", textContent: o });
+          b.setAttribute("role", "radio");
+          b.setAttribute("aria-checked", "false");
+          b.onclick = () => { chosen = o; box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false")); box.classList.remove("fk-bad"); };
+          box.append(b);
+        }
+        const g = el("div", {}, [el("label", { textContent: name }, help ? [help] : []), box]);
+        get[f.id] = { field: f, value: () => chosen, node: box };
+        form.append(g);
+        continue;
+      }
+      const input = f.type === "textarea" ? el("textarea", { className: f.mono ? "fk-mono" : "" }) : el("input", { type: "text" });
+      if (f.placeholder) input.placeholder = f.placeholder;
+      if (f.mono) input.spellcheck = false;
+      input.oninput = () => input.classList.remove("fk-bad");
+      form.append(el("label", {}, [document.createTextNode(name)].concat(help ? [help] : []).concat([input])));
+      get[f.id] = { field: f, value: () => input.value.trim(), node: input };
+    }
+    const status = el("p", { className: "fk-status" });
+    status.setAttribute("role", "status");
+    const send = el("button", { type: "submit", className: "fk-send", textContent: "Continue on GitHub →" });
+    form.append(el("div", { className: "fk-row" }, [send]), status,
+      el("p", { className: "fk-help", textContent: "GitHub opens this form with everything filled in. Check it there and press Submit new issue. You need a GitHub account." }));
+    const others = Array.from(a.parentElement.children).filter((n) => n !== form && !n.hidden);
+    others.forEach((n) => { n.dataset.fkHid = "1"; n.hidden = true; });
+    const done = () => { form.remove(); others.forEach((n) => { delete n.dataset.fkHid; n.hidden = false; }); a.focus(); };
+    back.onclick = done;
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const vals = {}, missing = [];
+      for (const id of Object.keys(get)) { const v = get[id].value(); vals[id] = v; if (get[id].field.required && !v) { missing.push(get[id].field.label); get[id].node.classList.add("fk-bad"); } }
+      if (missing.length) { status.textContent = "Please fill in: " + missing.join(", ") + "."; return; }
+      let url = kindUrlFor(c, k, facts, vals);
+      if (url.length > 7000) {
+        // Too long for a link: the longest fields go to the clipboard.
+        const long = Object.keys(vals).sort((x, y) => vals[y].length - vals[x].length);
+        const moved = [];
+        while (url.length > 7000 && long.length) { const id = long.shift(); moved.push(id); vals[id] = ""; url = kindUrlFor(c, k, facts, vals); }
+        const text = moved.map((id) => get[id].value()).join("\n\n");
+        try { await navigator.clipboard.writeText(text); }
+        catch (err) { status.textContent = "Too long for a link, and the clipboard is blocked: copy your text, then use Ctrl-click on the button to open the form."; return; }
+        status.textContent = "Your " + moved.map((id) => get[id].field.label).join(", ") + " is on the clipboard: paste it into that field on GitHub.";
+      } else status.textContent = "Opened on GitHub. Press Submit new issue there.";
+      window.open(url, "_blank", "noopener");
+    };
+    a.after(form);
+    const first = form.querySelector("textarea, input, .fk-chips button");
+    if (first) first.focus();
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[data-fa-link^="kind:"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    if (kindForm(a)) e.preventDefault();
+  });
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[data-fa-link="suggest"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -880,7 +1054,8 @@ function realisedStatementHtml(s, root, blockHref){
   var where = [s.section, s.pages ? "p. " + s.pages : ""].filter(Boolean).join(", ");
   var row = s.block && blockHref ? blockHref(s.block) : null;
   var title = '<h3>' + (row ? '<a href="' + esc(row) + '">' + esc(label) + '</a>' : esc(label)) +
-    (s.name ? ' <span class="note">' + esc(s.name) + '</span>' : '') + '</h3>';
+    (s.name ? ' <span class="note">' + esc(s.name) + '</span>' : '') +
+    (s.rung ? ' <span class="pill' + (s.rung === "proved" ? ' ok' : s.rung === "defect" ? ' warn' : '') + '">' + esc(s.rung) + '</span>' : '') + '</h3>';
   var ex = s.excerpt && s.excerpt.text
     ? '<p><span class="layer">' + esc(s.excerpt.layer || "L1") + '</span>the source' + (where ? ', ' + esc(where) : '') + '</p>' +
       '<blockquote>' + esc(s.excerpt.text) + (s.excerpt.truncated ? ' \u2026' : '') + '</blockquote>' +
@@ -899,11 +1074,34 @@ function realisedStatementHtml(s, root, blockHref){
   return '<div class="realised" id="real-' + esc(String(s.claim).replace(/[^A-Za-z0-9_-]+/g, "-")) + '">' + title + ex + sn +
     (s.realisations || []).map(function(f){ return realisationForm(f, root); }).join("") + '</div>';
 }
+/* The paper's own card above its Lean: who wrote it, where to read it, and
+   how far each cited result has got (owner, 2026-12-04: fair use only, with
+   links back to the source). Rungs come from cited-result-escalation. */
+var RUNG_WORDS = [["proved", "proved"], ["stated", "stated as a named hypothesis"], ["extracted", "claim node only"], ["defect", "defect (sorry or axiom)"]];
+function realisationHeadHtml(doc){
+  var src = doc && doc.source, ss = (doc && doc.statements) || [];
+  var card = "";
+  if (src && src.title) {
+    var who = (src.authors || []).join(", ");
+    var pub = [src.container, src.issued].filter(Boolean).join(", ");
+    card = '<p><b>' + esc(src.title) + '</b>' + (who ? ' \u2014 ' + esc(who) : '') + (pub ? ' <span class="note">(' + esc(pub) + ')</span>' : '') + '</p>' +
+      (src.url ? '<p>Read the source: <a href="' + esc(src.url) + '">' + esc(src.url) + '</a></p>' : '') +
+      '<p class="note">Quoted here only to identify each result; the text is the authors\u2019.</p>';
+  }
+  var counts = {};
+  ss.forEach(function(s){ if (s.rung) counts[s.rung] = (counts[s.rung] || 0) + 1; });
+  var tally = RUNG_WORDS.filter(function(r){ return counts[r[0]]; }).map(function(r){
+    return '<span><b>' + counts[r[0]] + '</b> ' + esc(r[1]) + '</span>';
+  }).join("");
+  if (!card && !tally) return "";
+  return '<div class="real-head">' + card + (tally ? '<p class="real-tally">' + tally + '</p>' : '') + '</div>';
+}
 function realisationsHtml(doc, root, blockHref, heading){
   var ss = (doc && doc.statements) || [];
   if (!ss.length) return "";
-  return (heading === false ? '' : '<h2>Formal and computable forms <span class="note">(' + ss.length + ' statement' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
-    '<p class="note">Each statement as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>') +
+  return (heading === false ? '' : '<h2>This paper\u2019s Lean <span class="note">(' + ss.length + ' cited result' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
+    realisationHeadHtml(doc) +
+    '<p class="note">Each result as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>') +
     ss.map(function(s){ return realisedStatementHtml(s, root, blockHref); }).join("");
 }
 /* A badge on the statement's own row in the block table, pointing up at it. */
@@ -923,7 +1121,7 @@ function markRealisedRows(doc, rowId){
   });
 }
 
-    return { fetchRealisations, realisationsHtml, markRealisedRows, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n" };
+    return { fetchRealisations, realisationsHtml, markRealisedRows, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n.real-head { border: 1px solid rgba(127,127,127,.35); border-radius: 6px; padding: .6rem .8rem; margin: .6rem 0 1rem; }\n.real-head p { margin: .2rem 0; }\n.real-tally { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }\n.real-tally b { font-size: 1.15rem; }\n" };
   })();
   const blkOf = (box) => (box && (box.closest(".fa-block") || box.closest("[data-src]") || box.parentElement)) || null;
   const keyOfHref = (h) => { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch { return ""; } };
@@ -1029,7 +1227,7 @@ function markRealisedRows(doc, rowId){
     icon: "🌐",
     title: "Translations",
     short: "Languages",
-    has: (box) => (box.classList.contains("fa-page-actions") || !box.querySelector(':scope > .ba-ic[data-pane="translation"]')) && (blockTranslations(box.dataset.block || "").length > 0 || !!pageBadges()),
+    has: (box) => !box.querySelector(':scope > .ba-ic[data-pane="translation"]') && (blockTranslations(box.dataset.block || "").length > 0 || !!pageBadges()),
     render: (label, body) => {
       const b = pageBadges();
       if (b) {
@@ -1147,8 +1345,6 @@ function markRealisedRows(doc, rowId){
     "html.fa-bp .fa-block-panel{z-index:2147483000;top:var(--fa-staging-offset,0px);background:var(--body-background-color,Canvas);color:var(--body-text-color,CanvasText)}" +
     "@media (max-width:49.99rem){html.fa-bp .fa-block-panel.bp-d{width:100vw}}" +
     "@media (min-width:72rem){html.fa-bp.fa-bp-docked body{padding-right:max(min(380px,100vw),33.333vw);box-sizing:border-box}html.fa-bp.fa-bp-docked .fa-block-panel.bp-d:not(.bp-full){box-shadow:none;border-left:1px solid var(--border-color,#e1e4e8)}html.fa-bp.fa-bp-docked .fa-translation-badges:not(.bp-body .fa-translation-badges){display:none}}" +
-    // The page box holds them (owner, 2026-12-05): never under the title, at any width.
-    "html.fa-bp.fa-bp-pagebox .fa-translation-badges:not(.bp-body .fa-translation-badges){display:none}" +
     ".bp-d .bp-body .fa-translation-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}" +
     ".bp-d .bp-top{flex:none;border-bottom:1px solid #8885}" +
     // The References pane: one closed row per cited source.
@@ -1260,6 +1456,7 @@ function markRealisedRows(doc, rowId){
     "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean{width:30px;height:30px;font-size:20px}" +
     "html.fa-bp .block-actions>.ba-trigger .ba-n{top:-5px;right:-8px;font-size:12px;padding:0 4px}}" +
     "html.fa-bp .main-content .fa-hot>.anchor-heading svg,html.fa-bp .main-content :hover>.anchor-heading svg,html.fa-bp .main-content .anchor-heading:focus svg" + ON +
+    ".fa-block-panel a[data-fa-link][hidden]{display:none}" +
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
     ".fa-block-panel .bp-copy.ba-copied,.fa-block-panel .bp-bookmark[aria-pressed=true]{border-color:#2e7d32;background:#2e7d32;color:#fff}" +
     ".fa-block-panel .bp-pane{margin-top:1rem}.fa-block-panel .bp-pane>h4{margin:0 0 .3rem;font-size:.9rem}" +
@@ -1336,14 +1533,20 @@ function markRealisedRows(doc, rowId){
   const renderEdit = (box, body) => {
     fill(box);
     ready(box);
+    const kinds = (config() || {}).feedbackKinds || [];
+    const kindOf = (id) => kinds.find((k) => "kind:" + k.name === id);
     for (const a of box.querySelectorAll(":scope > a[data-fa-link]")) {
-      const e = EXPLAIN[a.dataset.faLink];
+      const k = kindOf(a.dataset.faLink);
+      const e = k ? [k.heading, k.explain] : EXPLAIN[a.dataset.faLink];
       if (!e || a.dataset.bpDone) continue;
       a.dataset.bpDone = "1";
       a.replaceChildren(el("b", { textContent: e[0] }), el("small", { textContent: e[1] }));
     }
     const links = Array.from(box.querySelectorAll(":scope > a[data-fa-link]"));
-    links.sort((a, b) => ORDER.indexOf(a.dataset.faLink) - ORDER.indexOf(b.dataset.faLink)).forEach((a) => box.append(a));
+    // The ✍ editor first, then each feedback kind in the folio's order, then
+    // the generic 📣 (hidden when there are kinds), then ✎ edit for editors.
+    const rank = (a) => { const i = kinds.findIndex((k) => "kind:" + k.name === a.dataset.faLink); return i >= 0 ? 1 + i / 100 : ORDER.indexOf(a.dataset.faLink); };
+    links.sort((a, b) => rank(a) - rank(b)).forEach((a) => box.append(a));
     box.querySelectorAll(":scope > .ba-existing, :scope > .fa-sec-qa").forEach((s) => box.append(s));
     home = el("span", { hidden: true });
     box.parentNode.insertBefore(home, box);
@@ -1374,7 +1577,7 @@ function markRealisedRows(doc, rowId){
     x.setAttribute("aria-label", "Close");
     x.onclick = close;
     const head = el("div", { className: "bp-head" }, [
-      el("div", { className: "bp-tt" }, [el("h3", { textContent: titleOf(box) || label }), el("div", { className: "bp-sub", textContent: box.classList.contains("fa-page-actions") ? "This page" : label })]), exp, x]);
+      el("div", { className: "bp-tt" }, [el("h3", { textContent: titleOf(box) || label }), el("div", { className: "bp-sub", textContent: label })]), exp, x]);
     const tray = el("div", { className: "bp-tray", role: "tablist" });
     tray.setAttribute("aria-label", "Actions on this block");
     for (const k of tabs) {
@@ -1626,42 +1829,9 @@ function markRealisedRows(doc, rowId){
     try { const m = JSON.parse(d.textContent); return m && m.blob ? m : null; } catch { return null; }
   };
   const norm = (s) => String(s).toLowerCase().replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
-  // A block page brings the panel's styles with its blocks; a plain page
-  // brings none, so the panel would render unstyled at the page's foot.
-  const panelCss = () => {
-    if (!document.getElementById("fa-bp-panel-css"))
-      // Before this runtime's own rules, which refine these and must win.
-      (document.head || document.documentElement).insertBefore(el("style", { id: "fa-bp-panel-css", textContent: "\nhtml.fa-bp .block-actions { display:flex; flex-direction:column; gap:4px; align-items:flex-end; font-size:.8rem; opacity:.3; }\nhtml.fa-bp .block-actions:hover, html.fa-bp .block-actions:focus-within, html.fa-bp *:hover > .block-actions, html.fa-bp p:hover + .block-actions { opacity:1; }\nhtml.fa-bp .block-actions > a, html.fa-bp .block-actions > .ba-existing { display:none; }\n.ba-ic { position:relative; width:28px; height:28px; padding:0; border:1px solid #8885; border-radius:7px; background:color-mix(in srgb, currentColor 5%, transparent); color:inherit; font-size:14px; line-height:1; cursor:pointer; }\n.ba-ic:hover, .ba-ic:focus-visible, .ba-ic[aria-expanded=\"true\"] { border-color:var(--link,#0b5cad); }\n.ba-ic[aria-expanded=\"true\"] { background:var(--link,#0b5cad); color:#fff; }\n.ba-ic .ba-n { position:absolute; top:-6px; right:-8px; min-width:1.1em; padding:1px 4px; border-radius:8px; background:#b35900; color:#fff; font:700 10px/1.2 sans-serif; }\n.fa-block-panel { position:fixed; top:var(--fa-staging-offset,0px); right:0; bottom:0; z-index:2147482000; width:min(380px,92vw); overflow-y:auto; box-sizing:border-box; padding:14px 18px;\n  background:var(--body-background-color,Canvas); color:var(--body-text-color,CanvasText); border-left:1px solid #8886; box-shadow:-8px 0 24px #0003;\n  font-size:.88rem; line-height:1.45; transform:translateX(105%); transition:transform .16s ease; }\n.fa-block-panel.open { transform:none; }\n@media (prefers-reduced-motion:reduce) { .fa-block-panel { transition:none; } }\n.fa-block-panel .bp-tabs { display:flex; gap:6px; margin:0 2rem .6rem 0; }\n.fa-block-panel .bp-x { position:absolute; top:10px; right:12px; border:0; background:none; color:inherit; font-size:18px; cursor:pointer; opacity:.7; }\n.fa-block-panel h3 { margin:.2rem 0 .1rem; font-size:1rem; }\n.fa-block-panel .bp-sub { opacity:.7; font-size:.8rem; margin-bottom:.6rem; }\nhtml.fa-bp .fa-block-panel .block-actions { float:none; display:block; opacity:1; white-space:normal; font-size:inherit; margin:0; }\nhtml.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; padding:.55rem .7rem; border:1px solid #8885; border-radius:8px; text-decoration:none; }\n.fa-block-panel .block-actions > a:hover { border-color:var(--link,#0b5cad); }\n.fa-block-panel .block-actions > a small { display:block; margin-top:.15rem; color:var(--body-text-color,#555); opacity:.85; font-size:.8rem; }\n.fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }\nhtml.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }\n.fa-block-panel .block-actions > .ba-ic { display:none; }\n" }), document.getElementById("fa-bp-link-css"));
-  };
-  // ── THE PAGE'S OWN BOX, ON ITS TITLE ────────────────────────────────────
-  // Owner, 2026-12-05 (bean qou-ufju): the row under a page's title (its
-  // languages, translation QA and details) and the page's "✎ Edit · Source ·
-  // 📣 Feedback" line "can all be in right panel". So a page that has either
-  // gets one box on its h1, in the gutter like a section's: the line's links
-  // become the panel's Improve pane, the badges its Languages pane, and
-  // neither stays in the text. A block page (.fa-doc) has its own boxes.
-  const pageBox = () => {
-    const main = document.querySelector(".main-content");
-    if (!main || main.querySelector(".fa-doc, .fa-page-actions")) return;
-    const h = main.querySelector("h1");
-    const chrome = main.querySelector("p.block-actions.fa-source-chrome");
-    if (!h || h.closest(".fa-block-panel, nav") || (!chrome && !pageBadges())) return;
-    if (!h.id) h.id = "fa-page-top";
-    const box = el("span", { className: "block-actions fa-sec-actions fa-page-actions" });
-    box.dataset.block = h.id;
-    box.dataset.sec = h.textContent.trim();
-    if (chrome) {
-      for (const a of chrome.querySelectorAll("a[data-fa-link], a.ba-suggest")) box.append(a);
-      chrome.remove();
-    }
-    h.classList.add("fa-sec-h");
-    h.after(box);
-    document.documentElement.classList.add("fa-bp-pagebox");
-    panelCss();
-  };
   const sectionBoxes = () => {
     const main = document.querySelector(".main-content");
-    if (!main || main.querySelector(".fa-doc, .block-actions:not(.fa-page-actions)")) return;
+    if (!main || main.querySelector(".fa-doc, .block-actions")) return;
     const ig = igLines();
     const own = ig ? null : pageLines();
     const ghRepo = ig ? (/^https:\/\/github\.com\/([^/]+\/[^/]+)/.exec(ig.blob) || [])[1] || "" : "";
@@ -1669,7 +1839,7 @@ function markRealisedRows(doc, rowId){
     const used = {};
     let made = false;
     for (const h of main.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")) {
-      if (h.closest(".fa-block-panel, nav") || h.classList.contains("fa-sec-h")) continue;
+      if (h.closest(".fa-block-panel, nav")) continue;
       if (ig ? !/^H[1-6]$/.test(h.tagName) : (!h.querySelector(":scope > .anchor-heading") || /^H[56]$/.test(h.tagName))) continue;
       const sec = h.textContent.trim();
       const box = el("span", { className: "block-actions fa-sec-actions" });
@@ -1736,7 +1906,9 @@ function markRealisedRows(doc, rowId){
     }
     // A block page brings the panel's styles with its blocks; a plain page
     // brings none, so the panel would render unstyled at the page's foot.
-    if (made) panelCss();
+    if (made && !document.getElementById("fa-bp-panel-css"))
+      // Before this runtime's own rules, which refine these and must win.
+      (document.head || document.documentElement).insertBefore(el("style", { id: "fa-bp-panel-css", textContent: "\nhtml.fa-bp .block-actions { display:flex; flex-direction:column; gap:4px; align-items:flex-end; font-size:.8rem; opacity:.3; }\nhtml.fa-bp .block-actions:hover, html.fa-bp .block-actions:focus-within, html.fa-bp *:hover > .block-actions, html.fa-bp p:hover + .block-actions { opacity:1; }\nhtml.fa-bp .block-actions > a, html.fa-bp .block-actions > .ba-existing { display:none; }\n.ba-ic { position:relative; width:28px; height:28px; padding:0; border:1px solid #8885; border-radius:7px; background:color-mix(in srgb, currentColor 5%, transparent); color:inherit; font-size:14px; line-height:1; cursor:pointer; }\n.ba-ic:hover, .ba-ic:focus-visible, .ba-ic[aria-expanded=\"true\"] { border-color:var(--link,#0b5cad); }\n.ba-ic[aria-expanded=\"true\"] { background:var(--link,#0b5cad); color:#fff; }\n.ba-ic .ba-n { position:absolute; top:-6px; right:-8px; min-width:1.1em; padding:1px 4px; border-radius:8px; background:#b35900; color:#fff; font:700 10px/1.2 sans-serif; }\n.fa-block-panel { position:fixed; top:var(--fa-staging-offset,0px); right:0; bottom:0; z-index:2147482000; width:min(380px,92vw); overflow-y:auto; box-sizing:border-box; padding:14px 18px;\n  background:var(--body-background-color,Canvas); color:var(--body-text-color,CanvasText); border-left:1px solid #8886; box-shadow:-8px 0 24px #0003;\n  font-size:.88rem; line-height:1.45; transform:translateX(105%); transition:transform .16s ease; }\n.fa-block-panel.open { transform:none; }\n@media (prefers-reduced-motion:reduce) { .fa-block-panel { transition:none; } }\n.fa-block-panel .bp-tabs { display:flex; gap:6px; margin:0 2rem .6rem 0; }\n.fa-block-panel .bp-x { position:absolute; top:10px; right:12px; border:0; background:none; color:inherit; font-size:18px; cursor:pointer; opacity:.7; }\n.fa-block-panel h3 { margin:.2rem 0 .1rem; font-size:1rem; }\n.fa-block-panel .bp-sub { opacity:.7; font-size:.8rem; margin-bottom:.6rem; }\nhtml.fa-bp .fa-block-panel .block-actions { float:none; display:block; opacity:1; white-space:normal; font-size:inherit; margin:0; }\nhtml.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; padding:.55rem .7rem; border:1px solid #8885; border-radius:8px; text-decoration:none; }\n.fa-block-panel .block-actions > a:hover { border-color:var(--link,#0b5cad); }\n.fa-block-panel .block-actions > a small { display:block; margin-top:.15rem; color:var(--body-text-color,#555); opacity:.85; font-size:.8rem; }\n.fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }\nhtml.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }\n.fa-block-panel .block-actions > .ba-ic { display:none; }\n" }), document.getElementById("fa-bp-link-css"));
   };
   const icons = (root) => {
     const r = root || document;
@@ -1884,8 +2056,8 @@ function markRealisedRows(doc, rowId){
       const st = el("style", { id: "fa-bp-link-css", textContent: LINK_CSS + TITLE_CSS });
       (document.head || document.documentElement).append(st);
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { pageBox(); sectionBoxes(); icons(); });
-    else { pageBox(); sectionBoxes(); icons(); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { sectionBoxes(); icons(); });
+    else { sectionBoxes(); icons(); }
     // A lazy page fills its blocks after load, so a page with none yet looks again.
     let dockTries = 0;
     const dock = () => {
