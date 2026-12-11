@@ -886,7 +886,7 @@
         while (url.length > 7000 && long.length) { const id = long.shift(); moved.push(id); vals[id] = ""; url = kindUrlFor(c, k, facts, vals); }
         const text = moved.map((id) => get[id].value()).join("\n\n");
         try { await navigator.clipboard.writeText(text); }
-        catch (err) { status.textContent = "Too long for a link, and the clipboard is blocked: copy your text, then use Ctrl-click on the button to open the form."; return; }
+        catch { status.textContent = "Too long for a link, and the clipboard is blocked: copy your text, then use Ctrl-click on the button to open the form."; return; }
         status.textContent = "Your " + moved.map((id) => get[id].field.label).join(", ") + " is on the clipboard: paste it into that field on GitHub.";
       } else status.textContent = "Opened on GitHub. Press Submit new issue there.";
       window.open(url, "_blank", "noopener");
