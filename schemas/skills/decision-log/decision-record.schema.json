@@ -328,7 +328,11 @@
               "supersede",
               "reopen",
               "backfill",
-              "clean"
+              "clean",
+              "group",
+              "adjudicate",
+              "qa-pass",
+              "qa-fail"
             ]
           },
           "by": {
@@ -343,6 +347,23 @@
           }
         }
       }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^DR-[0-9]{4,}$"
+      },
+      "description": "Records this one answers together, as a change-set groups the comments it answers. Closing this record as enacted closes each member as enacted, citing this record."
+    },
+    "groupedIn": {
+      "type": "string",
+      "pattern": "^DR-[0-9]{4,}$",
+      "description": "The record (usually a change-set) that answers this one."
+    },
+    "outcome": {
+      "type": "string",
+      "description": "The closed-set code of the deciding process, e.g. for a reference: supports, partially-supports, does-not-support, wrong-reference, cannot-verify; for an adjudication: stands, scope, dispensation; for a gate: approve, request-changes, reject."
     }
   },
   "allOf": [

@@ -51,6 +51,49 @@ agent's choice inside a grant are all instances. Each adds its own fields in
 its own schema and keeps a pointer to a decision record; none restates the
 lifecycle.
 
+## Synthesis: one adjudication for every open question
+
+The reference-architecture work runs several adjudications that turn out to be
+the same machine with different subjects: public comments
+(`Process_PublicComment`), their change-sets (`public-comment-change`: edit
+on a branch, staging review, an independent QA gate, incorporate on merge),
+reference checks (`reference-adjudication`: a reviewer's verdict, adjudicated
+when a person and an agent disagree, a closed set of answers), translations
+(`translation-adjudication`) and criterion adjudication (`adjudication`).
+Abstracted, every one is an **open question** moving to a **closed answer**
+through the same ten moves. The decision log is that machine with the subject
+left generic.
+
+1. **Raise and anchor.** Every question is placed on what it is about (a
+   block, a file, a PR, a claim) and gets a stable id. Unanchored questions
+   are not lost; they are triaged first.
+2. **Triage at a three-way gate.** Duplicate (close, point at the original);
+   plain (the decider can answer at once); to be weighed (gather views).
+   Superseding an earlier answer is found here, not later.
+3. **Group.** Many raised questions that one change would answer are grouped
+   under one proposal (a change-set; `groups` / `groupedIn`), and the
+   proposal's requirements are agreed before anyone works on it.
+4. **Recommend.** Each feedback provider (script, agent, person) gives a view
+   with what it read. Views go into `debate`; options into `options`.
+5. **Adjudicate on disagreement.** Where providers disagree (above all a
+   person and an agent), an adjudicator settles it with a reason citing the
+   findings, or asks a clarifying question; it never guesses intent. The
+   judgement is scoped to the subject as it stood and is not precedent.
+6. **Decide by the role with the authority**, choosing from the process's
+   closed set of outcomes (`outcome`), with the anchor of that authority.
+7. **Enact on a branch.** The edit cites the record ids it answers.
+8. **Independent QA gate.** Someone who did not make the change checks that
+   the change does what was decided, no more; a failure goes back to step 7
+   (`qa-fail`), a pass moves on (`qa-pass`).
+9. **Incorporate on merge, and cascade.** Merging closes the change-set as
+   enacted, and every grouped question with it.
+10. **Exit at any time** by withdrawal, duplicate or supersession; each is a
+    closed state, never a deletion.
+
+Open questions are the records in moves 1 to 6; closed questions are those
+past 6 or exited by 10. A public comment, a change-set, a reference check, a
+translation dispute, an owner's card and a PR are each just a `kind`.
+
 ## A change-set is an open decision
 
 In the reference-architecture review a change-set (`changeset/1.0.0`, one

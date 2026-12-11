@@ -61,6 +61,8 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
       <bpmn:lane id="Lane_Recommender" name="Recommender" partitionElementRef="reviewer">
         <bpmn:documentation>Lays out the options and argues for one: a committee, a reviewing agent, a sibling thread. Every position taken goes into the record's debate with its source.</bpmn:documentation>
         <bpmn:flowNodeRef>Task_Recommend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Disagree</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Adjudicate</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Decider" name="Decider" partitionElementRef="adjudicator">
         <bpmn:documentation>Whoever holds the authority for this kind of decision: the owner, an editor, an adjudicator, a gate, or an agent acting within a recorded grant. A relayer who carries an answer is not the decider.</bpmn:documentation>
@@ -72,6 +74,8 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
         <bpmn:documentation>Carries the decision out, human or agent, on a branch. The PR names the record id; the record lists the PR.</bpmn:documentation>
         <bpmn:flowNodeRef>Task_Enact</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_QaPassed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Incorporate</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Closed</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Start_PrCites</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_CheckCitations</bpmn:flowNodeRef>
@@ -106,13 +110,21 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
       </bpmn:extensionElements>
       <bpmn:incoming>f4w</bpmn:incoming><bpmn:outgoing>f5</bpmn:outgoing>
     </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_Disagree" name="Do the providers disagree?">
+      <bpmn:documentation>A person and an agent, or two providers, reach different views: adjudicate before the decision (reference-adjudication's GW_Disagree, generalised).</bpmn:documentation>
+      <bpmn:incoming>f5</bpmn:incoming><bpmn:outgoing>f5y</bpmn:outgoing><bpmn:outgoing>f5n</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Adjudicate" name="Adjudicate the disagreement" calledElement="Process_Adjudication">
+      <bpmn:extensionElements><bootstrap.processes:skill ref="adjudication"/></bpmn:extensionElements>
+      <bpmn:incoming>f5y</bpmn:incoming><bpmn:outgoing>f5a</bpmn:outgoing>
+    </bpmn:callActivity>
     <bpmn:callActivity id="Task_Decide" name="Decide" calledElement="Process_AskThePerson">
       <bpmn:documentation>When the decider is a person, through Process_AskThePerson (one card, one tap). A gate or a granted agent decides directly. Record chosen option, authority and its anchor (card id, message id, grant record).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="ask-the-person"/>
         <bootstrap.processes:skill ref="decision-log"/>
       </bpmn:extensionElements>
-      <bpmn:incoming>f5</bpmn:incoming><bpmn:incoming>f4d</bpmn:incoming><bpmn:outgoing>f6</bpmn:outgoing>
+      <bpmn:incoming>f5n</bpmn:incoming><bpmn:incoming>f5a</bpmn:incoming><bpmn:incoming>f4d</bpmn:incoming><bpmn:outgoing>f6</bpmn:outgoing>
     </bpmn:callActivity>
     <bpmn:task id="Task_Clean" name="Write the cleaned statement">
       <bpmn:documentation>A faithful paraphrase: dictation errors fixed, filler dropped, every id kept. The verbatim wording stays at the source, quoted in `sources[].quote` when worth keeping.</bpmn:documentation>
@@ -125,13 +137,19 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
     <bpmn:endEvent id="End_DecidedNoChange" name="Decided (status decided)"><bpmn:incoming>f8no</bpmn:incoming></bpmn:endEvent>
     <bpmn:task id="Task_Enact" name="Enact on a branch; the PR cites the record">
       <bpmn:extensionElements><bootstrap.processes:skill ref="decision-log"/></bpmn:extensionElements>
-      <bpmn:incoming>f8yes</bpmn:incoming><bpmn:outgoing>f9</bpmn:outgoing>
+      <bpmn:incoming>f8yes</bpmn:incoming><bpmn:incoming>f10f</bpmn:incoming><bpmn:outgoing>f9</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Task_Review" name="Review the change against the decision">
-      <bpmn:documentation>Does the change do what the cleaned statement says, no more? Merged: status enacted, PR in `effects`.</bpmn:documentation>
+    <bpmn:task id="Task_Review" name="Independent QA: does the change do what was decided?">
+      <bpmn:documentation>By someone who did not make the change (public-comment-change's QA gate, generalised). Does the change do what the cleaned statement says, no more?</bpmn:documentation>
       <bpmn:incoming>f9</bpmn:incoming><bpmn:outgoing>f10</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="End_Closed" name="Enacted (closed)"><bpmn:incoming>f10</bpmn:incoming></bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GW_QaPassed" name="QA passed?">
+      <bpmn:incoming>f10</bpmn:incoming><bpmn:outgoing>f10f</bpmn:outgoing><bpmn:outgoing>f10p</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Incorporate" name="On merge: close as enacted, and every grouped record with it">
+      <bpmn:incoming>f10p</bpmn:incoming><bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Closed" name="Enacted (closed)"><bpmn:incoming>f11</bpmn:incoming></bpmn:endEvent>
 
     <bpmn:startEvent id="Start_Withdraw" name="Raiser withdraws an open record"><bpmn:outgoing>fw1</bpmn:outgoing></bpmn:startEvent>
     <bpmn:task id="Task_Withdraw" name="Record the withdrawal"><bpmn:incoming>fw1</bpmn:incoming><bpmn:outgoing>fw2</bpmn:outgoing></bpmn:task>
@@ -168,13 +186,19 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
     <bpmn:sequenceFlow id="f4dup" name="duplicate" sourceRef="GW_Triage" targetRef="End_Duplicate"/>
     <bpmn:sequenceFlow id="f4w" name="to be weighed" sourceRef="GW_Triage" targetRef="Task_Recommend"/>
     <bpmn:sequenceFlow id="f4d" name="already decided" sourceRef="GW_Triage" targetRef="Task_Decide"/>
-    <bpmn:sequenceFlow id="f5" sourceRef="Task_Recommend" targetRef="Task_Decide"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="Task_Recommend" targetRef="GW_Disagree"/>
+    <bpmn:sequenceFlow id="f5y" name="yes" sourceRef="GW_Disagree" targetRef="Call_Adjudicate"/>
+    <bpmn:sequenceFlow id="f5n" name="no" sourceRef="GW_Disagree" targetRef="Task_Decide"/>
+    <bpmn:sequenceFlow id="f5a" sourceRef="Call_Adjudicate" targetRef="Task_Decide"/>
     <bpmn:sequenceFlow id="f6" sourceRef="Task_Decide" targetRef="Task_Clean"/>
     <bpmn:sequenceFlow id="f7" sourceRef="Task_Clean" targetRef="GW_Changes"/>
     <bpmn:sequenceFlow id="f8no" name="no" sourceRef="GW_Changes" targetRef="End_DecidedNoChange"/>
     <bpmn:sequenceFlow id="f8yes" name="yes" sourceRef="GW_Changes" targetRef="Task_Enact"/>
     <bpmn:sequenceFlow id="f9" sourceRef="Task_Enact" targetRef="Task_Review"/>
-    <bpmn:sequenceFlow id="f10" sourceRef="Task_Review" targetRef="End_Closed"/>
+    <bpmn:sequenceFlow id="f10" sourceRef="Task_Review" targetRef="GW_QaPassed"/>
+    <bpmn:sequenceFlow id="f10f" name="failed" sourceRef="GW_QaPassed" targetRef="Task_Enact"/>
+    <bpmn:sequenceFlow id="f10p" name="passed" sourceRef="GW_QaPassed" targetRef="Task_Incorporate"/>
+    <bpmn:sequenceFlow id="f11" sourceRef="Task_Incorporate" targetRef="End_Closed"/>
     <bpmn:sequenceFlow id="fw1" sourceRef="Start_Withdraw" targetRef="Task_Withdraw"/>
     <bpmn:sequenceFlow id="fw2" sourceRef="Task_Withdraw" targetRef="End_Withdrawn"/>
     <bpmn:sequenceFlow id="fr1" sourceRef="Start_ReadNewThread" targetRef="Task_ReadForThread"/>
