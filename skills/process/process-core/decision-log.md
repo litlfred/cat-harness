@@ -51,6 +51,27 @@ agent's choice inside a grant are all instances. Each adds its own fields in
 its own schema and keeps a pointer to a decision record; none restates the
 lifecycle.
 
+## A change-set is an open decision
+
+In the reference-architecture review a change-set (`changeset/1.0.0`, one
+proposed edit grouping the comments it answers) is itself an open question
+until it is adjudicated: `proposed`, `discussing`, `editing`. The same holds
+for a pull request: opening it asks "should this change land?". So a
+change-set is a decision record of kind `change-set`:
+
+| change-set / PR | record status |
+|---|---|
+| proposed, draft PR | raised |
+| discussing, PR ready for review | recommended |
+| editing (decided to make the change) | decided |
+| merged | enacted |
+| closed unmerged | withdrawn |
+
+The PR or changeset is a `pull-request` (or `decision`) source, its author a
+`raiser` or `enactor`, its reviewers `recommender`s, and whoever merges or
+closes it the `decider`. The PRs that never landed stay in the closed list,
+which is the provenance of what was tried and not taken.
+
 ## Open and closed items
 
 A decision record is a todo kind. **Open**: `raised`, `triaged`,
