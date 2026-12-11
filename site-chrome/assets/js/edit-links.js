@@ -33,7 +33,7 @@
     var kq = new URLSearchParams();
     kq.set("title", k.title + (c.content ? " [" + c.content + "]" : "") + ": " + (b.section ? b.section + " — " : "") + b.label);
     kq.set("template", k.template);
-    (k.fields || []).forEach(function (f) { if (values[f]) kq.set(f, values[f]); });
+    (k.fields || []).forEach(function (f) { var v = values[(k.prefill && k.prefill[f]) || f]; if (v) kq.set(f, v); });
     out["kind:" + k.name] = "https://github.com/" + c.repo + "/issues/new?" + kq;
   });
   return out;
