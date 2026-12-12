@@ -328,7 +328,7 @@
       "label": "A swarm manager keeps a handover report and work items current, reconciles on restart, and agrees lanes with other managers",
       "conformance": "SHALL",
       "requirement": "A swarm manager SHALL keep a handover report current (it MAY be updated with the status report; the status report is tactical, the handover report strategic and referencing it); SHALL open a work item for the swarm when it starts and keep it updated, and SHALL have its siblings do the same, routinely, because it cannot know when it will stall and agents outside its session can read only documents, not its messages; SHALL, on restarting after a stall, read its handover report, check what merged to the default branch since, check pull requests and work items active since for impact on its work items and plan, update its strategy, and then send each sibling updated strategic and tactical direction; and, if another swarm manager is active, SHALL agree work lanes with it through their respective handover or swarm-management documents (owner ruling 2026-12-06).",
-      "actors": ["session-coordinator", "swarm-monitor"],
+      "actors": ["authoring-agent"],
       "successCriteria": [
         {
           "key": "cold-restart-from-documents",
