@@ -144,7 +144,10 @@ function scopeForPage(manifest) {
   var seg = path.split('/').filter(function(s){ return s.length > 0; });
   // A page in a language the split does not index searches the source
   // language's copy of where it is (owner, 2026-12-15: "remove non-EN search").
-  if (seg[0] && manifest.sourceLocale && (manifest.unindexedLocales || []).indexOf(seg[0]) >= 0) seg[0] = manifest.sourceLocale;
+  // A site whose source pages carry no prefix (`sourcePrefixed: false`) drops the segment instead.
+  if (seg[0] && manifest.sourceLocale && (manifest.unindexedLocales || []).indexOf(seg[0]) >= 0) {
+    if (manifest.sourcePrefixed === false) seg.shift(); else seg[0] = manifest.sourceLocale;
+  }
   var byId = {}, platform = null;
   (manifest.scopes || []).forEach(function(s){ byId[s.id] = s; if (s.kind === 'platform') platform = s; });
   var isInstance = function(id){ return byId[id] && byId[id].kind === 'instance'; };
@@ -522,7 +525,11 @@ function initSearch() {
   withLunr(function(){}); // start the download now, beside the manifest's
   getJson(searchUrl('assets/js/search/manifest.json'), function(manifest){ withLunr(function(){
     var scope = manifest ? scopeForPage(manifest) : null;
-    var url = scope ? manifestUrl(manifest, scope.path) : '{{ "assets/js/search-data.json" | relative_url }}';
+    // With a manifest and no scope for the page, its whole index: offloaded, that
+    // is under `base`, and the site's own copy is gone.
+    var url = scope ? manifestUrl(manifest, scope.path)
+      : manifest && manifest.source ? manifestUrl(manifest, manifest.source.path)
+      : '{{ "assets/js/search-data.json" | relative_url }}';
     var ready = function(index, docs){
       searchLoaded(index, docs);
       replaySearch();
