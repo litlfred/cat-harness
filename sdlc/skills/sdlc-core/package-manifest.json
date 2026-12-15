@@ -42,7 +42,7 @@
     "prepare-for-handover",
     "prepare-merge",
     "prepare-merge-auto",
-    "publish-queue-manager",
+    "publication-engine",
     "publish-verification",
     "qa-report-signing",
     "qa-reports",

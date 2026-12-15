@@ -303,7 +303,7 @@ _275 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `prepare-for-handover` | Prepare for a handover: commit and push everything you hold, then write a handover report that cites the commits. |
 | `prepare-merge-auto` | Full prepare-merge → resolve → merge pipeline. |
 | `prepare-merge` | Take a feature branch to a clean, conflict-free, green, pushed state so it can be merged with no surprises: base merged in, generated files regenerated, the folio's content-type gates run, then… |
-| `publish-queue-manager` | The merge manager's publish-queue sub-lane: while a swarm runs, the members never dispatch a site-publish, preview or paper build themselves; they send a publish request, and this lane dispatches… |
+| `publication-engine` | The merge manager's publication sub-lane: while a swarm runs, the members never dispatch a site-publish, preview or paper build themselves; they send a publish request, and this lane dispatches the… |
 | `publish-verification` | Verify what a publish produced, and alert the publication manager whenever any step after the publish button fails — the verifier set, how to add a verifier, what is in scope, and how the… |
 | `qa-report-signing` | QA report signing — two routes, chosen by the performer's reach |
 | `qa-reports` | Where a QA result lives now. |

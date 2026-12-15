@@ -280,8 +280,8 @@ chat then ask to merge by card". A sibling's `ready:` message carries:
 3. an explanation of the changes, in 1-3 sentences;
 4. the rendered preview URL for that head (feature-staging's `branches/`
    preview, or the layer's equivalent), confirmed rendered, or
-   `preview queued: <time>` when the publish queue manager holds the request
-   ([`publish-queue-manager`](publish-queue-manager.md)), or
+   `preview queued: <time>` when the publication engine holds the request
+   ([`publication-engine`](publication-engine.md)), or
    `no preview: <reason>`;
 5. what to look for in the preview;
 6. the CI verdict on that head: the KG JSON-LD publication check's result,
@@ -306,13 +306,13 @@ recipient's role, and the sender's role with its session id.
 
 The merge manager posts all six lines in its chat, then asks the owner by
 card. A request with no rendered preview and no reason goes back to the
-sibling. A request whose preview is queued with the publish queue manager
+sibling. A request whose preview is queued with the publication engine
 does not go back: it waits for the `live:` line, or goes on the card with
 the preview still pending if the owner asks to see it now.
 
-**Previews in a swarm come from the publish queue manager.** A sibling
+**Previews in a swarm come from the publication engine.** A sibling
 never dispatches a site-publish or preview run itself. It sends a
-`publish:` request ([`publish-queue-manager`](publish-queue-manager.md)
+`publish:` request ([`publication-engine`](publication-engine.md)
 §"The sibling's side"), and quotes the lane's `live:` URL on line 4.
 
 ## What wakes it
@@ -341,7 +341,7 @@ it.
    runs on `main` and `gh-pages` (§"Red mains and failing runs").
 6. The publish queue: each publish workflow's waiting and running runs by
    concurrency group, main's last published SHA, and the open `publish:`
-   requests ([`publish-queue-manager`](publish-queue-manager.md) §"What it reads
+   requests ([`publication-engine`](publication-engine.md) §"What it reads
    each time").
 
 ## Red mains and failing runs: dispatch a fixer
@@ -445,7 +445,7 @@ event, a merge request or a main run finishing may start a sweep early.
 5. Send `landed: <repo>#<n> <sha>` to each session that was waiting, or
    `back: <repo>#<n> <reason>` for a PR that cannot land. Put main's
    publish at the front of the publish queue and drop the queued previews of
-   what landed ([`publish-queue-manager`](publish-queue-manager.md) §"The queue
+   what landed ([`publication-engine`](publication-engine.md) §"The queue
    rules", rules 1 and 4).
 5a. Work the publish queue: dispatch the next publish run if its group has
    nothing waiting, and send `queued:`, `dispatched:`, `live:` or `back:`
@@ -704,7 +704,7 @@ saturated, it:
 - **Hold.** Before any batch landing (a train or a meta-merge), message every
   sibling that pushes to the repositories involved: what is about to land,
   and "hold pushes, merges, run cancels and publish requests here until
-  done". Main's publish after the landing is the publish queue manager's first
+  done". Main's publish after the landing is the publication engine's first
   dispatch.
 - **Done.** After the landing, post "done" with what landed and what is still
   open. Post it even when the owner chose not to go ahead. A hold with no
@@ -734,9 +734,9 @@ These come from the role; the watcher is the step that acts on them:
   `subscriptions/` trees. Never touch WHO or `smart-*` upstream repositories.
 - Never push `.github/workflows/` changes without the workflows permission.
 - Never cancel a main push run that has already started.
-- In a swarm, only the publish queue manager dispatches a publish or preview
+- In a swarm, only the publication engine dispatches a publish or preview
   run, and nobody cancels main's publish
-  ([`publish-queue-manager`](publish-queue-manager.md) §"Safety").
+  ([`publication-engine`](publication-engine.md) §"Safety").
 - Never skip, disable or quarantine a test to get to green.
 
 ## What this does not do yet

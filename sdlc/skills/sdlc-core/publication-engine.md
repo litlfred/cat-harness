@@ -1,7 +1,7 @@
 ---
-name: publish-queue-manager
+name: publication-engine
 description: >
-  The merge manager's publish-queue sub-lane: while a swarm runs, the members
+  The merge manager's publication sub-lane: while a swarm runs, the members
   never dispatch a site-publish, preview or paper build themselves; they send
   a publish request, and this lane dispatches the runs one at a time so no
   run cancels another, with main's publish always first. Says who holds the
@@ -14,9 +14,9 @@ input: schemas/skills/shared/target.schema.json
 output: schemas/skills/shared/change-set.schema.json
 ---
 
-# Publish queue manager — a sub-lane of the merge manager
+# Publication engine — a sub-lane of the merge manager
 
-The publish queue manager is the session that holds the merge-steward lane
+The publication engine is the session that holds the merge-steward lane
 ([`merge-manager-watcher`](merge-manager-watcher.md)) acting on one more
 watched ref: the **publish branch** (`gh-pages`, or the layer's declared
 publish target) and the workflow runs that write it. It is a sub-lane, not
@@ -29,7 +29,7 @@ and run them one at a time in an order the steward decides. Like
 
 **Not the publication manager.** The `publication-manager` role is a
 person, accountable for what is live: it authorises a release and owns
-[`publish-verification`](publish-verification.md). The publish queue manager
+[`publish-verification`](publish-verification.md). The publication engine
 is an agent that only sequences workflow runs. It decides nothing about
 what is published, and a publish-verification alert still goes to the
 publication manager.
@@ -48,9 +48,9 @@ whole queue.
 
 | Situation | Who dispatches publish runs |
 |---|---|
-| A swarm is running on the repository: a merge manager is announced for it ([`merge-manager-watcher`](merge-manager-watcher.md) §"Am I the active merge manager?") | **Only the publish queue manager.** By default the merge manager holds it |
-| The merge manager hands the lane on, because the publish queue is busy or its own sweep is long | The session it names. It announces `publish queue manager: <session id>` to every sibling and the owner, and notes it on the coordination work item beside the `merge manager:` note |
-| The publish queue manager stalls (no acknowledgement in about 30 minutes, or its session is inactive) | The lane falls back to the merge manager. It is not elected separately |
+| A swarm is running on the repository: a merge manager is announced for it ([`merge-manager-watcher`](merge-manager-watcher.md) §"Am I the active merge manager?") | **Only the publication engine.** By default the merge manager holds it |
+| The merge manager hands the lane on, because the publish queue is busy or its own sweep is long | The session it names. It announces `publication engine: <session id>` to every sibling and the owner, and notes it on the coordination work item beside the `merge manager:` note |
+| The publication engine stalls (no acknowledgement in about 30 minutes, or its session is inactive) | The lane falls back to the merge manager. It is not elected separately |
 | One session alone on the repository, no swarm | That session, by the same rules: it looks before it dispatches (§"The queue rules", rule 2) |
 
 A session started later finds the holder from the note, not from anybody's
@@ -79,7 +79,7 @@ slots.
 ## The sibling's side: a publish request
 
 A swarm member **never dispatches a publish run and never cancels one**. It
-sends the publish queue manager a request instead, opening with the handoff
+sends the publication engine a request instead, opening with the handoff
 envelope of [`agent-handoff`](agent-handoff.md) §0:
 
 ```
@@ -91,7 +91,7 @@ why: <one line: the PR, and what a reviewer looks at>
 ```
 
 `kind: main` asks for main's publish after a merge, and only the merge
-manager or the publish queue manager sends it in a swarm. A request for a
+manager or the publication engine sends it in a swarm. A request for a
 head that has moved since is replaced by the newer one; a sibling never
 sends two requests for one branch.
 
