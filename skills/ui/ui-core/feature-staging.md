@@ -321,7 +321,9 @@ is refused. A preview whose main recording holds no copy of an index builds it.
 **A public comment release must be frozen from a full build.** A frozen
 release is cited by page and line for the whole comment period, so its search
 and slices must describe the draft, not main. Dispatch the preview workflow
-for the branch with `build_type: full`, then run `pc:release freeze`. Freeze
+for the branch with `build_type: full` (while a swarm runs, ask the
+publish queue manager to, with `build: full`:
+[`publish-queue-manager`](../../../sdlc/skills/sdlc-core/publish-queue-manager.md)), then run `pc:release freeze`. Freeze
 refuses a copy whose `staging.json` says `buildType: "preview"`, and records
 the build type in `release.json`.
 

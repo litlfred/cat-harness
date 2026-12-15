@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_272 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_275 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (17)
 
@@ -139,7 +139,7 @@ _272 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`crdm-requirements-template`](skills/process/crdm/crdm-requirements-template.md) | Guide and template for CRDM Phase 3 — Requirements Definition. |
 | [`crdm-requirements-workflow`](skills/process/crdm/crdm-requirements-workflow.md) | CRDM requirements workflow |
 
-**`skills/process/process-core/`** (15)
+**`skills/process/process-core/`** (16)
 
 | Skill | What it is for |
 |---|---|
@@ -147,6 +147,7 @@ _272 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`ci-health`](skills/process/process-core/ci-health.md) | A red workflow looks exactly like a green one from inside a checkout. |
 | [`compiled-artefact-cache`](skills/process/process-core/compiled-artefact-cache.md) | The general pattern for caching expensive compiled artefacts (Lean .oleans, FHIR ASTs) across builds. |
 | [`decision-audit`](skills/process/process-core/decision-audit.md) | Record why a decision was made, or why a finding in it was left. |
+| [`decision-log`](skills/process/process-core/decision-log.md) | Record every decision, by a person, an agent or a gate, as an item of one decision log: what was decided, who took part, which alternatives were considered, what was debated, on whose authority, the… |
 | [`decision-methodology-selector`](skills/process/process-core/decision-methodology-selector.md) | Given a decision context, select the applicable methodology from the methodology graph. |
 | [`git-friendly-churn`](skills/process/process-core/git-friendly-churn.md) | Write files that git keeps many versions of (caches, published sites, generated indexes) so each new version costs a small delta, not a whole copy. |
 | [`methodology-adoption`](skills/process/process-core/methodology-adoption.md) | How a named external methodology enters the knowledge graph, and how an agent picks which one applies. |
@@ -258,7 +259,7 @@ _272 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`upload-routes`](library/skills/library-core/upload-routes.md) | How a file actually REACHES `uploads/` — the two mechanisms that write bytes into a declared queue, the persona that performs one of them on somebody's behalf, and what each writer owes that the… |
 | [`uploads-watch`](library/skills/library-core/uploads-watch.md) | Notice what has landed in the acquisition queue, and tell an arrival from a backlog. |
 
-**`sdlc/skills/sdlc-core/`** (66) (opt-in `cat-harness.sdlc`)
+**`sdlc/skills/sdlc-core/`** (68) (opt-in `cat-harness.sdlc`)
 
 | Skill | What it is for |
 |---|---|
@@ -273,6 +274,7 @@ _272 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `bun-use` | How Bun is used as the JavaScript/TypeScript execution runtime, test runner, package manager, and tarball packager across separated repositories: standalone subgraph configuration (bunfig.toml,… |
 | `cache-first-ci` | Every CI step is a pure function of its inputs: derive the inputs, hash them into a key, restore on a hit, run and save on a miss. |
 | `code-review-process` | Where code review sits in the release lifecycle. |
+| `code-strangulation` | Move a backlog across a line that only drains, strangler-style: write the ratchet first, rank the shards with graph-detanglement, move them in small PRs, block only NEW crossings in the merge queue,… |
 | `coordinate` | Coordinate work across multiple in-flight Claude PRs working toward a shared goal. |
 | `delivery-summary` | Post-delivery summary with server restart command and viewer links |
 | `dispatch-agent` | Dispatches one or more background subagents against disjoint workstreams with a standardized live progress contract, reactive wakeup plus fallback timer heartbeat, and human-consumable status… |
@@ -301,6 +303,7 @@ _272 skills in 22 directories, generated from each skill's front matter. `bun ru
 | `prepare-for-handover` | Prepare for a handover: commit and push everything you hold, then write a handover report that cites the commits. |
 | `prepare-merge-auto` | Full prepare-merge → resolve → merge pipeline. |
 | `prepare-merge` | Take a feature branch to a clean, conflict-free, green, pushed state so it can be merged with no surprises: base merged in, generated files regenerated, the folio's content-type gates run, then… |
+| `publish-queue-manager` | The merge manager's publish-queue sub-lane: while a swarm runs, the members never dispatch a site-publish, preview or paper build themselves; they send a publish request, and this lane dispatches… |
 | `publish-verification` | Verify what a publish produced, and alert the publication manager whenever any step after the publish button fails — the verifier set, how to add a verifier, what is in scope, and how the… |
 | `qa-report-signing` | QA report signing — two routes, chosen by the performer's reach |
 | `qa-reports` | Where a QA result lives now. |

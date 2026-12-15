@@ -212,6 +212,20 @@
       ]
     },
     {
+      "key": "publish-through-queue-manager",
+      "label": "In a swarm, publish runs go through the publish queue manager",
+      "conformance": "SHALL",
+      "requirement": "While a swarm runs on a repository, a member SHALL NOT dispatch or cancel a run that writes the publish branch, or that shares a concurrency group with one (site publish, branch preview, PDF build). It SHALL send a publish request to the publish queue manager, a sub-lane of the merge manager, which dispatches at most one waiting run per concurrency group, puts main's publish ahead of every preview, and never cancels a run that has started or main's publish. The procedure is the skill publish-queue-manager (owner, 2026-12-15).",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "publish-through-queue-manager-check",
+          "criterion": "While a merge manager is announced for a repository, every dispatch of a publish workflow there is by the publish queue manager's session, and no main publish run is cancelled by a dispatch.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
       "key": "unverified-reports-not-sources",
       "label": "Unverified external reports are not sources",
       "conformance": "SHALL",
