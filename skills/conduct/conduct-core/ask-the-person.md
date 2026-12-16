@@ -46,7 +46,13 @@ and [`output.schema.json`](../../../schemas/skills/ask-the-person/output.schema.
    one-line explanation and trade-off, the recommendation marked, and what
    happens with no answer. This is the copy that lasts, because an answered card
    shows only the choice.
-3. **Offer the card** with the same letters and labels, recommended one marked.
+3. **Offer the card in the SAME assistant turn** with the same letters and
+   labels, recommended one marked. Steps 2 and 3 are **atomic**: emit the full
+   chat prose mirror and invoke the structured card tool (`AskUserQuestion`,
+   `request_decision`, or the host's equivalent) inside the **same** turn —
+   never post the prose mirror in turn $N$ with the card deferred to turn
+   $N+1$, and never invoke the card tool without the full prose mirror
+   immediately above it in that turn (`req:agent-workflow#question-on-a-card`).
    This holds for `request_decision` even though that tool's own text says not
    to repeat the question. No card tool: say so in the chat.
 4. **Wait for the tap**; keep working on the recommended option where that can

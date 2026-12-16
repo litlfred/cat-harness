@@ -666,6 +666,28 @@ depended on; "dependent" means it consumes a lower repository.
     body says why (as a content layer's re-pin did on 2026-11-07). The
     merge manager checks the reason; a change that only needs the new pins
     still stacks.
+11. **Owner-promoted Ready PR discovery, `429`/`404` subagent revival, shallow-worktree hygiene, and `beans` pushes.**
+    - **Discover UI-promoted Ready PRs without GraphQL `502`s:** on each sweep,
+      scan open non-draft PRs via paginated (`first: 40`, omitting
+      `statusCheckRollup` so GitHub GraphQL does not return `HTTP 502` on
+      100-node queries) `timelineItems(itemTypes: [READY_FOR_REVIEW_EVENT])`
+      ([`github-state-inspection`](github-state-inspection.md)), so draft PRs
+      where the owner clicked **Ready for review** in GitHub without adding
+      `ready-to-merge` are always picked up.
+    - **Revive `429` / `404` subagents in watch loops:** when a sibling or
+      helper worker drops on `HTTP 429` (`RESOURCE_EXHAUSTED`) or a `404`
+      expired subagent handle, record the pause, wait for quota availability
+      on `429`, and revive or re-dispatch the worker against its preserved
+      worktree and branch rather than abandoning in-flight work.
+    - **Shallow refspecs, worktrees, `EXIT` traps, and `beans` pushes:**
+      enforce `req:agent-workflow#shallow-refspec-and-scratch-hygiene`
+      (`git fetch -q --no-tags` with braced `"${branch}:refs/..."` in `zsh`,
+      `git worktree add` instead of `git clone --shared` which drops
+      `.git/shallow`, and `EXIT`-trapped `/tmp` scratch cleanup +
+      `git worktree prune`) and push `beans` state-branch worktree updates
+      with `-c core.quotePath=false`, `git -C "$WT" add -u`, and
+      `git push origin HEAD:refs/heads/cat/cat-harness/beans`
+      ([`repo-cache-manager`](repo-cache-manager.md)).
 
 ## Runner relief
 
