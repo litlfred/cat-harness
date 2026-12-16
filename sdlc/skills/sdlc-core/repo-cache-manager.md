@@ -74,3 +74,31 @@ runs").
 A new cache is a PR that declares it (storage, resolver, keyed inputs, the
 contribute guards) and adds a row to the table above. Until it is declared,
 nobody restores from it.
+
+## Shallow worktrees, refspec fetches, scratch traps, and state-branch pushes (STRICT)
+
+In shallow or multi-worktree checkouts, three git and filesystem mistakes
+exhaust root disk (`ENOSPC`) or corrupt branch pushes
+(`req:agent-workflow#shallow-refspec-and-scratch-hygiene`):
+
+- **`git worktree add` (never bare `git clone --shared`) for local builds and
+  site publishes:** `git clone --shared` omits `.git/shallow`, causing any
+  subsequent fetch or push in the shared clone to unshallow full repository
+  history into multi-gigabyte packfiles. Create temporary build, publish, or
+  ratchet checkouts with `git -C "$REPO" worktree add` (or copy `.git/shallow`
+  before fetching).
+- **Explicit `--no-tags` refspecs with braced `zsh` variables:** fetch only the
+  needed branch via
+  `git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"`.
+  Always brace `"${branch}:refs/..."` — unbraced `"$branch:refs/..."` in `zsh`
+  interprets `:r` as a history/path root modifier and mangles the refspec.
+- **`EXIT`-trapped `/tmp` and `$TMPDIR` scratch directories:** wrap every
+  temporary build, site-publish, overlay, or ratchet directory in
+  `trap 'rm -rf "$SCRATCH"; git -C "$REPO" worktree prune' EXIT` so interrupted
+  runs never leak multi-gigabyte directories on `/`.
+- **`beans` state-branch worktree pushes:** when staging and pushing updates on
+  a `cat/cat-harness/beans` worktree containing UTF-8 punctuation (such as
+  em-dashes in filenames), pass `-c core.quotePath=false`, stage modifications
+  and deletions with `git -C "$WT" add -u` (plus explicit new paths), rebase
+  cleanly onto `origin/cat/cat-harness/beans`, and push explicitly via
+  `git -C "$WT" push origin HEAD:refs/heads/cat/cat-harness/beans`.
