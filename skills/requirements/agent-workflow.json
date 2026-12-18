@@ -226,6 +226,34 @@
       ]
     },
     {
+      "key": "shallow-refspec-and-scratch-hygiene",
+      "label": "Shallow or multi-worktree repositories fetch explicit refspecs without tags, use worktrees rather than unshallowing shared clones, and EXIT-trap temporary scratch trees",
+      "conformance": "SHALL",
+      "requirement": "In shallow or multi-worktree repositories, agents SHALL fetch using explicit --no-tags refspecs (git fetch -q --no-tags origin '+refs/heads/<branch>:refs/remotes/origin/<branch>', using \"${branch}:refs/...\" rather than \"$branch:refs/...\" in zsh where :r is a path modifier), SHALL use git worktree add (or copy .git/shallow) rather than bare git clone --shared for local builds and site publishes (because git clone --shared omits .git/shallow, triggering full-history unshallowing and multi-gigabyte packfile ENOSPC failures), and SHALL wrap any /tmp or $TMPDIR build, site-publish, or ratchet scratch directory in an EXIT trap (trap ... EXIT) that removes the scratch tree and prunes temporary worktrees on exit.",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "no-unscoped-fetch-or-leaked-scratch",
+          "criterion": "Agent transcripts and scripts in shallow or multi-worktree repositories use explicit --no-tags refspecs with braced variable expansion, create isolated checkouts with git worktree add (or preserved .git/shallow) rather than bare git clone --shared, and clean temporary /tmp or $TMPDIR directories and worktrees via an EXIT trap.",
+          "verification": "inspection"
+        }
+      ]
+    },
+    {
+      "key": "fictional-example-identifiers",
+      "label": "Tutorials, guides, and screenshots use explicitly fictional example-* handles and refuse unrouted links",
+      "conformance": "SHALL",
+      "requirement": "Tutorials, user guides, URL tables, and rendered UI screenshots SHALL NOT use short plausible or registered real-world user handles (alice, bob, student, user) in public namespaces (<handle>.github.io, github.com/<handle>); they SHALL use an explicitly fictional example-* handle (such as example-math-student, verified HTTP 404 unregistered) or RFC 2606 reserved domains (example.com, example.org, example.edu), and standalone --shell documentation builds SHALL set \"links\": \"refuse\" in index.config.json so unrouted guide pages fail the build rather than publishing 404 links.",
+      "actors": ["author", "authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "tutorials-use-fictional-example-handles-and-refuse-broken-links",
+          "criterion": "Documentation sources and screenshots contain zero occurrences of plausible real-world tutorial handles in public GitHub or Pages URLs, and standalone --shell documentation configurations declare \"links\": \"refuse\".",
+          "verification": "test"
+        }
+      ]
+    },
+    {
       "key": "unverified-reports-not-sources",
       "label": "Unverified external reports are not sources",
       "conformance": "SHALL",

@@ -210,6 +210,27 @@ main moving flips verdicts in both directions with no change to your branch —
 a green head can become a red merge commit, and a red check can turn green when
 a sibling's fix lands. That is not a flapping gate.
 
+## Discovering owner-promoted Ready PRs and fetching shallow refs safely
+
+When sweeping open pull requests to find drafts that the owner promoted to
+**Ready for review** in the GitHub UI (without adding a `ready-to-merge`
+label):
+
+- **Paginate at `first: 40` and omit `statusCheckRollup`:** querying 100 PR
+  nodes together with `statusCheckRollup` routinely triggers GitHub GraphQL
+  `HTTP 502` timeouts on busy repositories. Query `pullRequests(states: OPEN,
+  first: 40, after: $cursor)` with `isDraft`, `headRefOid`, `labels`, and
+  `timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT])`, then read
+  check runs only for the candidate `headRefOid` values via REST `check-runs`.
+- **Scope local fetches in shallow or multi-worktree checkouts:** never run
+  bare `git fetch origin`, and never use bare `git clone --shared` (which
+  omits `.git/shallow` and triggers multi-gigabyte unshallowing). Fetch single
+  refs with
+  `git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"`
+  — bracing `"${branch}:refs/..."` so `zsh` does not expand `:r` as a path
+  modifier — and wrap any temporary `/tmp` worktree or scratch directory in an
+  `EXIT` trap (`req:agent-workflow#shallow-refspec-and-scratch-hygiene`).
+
 ## Order of resort
 
 1. **The ref** — `git ls-tree` / `get_file_contents`. Authoritative for what

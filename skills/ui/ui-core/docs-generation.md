@@ -47,6 +47,28 @@ site of its own then has its Tool compose that site into the host source at
 Which layers compose is data in their declarations. The result is one site
 with one sidebar, one search and one language selector.
 
+### Standalone `--shell` layer sites and fictional tutorial handles
+
+When a layer publishes its own standalone documentation shell
+(`compose-docs.ts --shell`, configured under `layers[].site.build` in
+`index.config.json`):
+
+- **Stage reader-facing guides and forwards explicitly:** declare
+  `sourceSteps` (staging reader-facing `docs/guides/` and tutorial assets into
+  the composed Jekyll source while excluding raw block `source/` and internal
+  metadata) and `siteSteps` (writing `<root>/guides/<slug>.html` forwarding
+  pages into `_site` where top-level guide URLs must resolve).
+- **Refuse broken links at build time:** standalone `--shell` builds MUST set
+  `"links": "refuse"` in `index.config.json` so any unrouted guide or missing
+  forward fails the build rather than shipping a `404` link
+  (`req:agent-workflow#fictional-example-identifiers`).
+- **Fictional `example-*` handles across prose and screenshots:** every
+  tutorial URL table, walkthrough command, and captured UI screenshot MUST use
+  an explicitly fictional `example-*` handle (such as `example-math-student`,
+  verified `HTTP 404`) or RFC 2606 reserved domains — never `alice.github.io`,
+  `bob.github.io`, or `github.com/student`
+  ([`technical-documentation`](../../authoring/authoring-core/technical-documentation.md)).
+
 ## Build
 
 `bundle exec jekyll build --source ./_docs --destination ./_site` runs Jekyll

@@ -3,7 +3,7 @@
   "tool": {
     "id": "site-search-scopes",
     "title": "Site search scopes",
-    "description": "The site search index cut into one index per scope — each declared layer, each target locale, and the platform — plus `assets/js/search/manifest.json` naming them, so a reader's search loads its own scope rather than the whole site. Run on the assembled site after the index is written or borrowed.",
+    "description": "The site search index cut into one index per scope — each declared layer, each document, each platform section over budget, and the platform — plus `assets/js/search/manifest.json` naming them, so a reader's search loads its own scope rather than the whole site. Only the source language is indexed (owner, 2026-12-15: \"remove non-EN search\"): the pages of the target locales are dropped from the index, and the manifest's `unindexedLocales` sends a reader on one of them to the source language's scope. Run on the assembled site after the index is written or borrowed.",
     "install": {
       "none": true
     },
