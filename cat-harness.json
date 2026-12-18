@@ -1066,7 +1066,7 @@
     {"id": "lsi", "renderedBy": "lsi-viewer", "covers": ["qa"], "title": "Indexing evidence", "alias": "lsi"},
     {"id": "translation-status", "renderedBy": "translation-status-viewer", "coversKinds": ["translation-sources"], "subgraphs": "instance", "alias": "translation-status"},
     {"id": "beans", "renderedBy": "state-viewer", "covers": ["beans"], "coversKinds": ["beans", "bean-defs", "bean-notes", "workflow-state", "merge-queue", "session-survey", "sweep-marks"], "subgraphs": "instance", "alias": "beans"},
-    {"id": "todos", "renderedBy": "state-viewer", "covers": ["todos"], "coversKinds": ["todo-items", "todo-feedback", "boards", "board-positions"], "alias": "todos"},
+    {"id": "todos", "renderedBy": "state-viewer", "covers": ["todos"], "coversKinds": ["todo-items", "todo-feedback", "boards", "board-positions", "decision-log"], "alias": "todos"},
     {"id": "issue-marks", "renderedBy": "state-viewer", "covers": ["issue-marks"], "alias": "issue-marks"},
     {"id": "merge-reviews", "renderedBy": "state-viewer", "covers": ["merge-reviews"], "title": "Merge reviews"},
     {"id": "qa", "renderedBy": "state-viewer", "coversKinds": ["qa"], "subgraphs": "instance", "title": "QA", "alias": "qa", "sections": ["translation-status", "health", "attestations", "lsi"]},

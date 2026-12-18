@@ -44,6 +44,13 @@ Never run a swarm of two or more background workers without both a bound parent 
 
 **No project memory (STRICT, owner 2026-12-06).** The swarm manager and every sibling keep durable knowledge in beans, the repository and the KG, never in chat-app project memory, which hides it from the other agents (`req:agent-workflow#no-project-memory`). Put this line in every sibling launch prompt.
 
+**Swarm manager routine: handover, work items, restart, lanes (STRICT, owner 2026-12-06).** A swarm manager cannot know when it will stall, and the other agents are not in its session, so everything they need is shared through documents, not through inter-agent messages (`req:agent-workflow#swarm-manager-handover`):
+
+1. **Keep a handover report current.** It may be updated in the same step as the status report (§3), because the two are closely related. The status report is tactical (queues, pull requests, workers now); the handover report is strategic (goal, plan, ordering, rulings, excluded routes, lane split) and references the tactical report instead of copying it. Template and rules: [`handover-report`](handover-report.md).
+2. **Open a swarm work item at the start** (§1 above) and keep it updated as you go. Tell every sibling to keep its own child work item and handover section current in the same way, routinely and not only when a stall looks likely. Use messages only to nudge; the record is the documents.
+3. **On restart after a stall,** read your handover report first, then do the reconciliation in [`stalled-agent-triage`](stalled-agent-triage.md) §0b, including its steps 6 and 7: what merged to the default branch since, which pull requests and work items were active while you were away, and whether any of them changes your plan. Update the strategy, then send every sibling the new strategic and tactical direction.
+4. **If another swarm manager is active,** agree work lanes with them through your two handover or swarm-management documents (each names its lane and the paths, work items and pull requests it owns) and re-read theirs on every restart. Do not merge, close or re-scope their items; raise a conflict on their work item.
+
 ### Why every swarm binds to a parent Swarm Work Item
 
 Many distinct swarms can run across a repository over time for different goals — for example, a `'Stability'` epic for a repository stabilization and merge-drain swarm, a formal proof-closure swarm, a knowledge-graph detangling swarm, a literature-audit swarm, or an outreach/documentation swarm.
@@ -57,6 +64,19 @@ Starting any swarm — or taking over cold after an active coordinator or merge 
 1. **Check before you create (`STRICT`):** Query the mounted `beans` store (`beans list --json --search` with exact title comparison plus `lsi:near`, per `todo-manager` in `cat-harness.work-plan`) for an active Swarm Work Item matching the swarm's goal.
    - **Resuming after a stall:** Read `beans show <epic-id>` and its latest `handover:` note first, verify its listed branches, pull requests, and worktrees against live remote/host state, claim or update the holder note (`bun run cat beans:claim <epic-id>`), and resume without re-deriving settled work.
    - **Starting a new swarm:** Create the parent `epic` (under its goal `milestone` when one exists), tag it with `process:Process_SwarmDispatchAndMonitor`, claim it via `Process_BeanOpen`, and populate the three mandatory sections below before launching workers.
+
+### Find the swarm manager, or be it (`STRICT`, owner 2026-12-05)
+
+Any project or agent working on a harnessed repository MUST work out who the **swarm manager** is before it starts, and coordinate with it. If none exists, it acts as its own swarm manager and binds a Swarm Work Item.
+
+A swarm manager belongs to a **swarm epic**, not to a repository. Several topical swarms can run on one repository at the same time, each with its own epic and its own manager (a different agent each). Pick the swarm whose epic covers your work. When two swarms touch the same repository, files or pull requests, their managers coordinate with each other, and a worker goes through its own manager rather than directly to the other swarm.
+
+Discover the swarm manager in this order:
+1. **Swarm epic:** `beans list` for an active Swarm Work Item; its holder note and latest `handover:` note name the swarm manager session and the merge steward.
+2. **Handover bean:** the epic's Cold-Start Handover Runbook lists active threads, branches and the current merge steward.
+3. **Project chat:** in a chat project, the Claude in the project chat is the swarm manager and the merge thread is the merge steward; ask it, or read the project memory.
+
+Then tell it your branch, work item and intent, take its answer on overlap, and report new results and open questions through it. A sibling launched by a swarm manager is told who it is in its briefing ([`swarm-management`](swarm-management.md) §"Mandatory fresh-context sibling launch briefing"). Silent for longer than the liveness window means a stall: follow the cold-takeover steps above.
 
 ### Three required sections of every Swarm Work Item (`< 60 s` cold-reader test)
 
@@ -155,6 +175,16 @@ Present one structured row per exit track / sub-epic of the parent Swarm Work It
 | **<Track name>** — `EC-1`: <plain-English exit condition and pass/open state> | `<d> / <a> / <q> / <i>` | <Plain-English statement of landed/verified deliverables and measured numbers — never bare PR ranges> | <Each ready PR with link + 1-line summary; each active branch/worktree with plain-language step + live progress metric; next queued item glossed> |
 
 When multiple milestones or epics are active, include the four-part plain-prose rollup beneath Table 2 where needed for narrative context: *(1) Verbatim track goal, (2) Landed/verified results with metrics, (3) Ready-for-merge PRs with one-line summaries, and (4) Currently computing/idle-backlog activity & next queued deliverables.*
+
+### Rule 3 — Project-chat reports: thread links, verified cards, no bare "tap" (`STRICT`)
+
+In a chat project whose workers run as threads, the Claude in the project chat is the **swarm manager** (it runs this Swarm Monitor loop), and this rule binds it for every status report, `on-demand` or `periodic` (owner rulings 2026-12-03 and 2026-12-05):
+
+- **Thread column.** Every row names the thread that owns it as a link (`[thread title](#cmsg_…)`) next to the PR or work item link. When asked "where are the cards/threads", answer with one table of thread link plus the open question, not a PR list.
+- **Verify before listing.** Read each thread's current state (for example `read_thread`) and list a card as open only if it is still unanswered. A list built from memory is a defect.
+- **Never say "tap" without a link.** Any ask of the person carries a direct link to the thing to act on (PR URL or thread link).
+- **Group by need.** Present *Needs you*, *Still working* and *Done* sections, each with the Thread column.
+
 
 ---
 

@@ -44,9 +44,25 @@ last one gates:
 
 | lane | what runs | gates? | where it shows |
 |---|---|---|---|
-| **Pull request** | the fast tier: types, lint, and the tests and gates the change can reach; no re-run of `main` | no: shown on the PR, advisory | a preview at `branches/<slug>/`, on request, and always for content PRs |
+| **Pull request** | the fast tier: types, lint, and the tests and gates the change can reach; no re-run of `main` | no: shown on the PR, advisory | a preview at `branches/<slug>/`, on request, and always for content PRs; it lives on the PR only and is never kept on `gh-pages` (see *What `gh-pages` retains*) |
 | **`main`** | the integration run: the full suite on main's tip, batched (one run per repository per hour, not one per merge) | no: a red run files ONE fix issue naming the merges in its range | the staging root of the site, not the live root |
 | **Release** | the full tier as an absolute gate: every test, every gate, derive:publish, e2e, the standalone measure, the index at released layer pins | **yes**: nothing publishes from a red release candidate | the live site, the registry, the GitHub release |
+
+## What `gh-pages` retains
+
+Owner, 2026-12-13: *"only published/released/formal public comment drafts
+etc are retained... not feature."* The publish branch keeps:
+
+- the released site (the live root);
+- each published release and each formal public-comment draft.
+
+It does **not** keep feature-branch or pull-request previews
+(`branches/<slug>/`). A preview is built for review, shown on the PR, and
+left out of the deployed tree; the publish step writes none back, and
+`restore-staging` does not copy open PRs' previews forward. Nothing is
+deleted from the repository: `gh-pages` history still holds every earlier
+preview. Reason: GitHub Pages refuses a deploy artifact over 1 GB, and
+previews had grown the tree to about 3 GB, which froze the live site.
 
 **What makes a merge a release:** the PR carries the `release` label (or
 `merge:guard` runs with `--release`). The guard's check 5 then gates the
