@@ -9,6 +9,7 @@ consulted: true
 satisfies:
   - "req:agent-workflow#foreground-nonblocking-delegation"
   - "req:agent-workflow#research-niche-continuity-and-cross-fertilization"
+  - "req:agent-workflow#shared-sibling-caches"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -66,7 +67,7 @@ shape; you have a task you have not understood yet.
 |---|---|
 | **size** | Start at 3. Go above 6 only when the corpus slices are genuinely disjoint and each unit is substantial. Beyond ~10 the coordination cost and the token cost both grow faster than the throughput. |
 | **model level** | Match the *hardest* judgement in the unit, not the average. A sweep that only classifies runs small; anything making a call a human would argue with runs large. Mixed swarms are fine and usually right: small workers, one large reviewer. For tasks with uncertain difficulty, use dynamic temporal routing (§"Cost-aware dynamic routing") rather than statically over-allocating frontier models. |
-| **CPU / concurrency** | Bounded by what the box can actually run. A swarm that thrashes is slower than half the swarm. If units shell out to a build or a solver, the real limit is that tool's parallelism, not the agent count. |
+| **CPU / concurrency** | Bounded by what the box can actually run (`req:agent-workflow#shared-sibling-caches`). Measure `hw.ncpu` / `nproc` and physical RAM before spawning or waking siblings, and cap concurrent heavy local workers (Lean compilation, OCR/Tesseract, Bun site builds, high-precision numeric sweeps) strictly to `min(floor(N_cores / 2), floor(RAM_GB / 6))` (for example `<= 3–4` active heavy workers on an `8`-core / `24-GB` host, since each `lean` process consumes `1.8–2.6 GB` RSS). Stagger wakeups after a quota reset or pause rather than reviving 15 workers simultaneously, and require explicit `--jobs 1` (`-j 1`) + `LEAN_NUM_THREADS=1` on every worker sweep. |
 | **wall-clock** | Give each unit a bound. An unbounded unit in a swarm is an unbounded swarm. |
 
 ## Cost-aware dynamic routing (SWE-Router / 2607.00053v1)
@@ -136,14 +137,16 @@ decomposition that avoids a spurious block is the one a swarm needs.
 
 ## Mandatory fresh-context sibling launch briefing (STRICT)
 
+Every briefing names the swarm manager (the session holding the parent Swarm Work Item) and the merge steward, and tells the sibling to coordinate with them; see [`swarm-monitor`](swarm-monitor.md) §"Find the swarm manager, or be it".
+
 Every spawned subagent or sibling worker starts with a **blank conversation context** (`Task_DispatchWorker` and `Mon_Refill` in [`sdlc/processes/swarm-dispatch-and-monitor.bpmn`](../../processes/swarm-dispatch-and-monitor.bpmn)). Assuming a worker already knows which harness processes or repo-local workflows apply causes predictable failures (uncached builds from scratch, passive sleep loops during single-core compute, self-merging onto `main`, or leaking internal IDs into reader-facing prose). Every Swarm Manager MUST open every worker's launch prompt, and every message to a sibling or merge-manager session, with the **handoff envelope** of [`agent-handoff`](agent-handoff.md) §0 (PROCESS / TASK, YOUR ROLE, MY ROLE with session id and reply route), and embed the canonical **Process & Skill Launch Block** from [`dispatch-agent`](dispatch-agent.md) §1b into every worker's launch prompt:
 
 - **When spawning a Merge Steward (`merge-manager` / [`dispatch-agent`](dispatch-agent.md) §1b Template A):** explicitly require reading target-repo `AGENTS.md` + `.claude/skills/local/*.md` first, `beans show <epic-id>`, [`merge-manager-watcher`](merge-manager-watcher.md) (`Process_MergeManagerWatch` + `swarm-epic-sync` handover refresh every sweep), [`merge-queue`](merge-queue.md) (`Process_MergeTrain` for `>= 2` ready PRs in **any** repo — CI train or local `merge-train/<base>-<n>` `4–8` PR stack using `merge:overlap` on `authoredPaths`, single regen + single `Task_LocalGates` run, and `Process_MergeRefusal` culprit-only hand-back), [`merge-to-main`](merge-to-main.md) (`Process_MergeToMain` + `verify-merge-replay`, never `--delete-branch`), [`merge-conflict-patterns`](merge-conflict-patterns.md), and [`swarm-monitor`](swarm-monitor.md).
 - **When spawning ANY Authoring / Proof / Prose / Compute Sibling ([`dispatch-agent`](dispatch-agent.md) §1b Template B):** explicitly require reading (a) target-repo `.claude/skills/local/*.md` & `AGENTS.md` FIRST, (b) [`continual-progress`](../../../skills/conduct/conduct-core/continual-progress.md) (early draft PR, continuous push, zero unticked `- [ ]` at ready), (c) [`integration-watcher/idle-backlog.md`](integration-watcher/idle-backlog.md) & `work-plan/skills/work-plan/idle-backlog.md` (opt-in `cat-harness.work-plan` — pull non-compute-heavy `idle-backlog` work items while waiting on single-core compute; zero passive sleep timers, zero `git checkout` mid-build), (d) [`merge-request.bpmn`](../../processes/merge-request.bpmn) & [`merge-queue`](merge-queue.md) §"Handing a PR to the queue — the sibling session's side" (**never self-merge**; apply `ready-to-merge` / `needs-repin`, post signed `ready: <full 40-hex head sha>`, and send the six-line merge request to the active `merge-steward`), and (e) [`interaction-modality`](../../../skills/conduct/conduct-core/interaction-modality.md), [`hand-back-to-discussion`](../../../skills/conduct/conduct-core/hand-back-to-discussion.md), [`one-voice-style-guide`](../../../skills/authoring/authoring-core/one-voice-style-guide.md), and repo-specific path/branch fences.
 
-## Swarm lanes: research, merge, caches (owner, 2026-11-27)
+## Swarm lanes: research, merge, caches, publication engine (owner, 2026-11-27; publication engine 2026-12-15)
 
-A swarm has three standing lanes besides its workers. Each is a skill:
+A swarm has four standing lanes besides its workers. Each is a skill:
 
 - **Research manager** ([`research-manager`](research-manager.md)): when the
   goal has more than one way forward, every alternative goes on a
@@ -163,13 +166,87 @@ A swarm has three standing lanes besides its workers. Each is a skill:
   overlays, direct Lean verification for threads without Lean, toolchain
   and Mathlib pin drift) and [`repo-cache-manager`](repo-cache-manager.md)
   (LaTeX/PDF, FHIR AST, generated-artefact caches).
+- **Publication engine**, a sub-lane of the merge manager
+  ([`publication-engine`](publication-engine.md)): workers never dispatch
+  or cancel a site-publish, preview or PDF run. They send a `publish:`
+  request, and the lane dispatches one waiting run per concurrency group,
+  main's publish first, so no dispatch cancels another.
 
 - **Other swarm managers:** when more than one swarm manager is active, they agree work lanes through their handover or swarm-management documents and re-read each other's on every restart ([`swarm-monitor`](swarm-monitor.md) §1).
 
 Every worker brief also carries: questions only on cards, work items as the
-tracker, no repository secrets, no second non-constructive axiom, and no
+tracker, publish and preview runs only through the publication engine, no
+repository secrets, no second non-constructive axiom, and no
 unverified external report used as a source (`req:agent-workflow`,
 `req:content-lifecycle`).
+
+## Shared sibling cache architecture (`< 50 MB` per-sibling overlay, `STRICT`)
+
+In multi-agent worktree swarms (`N = 4..16` siblings on one host), independent
+per-sibling cache restores (`N × 5–8 GB` Lean `.lake` / Mathlib unpacks,
+`N × 400 MB` `node_modules` / platform mounts, or multi-gigabyte PDF copies in
+`scratch/`) exhaust root disk (`ENOSPC`, `0` bytes free) and thrash host I/O
+([`req:agent-workflow#shared-sibling-caches`](../../../skills/requirements/agent-workflow.json)).
+Every host-local worktree swarm MUST enforce a **single read-mostly base cache
+plus tiny per-sibling overlay (`< 50 MB`)** across all toolchains:
+
+- **Lean 4 / Mathlib (`.lake` & `.olean`s — [`lean-cache-manager`](lean-cache-manager.md) §5):**
+  - Seed or restore **once** in the canonical primary checkout
+    (`<primary>/.lake` and `<primary>/folio/<paper>/lean/.lake`), managed
+    solely by the Coordinator or the `lean-cache-manager` sub-lane of the Merge
+    Steward.
+  - Symlink `<worktree>/.lake` and `<worktree>/folio/<paper>/lean/.lake` across
+    all sibling worktrees (`ws1..wsN`) to that single shared directory, and
+    prune unused `.ir/`, `.c`, `.o`, and `.ilean` build intermediates on
+    disk-constrained hosts.
+  - Siblings compile modified or new modules strictly into a tiny per-sibling
+    `-o` shadow/overlay directory (`< 50 MB`, for example
+    `/tmp/lean-ovl-<slot>`) placed first on `LEAN_PATH` ahead of the shared
+    symlinked `.lake`, and `rm -rf` the overlay immediately after verification.
+  - **Hard ban:** Siblings MUST NEVER run `lake build` or unpack private
+    multi-gigabyte `leantar` (`~/.cache/mathlib/*.ltar`) or `lake-oleans.tgz`
+    archives into per-agent `scratch/` or `/tmp/`. If a missing base `.olean`
+    cone is ever needed, promote it once via same-filesystem hardlinks
+    (`os.link` / `cp -al`, `0` duplicate disk blocks) into the shared `.lake`.
+- **JS/TS toolchains & platform layer mounts (`node_modules`, `cat-mount` — [`repo-cache-manager`](repo-cache-manager.md)):**
+  - Symlink `node_modules` across worktrees sharing an identical lockfile
+    (`bun.lock` / `package-lock.json`) and pass `CAT_NO_REMOUNT=1` once
+    `index.lock.json` is mounted so siblings share `~/.cache/cat-mount`
+    read-only.
+- **LaTeX / Tectonic / document & dataset intake caches ([`repo-cache-manager`](repo-cache-manager.md)):**
+  - Share precompiled LaTeX `.fmt` and font caches across siblings; when
+    ingesting large PDFs/scans or datasets, stage inputs via `0`-byte symlinks
+    (never file copies) and slice/process one item at a time
+    (`garbage=4, deflate=True`), deleting transient slices immediately after
+    promotion.
+- **Git fetch discipline in shared-object worktrees:**
+  - Always use refspec-scoped
+    `git fetch origin +refs/heads/main:refs/remotes/origin/main` (never bare
+    `git fetch origin` or local `gh-pages` fetches that pull hundreds of
+    thousands of site/PDF blobs into `.git/objects/pack`), and periodically
+    prune orphaned `tmp_pack_*` files if a fetch is interrupted.
+- **Hardware-bounded active worker cap & staggered wakeups (`STRICT`):**
+  - Measure host cores (`sysctl -n hw.ncpu` / `nproc`) and physical RAM before
+    spawning or waking siblings, and cap concurrent heavy local workers (Lean,
+    OCR/Tesseract, Bun site builds, high-precision numeric sweeps) strictly to
+    `min(floor(N_cores / 2), floor(RAM_GB / 6))` (for example `<= 3–4` active
+    heavy workers on an `8`-core / `24-GB` host, where each `lean` process
+    takes `1.8–2.6 GB` RSS). Stagger post-pause or post-quota wakeups rather
+    than reviving 15 workers simultaneously.
+  - **Mandatory `--jobs 1` (`-j 1`) + `LEAN_NUM_THREADS=1`:** Explicitly forbid
+    multi-job Lean or build sweeps (a 4-worker sweep default allocates
+    `~9.5 GB` RSS from a single agent); every sibling passes `--jobs 1` / `-j 1`
+    with `LEAN_NUM_THREADS=1` and `nice -n 15`.
+- **Swarm Monitor §4a enforcement & `429` orphan-subprocess reaping ([`swarm-monitor`](swarm-monitor.md) §4a):**
+  - Every monitor sweep checks `df -h /` AND per-sibling `scratch/` +
+    `/tmp/lean-ovl-*` sizes (`du -sh`); any sibling `scratch/` exceeding
+    `250 MB` triggers immediate `os.link` hardlink-promotion of reusable
+    `.olean`s into the shared cache followed by cleanup.
+  - When a subagent stops on `HTTP 429 RESOURCE_EXHAUSTED` or timeout, its
+    detached child processes (`lean`, `tesseract`, `bun`, `python3`) continue
+    running unattended and can push host load above `50`; `swarm-monitor` MUST
+    reap orphaned subprocesses belonging to `errored`, `stopped`, or
+    quota-paused worker worktrees on every sweep before waking replacements.
 
 ## Foreground non-blocking delegation & research-agent niche continuity (`STRICT`)
 

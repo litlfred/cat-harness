@@ -15,6 +15,7 @@ user_invocable: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, ScheduleWakeup, ToolSearch, AskUserQuestion
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
+  - "req:agent-workflow#shared-sibling-caches"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -64,6 +65,19 @@ Starting any swarm — or taking over cold after an active coordinator or merge 
    - **Resuming after a stall:** Read `beans show <epic-id>` and its latest `handover:` note first, verify its listed branches, pull requests, and worktrees against live remote/host state, claim or update the holder note (`bun run cat beans:claim <epic-id>`), and resume without re-deriving settled work.
    - **Starting a new swarm:** Create the parent `epic` (under its goal `milestone` when one exists), tag it with `process:Process_SwarmDispatchAndMonitor`, claim it via `Process_BeanOpen`, and populate the three mandatory sections below before launching workers.
 
+### Find the swarm manager, or be it (`STRICT`, owner 2026-12-05)
+
+Any project or agent working on a harnessed repository MUST work out who the **swarm manager** is before it starts, and coordinate with it. If none exists, it acts as its own swarm manager and binds a Swarm Work Item.
+
+A swarm manager belongs to a **swarm epic**, not to a repository. Several topical swarms can run on one repository at the same time, each with its own epic and its own manager (a different agent each). Pick the swarm whose epic covers your work. When two swarms touch the same repository, files or pull requests, their managers coordinate with each other, and a worker goes through its own manager rather than directly to the other swarm.
+
+Discover the swarm manager in this order:
+1. **Swarm epic:** `beans list` for an active Swarm Work Item; its holder note and latest `handover:` note name the swarm manager session and the merge steward.
+2. **Handover bean:** the epic's Cold-Start Handover Runbook lists active threads, branches and the current merge steward.
+3. **Project chat:** in a chat project, the Claude in the project chat is the swarm manager and the merge thread is the merge steward; ask it, or read the project memory.
+
+Then tell it your branch, work item and intent, take its answer on overlap, and report new results and open questions through it. A sibling launched by a swarm manager is told who it is in its briefing ([`swarm-management`](swarm-management.md) §"Mandatory fresh-context sibling launch briefing"). Silent for longer than the liveness window means a stall: follow the cold-takeover steps above.
+
 ### Three required sections of every Swarm Work Item (`< 60 s` cold-reader test)
 
 Any cold successor agent reading `beans show <epic-id>` (plus its branch-keyed `handover:` note) MUST be able to take over as Swarm Coordinator or Merge Steward in **under 60 seconds** without reading the prior session's chat transcript. Every active Swarm Work Item therefore maintains three sections:
@@ -106,7 +120,7 @@ Ask or honour the owner's choice of `on-demand` vs `periodic` when starting the 
 
 Never loop inside a turn or run a shell `sleep` to wait on workers. Each wake executes `Process_SwarmMonitorSweep` (`sdlc/processes/swarm-dispatch-and-monitor-sweep.bpmn`) followed by merge handoff and slot refill:
 
-1. **Extract live worker blocks & measure queues/headroom (`Mon_Sweep`):** Run the targeted JSONL extractor ([`dispatch-agent`](dispatch-agent.md) §3a — never reading full `*.output` transcripts), fetch `origin/<default-branch>`, query forge REST pull requests/issues and `beans`, and measure CPU load, root disk free space (`df -h /`), and **total memory plus compressed/swap footprint** (§4a). **Could not determine is never rendered as zero or clean.**
+1. **Extract live worker blocks & measure queues/headroom (`Mon_Sweep`):** Run the targeted JSONL extractor ([`dispatch-agent`](dispatch-agent.md) §3a — never reading full `*.output` transcripts), fetch `origin/<default-branch>` (`git fetch origin +refs/heads/<default-branch>:refs/remotes/origin/<default-branch>` — never bare `git fetch origin`), query forge REST pull requests/issues and `beans`, and measure CPU load, root disk free space (`df -h /`), per-sibling `scratch/` + `/tmp/lean-ovl-*` sizes (`du -sh`), and **total memory plus compressed/swap footprint** (§4a). **Could not determine is never rendered as zero or clean.**
 2. **Intervene on leaks, stalls, or structural drift (`Mon_Triage`, §4a–4d):** `SIGKILL` runaway swap-leaking subprocesses, nudge silent workers, triage dead sessions, or pull the Andon cord.
 3. **Assign non-heavy `idle-backlog` to compute-bound workers (`Task_AssignIdleComputeBacklog`, §4b):** Keep workers waiting on single-core builds/solvers productive without disrupting their running build checkout.
 4. **Refresh & push the Swarm Work Item handover runbook (`Task_RefreshSwarmHandover`, §1 & §6):** Update the Cold-Start Handover Runbook on `<epic-id>` and push immediately to `cat/cat-harness/beans`.
@@ -162,6 +176,16 @@ Present one structured row per exit track / sub-epic of the parent Swarm Work It
 
 When multiple milestones or epics are active, include the four-part plain-prose rollup beneath Table 2 where needed for narrative context: *(1) Verbatim track goal, (2) Landed/verified results with metrics, (3) Ready-for-merge PRs with one-line summaries, and (4) Currently computing/idle-backlog activity & next queued deliverables.*
 
+### Rule 3 — Project-chat reports: thread links, verified cards, no bare "tap" (`STRICT`)
+
+In a chat project whose workers run as threads, the Claude in the project chat is the **swarm manager** (it runs this Swarm Monitor loop), and this rule binds it for every status report, `on-demand` or `periodic` (owner rulings 2026-12-03 and 2026-12-05):
+
+- **Thread column.** Every row names the thread that owns it as a link (`[thread title](#cmsg_…)`) next to the PR or work item link. When asked "where are the cards/threads", answer with one table of thread link plus the open question, not a PR list.
+- **Verify before listing.** Read each thread's current state (for example `read_thread`) and list a card as open only if it is still unanswered. A list built from memory is a defect.
+- **Never say "tap" without a link.** Any ask of the person carries a direct link to the thing to act on (PR URL or thread link).
+- **Group by need.** Present *Needs you*, *Still working* and *Done* sections, each with the Thread column.
+
+
 ---
 
 ## 4. Worker health, memory/swap saturation, idle-on-compute backlog, and Andon-cord triage
@@ -174,7 +198,9 @@ Each monitor sweep MUST inspect **total memory footprint plus compressed/swap us
 
 - **macOS:** Run `top -l 1 -o mem -stats pid,command,mem,cmprs | head -n 20` alongside `df -h /` (and `ls -lh /System/Volumes/VM/ 2>/dev/null` when swap grows). `mem` + `cmprs` exposes compressed regions that `ps -o rss` omits.
 - **Linux:** Inspect `free -h`, `df -h /`, and per-worker `/proc/<pid>/status` (`VmRSS` + `VmSwap` + `VmPeak`).
-- **CPU concurrency:** Check 1-minute load average (`uptime`) and active build/test subprocess counts against physical cores and any single-thread environment caps ([`swarm-management`](swarm-management.md) §"Sizing").
+- **Per-sibling `scratch/` & `-o` overlay caps (`req:agent-workflow#shared-sibling-caches`, `STRICT`):** Measure `du -sh <worktree>/scratch /tmp/lean-ovl-* 2>/dev/null` across every active sibling worktree alongside `df -h /` (and prune any orphaned `.git/objects/pack/tmp_pack_*` files left by interrupted fetches). Active `/tmp/lean-ovl-<slot>` overlays MUST remain `< 50 MB` and be deleted immediately after verification; per-sibling `scratch/` MUST remain `< 250 MB` (zero private `.ltar` / `lake-oleans.tgz` unpacks, zero duplicate `node_modules`, zero file-copied multi-gigabyte PDFs or datasets). **Any sibling `scratch/` exceeding `250 MB` triggers immediate same-filesystem hardlink promotion (`os.link` / `cp -al`, `0` duplicate disk blocks) of reusable `.olean`s into the shared canonical `.lake` cache followed by immediate cleanup of the oversized `scratch/` and transient slices.**
+- **CPU concurrency, hardware worker cap & `--jobs 1` (`req:agent-workflow#shared-sibling-caches`, `STRICT`):** Measure `sysctl -n hw.ncpu hw.memsize` (macOS) or `nproc` + `/proc/meminfo` (Linux) alongside 1-minute load average (`uptime`) before spawning or waking siblings, and cap concurrent heavy local workers (Lean compilation, OCR/Tesseract, Bun site builds, high-precision numeric sweeps) strictly to `min(floor(N_cores / 2), floor(RAM_GB / 6))` (for example `<= 3–4` active heavy workers on an `8`-core / `24-GB` host, since each `lean` process allocates `1.8–2.6 GB` RSS). Stagger wakeups after any pause or quota reset rather than reviving 15 workers simultaneously, and forbid multi-job Lean or build sweeps without `--jobs 1` / `-j 1` + `LEAN_NUM_THREADS=1` (a 4-worker sweep default allocates `~9.5 GB` RSS from one agent).
+- **Orphan-subprocess reaping on `HTTP 429 RESOURCE_EXHAUSTED` or agent stop (`STRICT`):** When a subagent stops on `HTTP 429 RESOURCE_EXHAUSTED`, quota pause, or timeout, its detached child processes (`lean`, `tesseract`, `bun`, `python3`, `cargo`) continue running unattended and can drive load average above `50`. On **every** monitor sweep, cross-check live heavy subprocesses (`ps -eo pid,ppid,rss,command`) against active worker states and immediately reap (`SIGTERM` then `SIGKILL`) any orphaned subprocess belonging to an `errored`, `stopped`, or quota-stopped worker worktree before waking or dispatching replacements.
 
 **Immediate action on ceiling breach:** When any worker subprocess exceeds its per-worker memory+swap ceiling or drives free root disk toward the host safety floor (default: `< 10 GB` free on `/` or swap growth `> 50%` of physical RAM):
 

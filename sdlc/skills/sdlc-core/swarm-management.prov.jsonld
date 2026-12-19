@@ -13,6 +13,9 @@
       "prov:wasInfluencedBy": [
         {
           "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-1"
+        },
+        {
+          "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-2"
         }
       ]
     },
@@ -28,6 +31,20 @@
       ],
       "dcterms:date": [
         "2026-11-28"
+      ]
+    },
+    {
+      "@id": "sdlc/skills/sdlc-core/swarm-management.md#provenance-2",
+      "@type": "prov:Entity",
+      "cat-harness:provenanceKind": "history",
+      "cat-harness:section": "Shared sibling cache architecture (< 50 MB per-sibling overlay, STRICT)",
+      "prov:value": "Codified 2026-12-08 (req:agent-workflow#shared-sibling-caches): in 4-to-16-worktree swarms on one host, independent per-sibling Lean .lake/Mathlib unpacks, duplicate node_modules mounts, multi-gigabyte PDF copies in scratch/, bare git fetch origin calls, simultaneous 15-worker wakeups, multi-job Lean sweeps, and orphaned subprocesses left running after HTTP 429 RESOURCE_EXHAUSTED stops exhausted root disk (ENOSPC), RAM/swap, and CPU (load > 50). Swarms cap concurrent heavy local workers to min(floor(N_cores / 2), floor(RAM_GB / 6)) with staggered wakeups, enforce --jobs 1 + LEAN_NUM_THREADS=1, reap orphaned subprocesses of errored/stopped/429 workers on every monitor sweep, and share one read-mostly canonical cache per toolchain with < 50 MB per-sibling -o overlays, zero-copy symlink staging, refspec-scoped git fetches, and a 250 MB per-sibling scratch/ ceiling.",
+      "cat-harness:refs": [
+        "2026-12-08",
+        "req:agent-workflow#shared-sibling-caches"
+      ],
+      "dcterms:date": [
+        "2026-12-08"
       ]
     }
   ]

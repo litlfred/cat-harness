@@ -80,6 +80,26 @@ is still yours.
    does not earn one. Glossary Terms are Capitalized on every use, so a reader
    can tell a defined Term from the same word used loosely.
 
+## Fictional example identifiers in tutorials, URLs, and screenshots
+
+Tutorials, user guides, URL tables, and rendered UI screenshots SHALL NOT use
+short plausible or registered real-world user handles (`alice`, `bob`,
+`student`, `user`) in public namespaces (`<handle>.github.io`,
+`github.com/<handle>`), because short handles on public hosts resolve to real
+accounts and publish live third-party links
+(`req:agent-workflow#fictional-example-identifiers`).
+
+- Use an explicitly fictional `example-*` handle (for example
+  `example-math-student`, verified `HTTP 404` unregistered before adoption)
+  for GitHub repository and GitHub Pages walkthroughs, or RFC 2606 reserved
+  domains (`example.com`, `example.org`, `example.edu`) for generic web URLs.
+- Apply the same fictional identifier inside **rendered screenshots** and UI
+  captures as in prose: regenerating prose while leaving `alice.github.io` or
+  `github.com/student` inside a `.png` walkthrough violates the requirement.
+- Add a source-tree test guarding reader-facing `docs/` against reintroduced
+  short handles alongside `"links": "refuse"` in standalone `--shell` guide
+  builds ([`docs-generation`](../../ui/ui-core/docs-generation.md)).
+
 ## Reference a schema by linking to it
 
 When the prose names a schema, link to the **schema source** and to its **UML

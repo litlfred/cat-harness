@@ -280,6 +280,8 @@ chat then ask to merge by card". A sibling's `ready:` message carries:
 3. an explanation of the changes, in 1-3 sentences;
 4. the rendered preview URL for that head (feature-staging's `branches/`
    preview, or the layer's equivalent), confirmed rendered, or
+   `preview queued: <time>` when the publication engine holds the request
+   ([`publication-engine`](publication-engine.md)), or
    `no preview: <reason>`;
 5. what to look for in the preview;
 6. the CI verdict on that head: the KG JSON-LD publication check's result,
@@ -304,7 +306,14 @@ recipient's role, and the sender's role with its session id.
 
 The merge manager posts all six lines in its chat, then asks the owner by
 card. A request with no rendered preview and no reason goes back to the
-sibling.
+sibling. A request whose preview is queued with the publication engine
+does not go back: it waits for the `live:` line, or goes on the card with
+the preview still pending if the owner asks to see it now.
+
+**Previews in a swarm come from the publication engine.** A sibling
+never dispatches a site-publish or preview run itself. It sends a
+`publish:` request ([`publication-engine`](publication-engine.md)
+§"The sibling's side"), and quotes the lane's `live:` URL on line 4.
 
 ## What wakes it
 
@@ -330,6 +339,10 @@ it.
 4. The owners of the PRs: the last push or comment by each owning session.
 5. Every harness repository's open `main-red` issue and its newest failed
    runs on `main` and `gh-pages` (§"Red mains and failing runs").
+6. The publish queue: each publish workflow's waiting and running runs by
+   concurrency group, main's last published SHA, and the open `publish:`
+   requests ([`publication-engine`](publication-engine.md) §"What it reads
+   each time").
 
 ## Red mains and failing runs: dispatch a fixer
 
@@ -430,7 +443,13 @@ event, a merge request or a main run finishing may start a sweep early.
    Leave off any PR in the pre-approval ledger (below).
 4. Land what is approved (`Gw_Train` in [`merge-manager-watch.bpmn`](../../processes/merge-manager-watch.bpmn)). Whenever **two or more non-content ready PRs** are queued in **any** repository (excluding `.github/workflows/` unless `MERGE_TRAIN_CARRIES_WORKFLOWS` is `true`, and `subscriptions/`), route them through `Process_MergeTrain` ([`merge-queue`](merge-queue.md), rule 8 below): in a CI-runner repository apply the `merge-train` label (or `bun run cat merge:train`) so CI judges the batch once; in a local-gate or dispatch-only repository (`ciState: none`) run `merge:overlap` on `authoredPaths`, compose `4–8` mutually independent PRs onto a clean local `merge-train/<base>-<n>` branch regenerating declared additive/generated regions once, run the combined `Task_LocalGates` suite once on the train, bisect and eject **only** any red culprit via `Process_MergeRefusal`, and land each surviving member in train order through [`merge-to-main`](merge-to-main.md) followed by `verify-merge-replay`. A lone ready PR (queue depth `1`), a workflow PR, or a `subscriptions/` PR lands individually through `Process_MergeToMain` (`merge:guard` where present, or head-SHA-pinned merge after `Task_LocalGates`).
 5. Send `landed: <repo>#<n> <sha>` to each session that was waiting, or
-   `back: <repo>#<n> <reason>` for a PR that cannot land.
+   `back: <repo>#<n> <reason>` for a PR that cannot land. Put main's
+   publish at the front of the publish queue and drop the queued previews of
+   what landed ([`publication-engine`](publication-engine.md) §"The queue
+   rules", rules 1 and 4).
+5a. Work the publish queue: dispatch the next publish run if its group has
+   nothing waiting, and send `queued:`, `dispatched:`, `live:` or `back:`
+   to each requester.
 6. Post the heartbeat, and re-arm the timer at the cadence above.
 
 **A helper may tabulate, never write.** A helper agent may run step 1 and
@@ -666,6 +685,28 @@ depended on; "dependent" means it consumes a lower repository.
     body says why (as a content layer's re-pin did on 2026-11-07). The
     merge manager checks the reason; a change that only needs the new pins
     still stacks.
+11. **Owner-promoted Ready PR discovery, `429`/`404` subagent revival, shallow-worktree hygiene, and `beans` pushes.**
+    - **Discover UI-promoted Ready PRs without GraphQL `502`s:** on each sweep,
+      scan open non-draft PRs via paginated (`first: 40`, omitting
+      `statusCheckRollup` so GitHub GraphQL does not return `HTTP 502` on
+      100-node queries) `timelineItems(itemTypes: [READY_FOR_REVIEW_EVENT])`
+      ([`github-state-inspection`](github-state-inspection.md)), so draft PRs
+      where the owner clicked **Ready for review** in GitHub without adding
+      `ready-to-merge` are always picked up.
+    - **Revive `429` / `404` subagents in watch loops:** when a sibling or
+      helper worker drops on `HTTP 429` (`RESOURCE_EXHAUSTED`) or a `404`
+      expired subagent handle, record the pause, wait for quota availability
+      on `429`, and revive or re-dispatch the worker against its preserved
+      worktree and branch rather than abandoning in-flight work.
+    - **Shallow refspecs, worktrees, `EXIT` traps, and `beans` pushes:**
+      enforce `req:agent-workflow#shallow-refspec-and-scratch-hygiene`
+      (`git fetch -q --no-tags` with braced `"${branch}:refs/..."` in `zsh`,
+      `git worktree add` instead of `git clone --shared` which drops
+      `.git/shallow`, and `EXIT`-trapped `/tmp` scratch cleanup +
+      `git worktree prune`) and push `beans` state-branch worktree updates
+      with `-c core.quotePath=false`, `git -C "$WT" add -u`, and
+      `git push origin HEAD:refs/heads/cat/cat-harness/beans`
+      ([`repo-cache-manager`](repo-cache-manager.md)).
 
 ## Runner relief
 
@@ -684,7 +725,9 @@ saturated, it:
 
 - **Hold.** Before any batch landing (a train or a meta-merge), message every
   sibling that pushes to the repositories involved: what is about to land,
-  and "hold pushes, merges and run cancels here until done".
+  and "hold pushes, merges, run cancels and publish requests here until
+  done". Main's publish after the landing is the publication engine's first
+  dispatch.
 - **Done.** After the landing, post "done" with what landed and what is still
   open. Post it even when the owner chose not to go ahead. A hold with no
   "done" is an outage.
@@ -713,6 +756,9 @@ These come from the role; the watcher is the step that acts on them:
   `subscriptions/` trees. Never touch WHO or `smart-*` upstream repositories.
 - Never push `.github/workflows/` changes without the workflows permission.
 - Never cancel a main push run that has already started.
+- In a swarm, only the publication engine dispatches a publish or preview
+  run, and nobody cancels main's publish
+  ([`publication-engine`](publication-engine.md) §"Safety").
 - Never skip, disable or quarantine a test to get to green.
 
 ## What this does not do yet
