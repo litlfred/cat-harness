@@ -38,8 +38,8 @@ replace the skills around it:
 | what to do once a manager is found stalled | [`stalled-agent-triage`](stalled-agent-triage.md) |
 | **where the handover lives, how often it is pushed, how staleness and peers are read** | **this skill** |
 
-The executable process is `Process_SwarmWorkItem` and its four subprocesses
-in [`sdlc/processes/`](../../processes/):
+The executable processes are four subprocesses in
+[`sdlc/processes/`](../../processes/), and one parent that runs a whole sprint:
 
 | subprocess | diagram | tool |
 |---|---|---|
@@ -47,6 +47,7 @@ in [`sdlc/processes/`](../../processes/):
 | `Process_SwarmWorkItemHeartbeat` — the 30-minute push | `swarm-work-item-heartbeat.bpmn` | [`swarm-heartbeat`](../../tools/swarm-heartbeat/swarm-heartbeat.json) |
 | `Process_SwarmPeerCheck` — find other active managers, coordinate, flag stale ones | `swarm-peer-check.bpmn` | [`swarm-liveness`](../../tools/swarm-liveness/swarm-liveness.json) |
 | `Process_SwarmWorkItemAdopt` — take over a stalled swarm | `swarm-work-item-adopt.bpmn` | `swarm-liveness`, `swarm-heartbeat` |
+| `Process_SprintCycle` — one sprint: open, merge train, heartbeat, re-pin and a verified build (§6) | `sprint-cycle.bpmn` | the three above |
 
 `swarm-dispatch-and-monitor.bpmn` calls the first at `Task_InitOrClaimSwarmEpic`
 and its sweep calls the second at `Task_RefreshSwarmHandover`.
@@ -159,13 +160,43 @@ When `swarm:liveness` reports a peer stale:
    [`stalled-agent-triage`](stalled-agent-triage.md) §0b reconciliation, then
    heartbeat and push. Nothing is deleted; the previous manager's text stays.
 
-## 6. Ending a swarm
+## 6. Sprints: one pass from goal to a verified build
+
+Owner, 2026-11-29 19:38Z: *"keep merging and i want a near final build on
+currnent sprint (add bean to create srpint cycles w/ swmar mananger, handover,
+etc.)"*, and *"just make sure abrupt shutfowns are coming"*. A sprint is one
+pass of a swarm, run by `Process_SprintCycle`
+([`sprint-cycle.bpmn`](../../processes/sprint-cycle.bpmn)):
+
+1. **Open** (swarm manager). Open or adopt the swarm work item
+   (`Process_SwarmWorkItemOpen`). Write the sprint goal, the threads with their
+   PRs, and the **one merge steward** who runs the train for this sprint.
+2. **During** (merge steward and manager, in a loop). Threads open PRs and mark
+   them ready; only the train merges, green only (`Process_MergeTrain`). Re-pin
+   at most every 15 minutes, and log each merge and re-pin as it happens. The
+   manager heartbeats the work item (`Process_SwarmWorkItemHeartbeat`), which
+   includes the idle sweep and the slot waiting list of
+   [`swarm-monitor`](swarm-monitor.md) §5 — for qou, the same rule as
+   `skills/local/swarm-sibling-launch.md` §5
+   ([litlfred/qou#15961](https://github.com/litlfred/qou/pull/15961)).
+3. **Close** (merge steward). When the goal is met or the owner closes the
+   sprint: one re-pin, then one near-final build from that main through the
+   publication lane ([`publication-engine`](publication-engine.md)); members
+   never dispatch a build themselves. Verified means the build ran on the
+   re-pinned main sha and its artefacts are there; if not, fix on main through
+   the train and build again.
+4. **Handover, continuously.** Abrupt shutdown is the normal case, so no sprint
+   state lives only in a session: the work item and the merge log are the
+   restart point. At close the manager records the sprint result, the main
+   sha, the build link and what carries over, and pushes it.
+
+## 7. Ending a swarm
 
 Set the work item `completed` with a closing summary (what landed, what was
 parked and where) and push. A completed item leaves the liveness check. Never
 delete it: the milestone's children are the swarm history.
 
-## 7. What this does not cover
+## 8. What this does not cover
 
 - **Sibling sections and their cadence** — set by the swarm (a folio may pull
   sibling section files every 15 minutes, as qou does); this skill fixes only
