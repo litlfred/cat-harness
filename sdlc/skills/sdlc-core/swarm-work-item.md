@@ -62,7 +62,9 @@ and its sweep calls the second at `Task_RefreshSwarmHandover`.
   goal, not the session. It IS the handover document: goal, manager (thread or
   session, by link), exit criteria, lanes and where each sibling keeps its
   section, open questions and next step, a `## Peers` region between
-  `<!-- peers:begin -->` and `<!-- peers:end -->`, and a keeper log. The content
+  `<!-- peers:begin -->` and `<!-- peers:end -->`, a `## Waiting` section for
+  threads the session cap refused ([`swarm-monitor`](swarm-monitor.md) §5,
+  "Idle sweep and session-cap waiting list"), and a keeper log. The content
   rules for each section are [`handover-report`](handover-report.md)'s.
 - **An existing swarm epic stays.** A swarm already bound to an `epic`
   (`swarm-monitor` §1) keeps it for its child work; its handover work item goes

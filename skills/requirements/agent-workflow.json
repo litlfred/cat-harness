@@ -411,6 +411,27 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "swarm-session-cap-waiting-list",
+      "label": "At the concurrent-session cap, the swarm manager sweeps for idle threads every 20 minutes and keeps a waitlist of threads refused a slot, restarting each one as a slot frees",
+      "conformance": "SHALL",
+      "requirement": "When a sibling thread cannot start because the account is at its limit of concurrent sessions, the thread SHALL report that in one line and stop. Every 20 minutes the swarm manager SHALL sweep for idle threads and give each one follow-on work, or else a fitting backlog work item. It SHALL record each refused thread on a waitlist, in its swarm work item or the project handoff file, with the work it was given. On every sibling check, and whenever a thread finishes or is resolved, the manager SHALL resolve threads whose work has ended, so their slots free up, and SHALL re-ping the waiting threads in the order they were refused until each one starts. While the cap is reached, the manager SHALL give follow-on work to existing live threads before starting new ones (owner rulings 2026-12-19, mirrored from litlfred/qou#15961: \"Are all siblings active. Check every 20 minutes. They should take on follow-on work. If none, they should work appropriate backlog work items\" and \"Lots of siblings waiting thread slot.  Keep track who is waiting and make sure they get restart as slots free up.  Update swarm manage skills\").",
+      "actors": [
+        "authoring-agent"
+      ],
+      "successCriteria": [
+        {
+          "key": "waiting-list-in-work-item",
+          "criterion": "While any thread is refused by the session cap, the waitlist (the swarm work item's Waiting section, or the project handoff file) names each refused thread, the time it was refused and its work; an entry is removed only once that thread shows activity again.",
+          "verification": "inspection"
+        },
+        {
+          "key": "no-new-thread-while-waiting",
+          "criterion": "No new thread is started while the waiting list is non-empty, unless the owner asked for that thread by name.",
+          "verification": "inspection"
+        }
+      ]
     }
   ]
 }
