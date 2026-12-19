@@ -65,7 +65,7 @@ Executes one stall-safe Swarm Monitor check-in sweep inside Process_SwarmDispatc
 - Who: the `Swarm monitor` lane (role `swarm-monitor`).
 - Skill: `swarm-monitor`.
 - What: On every routine monitor check-in tick and milestone transition (whether chat reporting is periodic or quiet on-demand), update the parent Swarm Work Item's Cold-Start Handover Runbook (origin/main SHA, EC-1..EC-k exit status, merged/open PR wave queues, worktree-to-branch-to-HEAD-to-role/PID table,
-- Record it: `workflow_complete` with `node: "Task_RefreshSwarmHandover"`.
+- A subprocess (`Process_SwarmWorkItemHeartbeat`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Mon_GwReportDue` (Report requested or periodic?)
 
 ### Decide — Report requested or periodic? (`Mon_GwReportDue`)

@@ -94,8 +94,8 @@
       <bpmn:outgoing>SFlow_10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
 
-    <bpmn:task id="Task_RefreshSwarmHandover" name="Refresh and push epic handover">
-      <bpmn:documentation>On every routine monitor check-in tick and milestone transition (whether chat reporting is periodic or quiet on-demand), update the parent Swarm Work Item's Cold-Start Handover Runbook (origin/main SHA, EC-1..EC-k exit status, merged/open PR wave queues, worktree-to-branch-to-HEAD-to-role/PID table, verbatim owner directives and safety fences, and under-60-second cold-takeover commands plus dispatch lines) and push immediately to cat/cat-harness/beans via swarm-epic-sync / state:push.</bpmn:documentation>
+    <bpmn:callActivity id="Task_RefreshSwarmHandover" calledElement="Process_SwarmWorkItemHeartbeat" name="Refresh and push epic handover">
+      <bpmn:documentation>On every routine monitor check-in tick and milestone transition (whether chat reporting is periodic or quiet on-demand), update the parent Swarm Work Item's Cold-Start Handover Runbook (origin/main SHA, EC-1..EC-k exit status, merged/open PR wave queues, worktree-to-branch-to-HEAD-to-role/PID table, verbatim owner directives and safety fences, and under-60-second cold-takeover commands plus dispatch lines) and push immediately to cat/cat-harness/beans via swarm-epic-sync / state:push. Calls Process_SwarmWorkItemHeartbeat: the push to the beans branch happens at least every 30 minutes, so a work item older than that marks a stale swarm manager; the heartbeat also runs the peer check (skill swarm-work-item, tools swarm-heartbeat and swarm-liveness; owner 2026-12-14).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="swarm-monitor"/>
         <cat-harness.processes:bean op="note"/>
@@ -108,7 +108,7 @@
       <bpmn:dataOutputAssociation id="DOA_HandoverBeans">
         <bpmn:targetRef>DSR_work_plan</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:task>
+    </bpmn:callActivity>
 
     <bpmn:exclusiveGateway id="Mon_GwReportDue" name="Report requested or periodic?">
       <bpmn:documentation>Yes when the owner asks for status on-demand, when a user-enabled periodic report timer fires, or when a milestone/exit gate transitions. Quiet when running in background on-demand mode between user requests (handover state in beans is already synced).</bpmn:documentation>

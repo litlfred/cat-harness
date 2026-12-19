@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_Process_SwarmWorkItemHeartbeat" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="swarm-manager" name="Swarm manager"/>
+  <bpmn:collaboration id="Collaboration_Process_SwarmWorkItemHeartbeat">
+    <bpmn:participant id="Participant_Process_SwarmWorkItemHeartbeat" name="Heartbeat: update and push the swarm work item at least every 30 minutes" processRef="Process_SwarmWorkItemHeartbeat"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SwarmWorkItemHeartbeat" name="Heartbeat: update and push the swarm work item at least every 30 minutes" isExecutable="false">
+    <bpmn:documentation>The swarm manager updates its swarm work item and pushes it to the work-plan state branch at least every 30 minutes, even when nothing changed (owner ruling 2026-12-14). The push is the heartbeat: a work item not pushed within 30 minutes marks a stale manager. Called from Process_SwarmMonitorSweep at Task_RefreshSwarmHandover. Skill swarm-work-item; tool swarm-heartbeat.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_SwarmWorkItemHeartbeat">
+      <bpmn:lane id="Lane_Manager" name="Swarm manager" partitionElementRef="swarm-manager">
+        <bpmn:documentation>Swarm manager: the swarm manager, or the agent adopting its swarm.</bpmn:documentation>
+        <bpmn:flowNodeRef>Beat_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_Update</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_Peers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_Stamp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_Push</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_GwOk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_Arm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Beat_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Beat_Start" name="Handover changed, sweep, or 30 minutes since the last push">
+      <bpmn:documentation>Whichever comes first. The 30 minutes is a ceiling on silence, not a schedule.</bpmn:documentation>
+      <bpmn:outgoing>BFlow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Beat_Update" name="Update the handover sections">
+      <bpmn:documentation>Strategy, lanes, exit criteria, PRs, open questions and next step; pull sibling sections in (siblings never edit the front matter).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="handover-report"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_1</bpmn:incoming>
+      <bpmn:outgoing>BFlow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Beat_Peers" name="Check for other active swarm managers" calledElement="Process_SwarmPeerCheck">
+      <bpmn:documentation>Find active peers, cross-link them, record overlap, and flag stale ones.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_2</bpmn:incoming>
+      <bpmn:outgoing>BFlow_3</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Beat_Stamp" name="Write the heartbeat">
+      <bpmn:documentation>bun run cat swarm:heartbeat &lt;id&gt;: peers region, related, updated_at and a log line.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_3</bpmn:incoming>
+      <bpmn:incoming>BFlow_7</bpmn:incoming>
+      <bpmn:outgoing>BFlow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Beat_Push" name="Push to the state branch">
+      <bpmn:documentation>bun run cat state:push. On a conflict re-read, re-apply and push again; never force.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_4</bpmn:incoming>
+      <bpmn:outgoing>BFlow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Beat_GwOk" name="Pushed?">
+      <bpmn:documentation>Yes when state:push reports pushed or unchanged. No on conflict: re-apply and try again.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_5</bpmn:incoming>
+      <bpmn:outgoing>BFlow_6</bpmn:outgoing>
+      <bpmn:outgoing>BFlow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Beat_Arm" name="Arm the next wake within 30 minutes">
+      <bpmn:documentation>Timer or swarm-monitor fallback, never longer than 30 minutes.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-monitor"/></bpmn:extensionElements>
+      <bpmn:incoming>BFlow_6</bpmn:incoming>
+      <bpmn:outgoing>BFlow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Beat_End" name="Heartbeat pushed">
+      <bpmn:incoming>BFlow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="BFlow_1" sourceRef="Beat_Start" targetRef="Beat_Update"/>
+    <bpmn:sequenceFlow id="BFlow_2" sourceRef="Beat_Update" targetRef="Beat_Peers"/>
+    <bpmn:sequenceFlow id="BFlow_3" sourceRef="Beat_Peers" targetRef="Beat_Stamp"/>
+    <bpmn:sequenceFlow id="BFlow_4" sourceRef="Beat_Stamp" targetRef="Beat_Push"/>
+    <bpmn:sequenceFlow id="BFlow_5" sourceRef="Beat_Push" targetRef="Beat_GwOk"/>
+    <bpmn:sequenceFlow id="BFlow_6" name="Yes" sourceRef="Beat_GwOk" targetRef="Beat_Arm"/>
+    <bpmn:sequenceFlow id="BFlow_7" name="No, conflict" sourceRef="Beat_GwOk" targetRef="Beat_Stamp"/>
+    <bpmn:sequenceFlow id="BFlow_8" sourceRef="Beat_Arm" targetRef="Beat_End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_SwarmWorkItemHeartbeat">
+    <bpmndi:BPMNPlane id="Plane_Process_SwarmWorkItemHeartbeat" bpmnElement="Collaboration_Process_SwarmWorkItemHeartbeat">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_SwarmWorkItemHeartbeat" bpmnElement="Participant_Process_SwarmWorkItemHeartbeat" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1390" height="230"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1360" height="230"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Start" bpmnElement="Beat_Start">
+        <dc:Bounds x="192" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="150" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Update" bpmnElement="Beat_Update">
+        <dc:Bounds x="300" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Peers" bpmnElement="Beat_Peers">
+        <dc:Bounds x="450" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Stamp" bpmnElement="Beat_Stamp">
+        <dc:Bounds x="600" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Push" bpmnElement="Beat_Push">
+        <dc:Bounds x="750" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_GwOk" bpmnElement="Beat_GwOk" isMarkerVisible="true">
+        <dc:Bounds x="935" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="900" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_Arm" bpmnElement="Beat_Arm">
+        <dc:Bounds x="1050" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Beat_End" bpmnElement="Beat_End">
+        <dc:Bounds x="1242" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_BFlow_1" bpmnElement="BFlow_1">
+        <di:waypoint x="228" y="170"/>
+        <di:waypoint x="300" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_2" bpmnElement="BFlow_2">
+        <di:waypoint x="420" y="170"/>
+        <di:waypoint x="450" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_3" bpmnElement="BFlow_3">
+        <di:waypoint x="570" y="170"/>
+        <di:waypoint x="600" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_4" bpmnElement="BFlow_4">
+        <di:waypoint x="720" y="170"/>
+        <di:waypoint x="750" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_5" bpmnElement="BFlow_5">
+        <di:waypoint x="870" y="170"/>
+        <di:waypoint x="935" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_6" bpmnElement="BFlow_6">
+        <di:waypoint x="985" y="170"/>
+        <di:waypoint x="1050" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_7" bpmnElement="BFlow_7">
+        <di:waypoint x="960" y="195"/>
+        <di:waypoint x="960" y="235"/>
+        <di:waypoint x="660" y="235"/>
+        <di:waypoint x="660" y="210"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_BFlow_8" bpmnElement="BFlow_8">
+        <di:waypoint x="1170" y="170"/>
+        <di:waypoint x="1242" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -59,6 +59,8 @@ Every long-running Swarm Coordinator or Merge Steward will eventually hit contex
 
 ### Mandatory parent Swarm Work Item (`Task_InitOrClaimSwarmEpic`)
 
+> **Swarm management milestone (owner, 2026-12-14).** Every swarm also has a work item under the single "Swarm management" milestone, which is the swarm manager's handover document. It is opened by `Task_InitOrClaimSwarmEpic` (now a call to `Process_SwarmWorkItemOpen`), pushed to the beans branch at least every 30 minutes by `Task_RefreshSwarmHandover` (a call to `Process_SwarmWorkItemHeartbeat`), and read for staleness by `bun run cat swarm:liveness`. A manager that finds other live managers coordinates with them through work items under the same milestone. See [`swarm-work-item`](swarm-work-item.md) and `req:agent-workflow#swarm-work-item-heartbeat`.
+
 Starting any swarm — or taking over cold after an active coordinator or merge steward has been silent past the liveness window (`> 20–30 min`, per [`merge-manager-watcher`](merge-manager-watcher.md) §"Liveness and stalls" and [`stalled-agent-triage`](stalled-agent-triage.md)) — MUST first bind to a parent **Swarm Work Item** (`--type epic` or `--type milestone` in `beans`, parameterized by `--epic-id <bean-id>` or `--swarm-title "<Title>"`):
 
 1. **Check before you create (`STRICT`):** Query the mounted `beans` store (`beans list --json --search` with exact title comparison plus `lsi:near`, per `todo-manager` in `cat-harness.work-plan`) for an active Swarm Work Item matching the swarm's goal.

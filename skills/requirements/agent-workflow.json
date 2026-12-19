@@ -392,6 +392,25 @@
           "verification": "inspection"
         }
       ]
+    },
+    {
+      "key": "swarm-work-item-heartbeat",
+      "label": "Every swarm keeps one handover work item under the swarm-management milestone, pushed at least every 30 minutes, and checks for active peer managers",
+      "conformance": "SHALL",
+      "requirement": "All swarms SHALL sit under a single swarm-management milestone, created if it does not exist; each swarm manager SHALL create one work item under that milestone for the swarm it manages, and that work item SHALL be the swarm's handover document; the manager SHALL update it as it manages the swarm and SHALL push it to the work-plan state branch at least every 30 minutes, so that a work item not pushed within 30 minutes marks a stale (stalled) manager; and at each push the manager SHALL check the milestone for other active swarm managers and, if there are any, SHALL coordinate with them through work items (owner rulings 2026-12-14: \"All swarms should go under a single milestone for swarm management ... push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not\" and \"swarm managers should see if they're active, other store managers and use work items to help coordinate if so\").",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "liveness-readable-from-branch",
+          "criterion": "Running the swarm-liveness tool against the state branch lists every in-progress swarm work item under the milestone and marks each live or stale by whether it was pushed within 30 minutes, reporting could-not-determine rather than live when the branch cannot be read.",
+          "verification": "test"
+        },
+        {
+          "key": "peers-cross-linked",
+          "criterion": "A swarm work item whose manager has heartbeated while another swarm was active names that swarm's work item in related and in its Peers section.",
+          "verification": "inspection"
+        }
+      ]
     }
   ]
 }

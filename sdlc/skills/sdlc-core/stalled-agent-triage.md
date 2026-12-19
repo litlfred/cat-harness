@@ -61,6 +61,8 @@ or `reentry:`, and to the parent epic body):
 
 ### 0b. Incoming re-entry — 5-Step Non-Destructive Reconciliation (`STRICT`)
 
+> **Swarm managers.** A swarm manager is stale when its work item under the "Swarm management" milestone is more than 30 minutes old on the beans branch (`bun run cat swarm:liveness --ref origin/cat/cat-harness/beans`, exit 1). Adoption follows [`swarm-work-item`](swarm-work-item.md) §5 (`Process_SwarmWorkItemAdopt`), which runs this reconciliation.
+
 Whenever an agent **takes over from a stalled session** OR **returns on its
 next turn after another agent advanced the repository**, it MUST execute all
 five steps in order before dispatching any worker or mutating any branch:
