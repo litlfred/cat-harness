@@ -1,0 +1,135 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Introduction to the Analysis of Probabilistic Decision-Making Algorithms",
+    "version": "2",
+    "document_number": "arXiv:2508.21620v2",
+    "date": "2026-05-23",
+    "publisher": "arXiv (cs.LG)"
+  },
+  "source": {
+    "file": "2508.21620v2.pdf",
+    "sha256": "df2697ddad3185010a73bdcd37186a23192ae5553d7d6b6cfa6d7a8e3a9bcbeb",
+    "bytes": 460584,
+    "mtime": "2026-09-29T22:16:34Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Decision-Making",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Bayesian decision theory",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Frequentist decision theory",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "Concentration Inequalities",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "Gaussian Tail Bounds",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "Other Useful Inequalities",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Frequentist Bandits",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "Explore-Then-Exploit",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "Upper Confidence Bound (UCB)",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "Gaussian Processes",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Posterior Inference",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Reproducing Kernel Hilbert Space",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "Information Capacity",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "Useful Inequalities",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "Discrete Bayesian Optimization",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "GP-UCB: High-Probability Regret Bound",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "title": "GP-TS: Expected Regret Bound",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "Continuous Bayesian Optimization",
+      "page": 24
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "page": 28
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2508.21620v2"
+      }
+    },
+    "note": "Text withheld by licence. The full text ingested earlier (from the bytes identified by source.sha256, held in litlfred/qou-private uploads/2508.21620v2.pdf) was moved to the Recycle Bin on 2026-12-19; nothing was deleted."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv's non-exclusive distribution licence 1.0 (https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html) grants no rights to third parties. The owner asked for a reference-only record on 2026-12-19 and chose to move the held text to the Recycle Bin (fsh-guts/retired/agent-papers-distribution-only-fulltext.md on branch cat/cat-harness/fsh-guts)."
+  }
+}
