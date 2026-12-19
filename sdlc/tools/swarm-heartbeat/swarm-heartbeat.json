@@ -1,0 +1,99 @@
+{
+  "$schema": "tool-definition/v1",
+  "tool": {
+    "id": "swarm-heartbeat",
+    "title": "Heartbeat a swarm work item: record active peer managers, bump updated_at, log",
+    "description": "The 30-minute heartbeat of a swarm manager. Lists the other in-progress work items under the swarm-management milestone pushed within the window (the active peer managers), writes them into the work item's `<!-- peers:begin -->`/`<!-- peers:end -->` region and its `related:` list, sets `updated_at`, and appends a log line. Never deletes anything. The caller then pushes (`bun run cat state:push`): the push, not the edit, is the heartbeat.",
+    "install": {
+      "none": true
+    },
+    "invoke": {
+      "shell": "bun run cat swarm:heartbeat"
+    },
+    "io": {
+      "inputs": [
+        {
+          "name": "work-item",
+          "schema": {
+            "$type": "BeanId"
+          },
+          "description": "The manager's own swarm work item.",
+          "required": true
+        },
+        {
+          "name": "milestone",
+          "schema": {
+            "$type": "BeanId"
+          },
+          "description": "The swarm-management milestone; default the milestone tagged `swarm-management`, else the one titled `Swarm management`.",
+          "required": false,
+          "arg": {
+            "flag": "--milestone"
+          }
+        },
+        {
+          "name": "now",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "RFC 3339 instant to measure ages from; default the current time.",
+          "required": false,
+          "arg": {
+            "flag": "--now"
+          }
+        },
+        {
+          "name": "window-min",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "Minutes after which an unpushed work item is stale; default 30 (owner ruling 2026-12-14).",
+          "required": false,
+          "arg": {
+            "flag": "--window-min"
+          }
+        },
+        {
+          "name": "root",
+          "schema": {
+            "$type": "RepoPath"
+          },
+          "description": "Checkout whose `.beans.yml` names the work-plan store; default the current directory.",
+          "required": false,
+          "arg": {
+            "flag": "--root"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peers",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "The active peer work items found, one per line; the work item is rewritten in place."
+        }
+      ]
+    },
+    "satisfies": [
+      "swarm-work-item",
+      "swarm-monitor",
+      "handover-report"
+    ],
+    "selection": {
+      "when": "At least every 30 minutes while a swarm manager is active, on every swarm-monitor sweep, and whenever the handover changes.",
+      "limits": "Reads peers from the mounted store; refresh the mount first (`bun run cat state:mount`) so a peer's recent push is seen. Does not push.",
+      "cost": "Under a second."
+    },
+    "requires": {
+      "runtime": [
+        "bun",
+        "git"
+      ],
+      "network": false
+    },
+    "subprocesses": [
+      "swarm-work-item-heartbeat"
+    ]
+  }
+}

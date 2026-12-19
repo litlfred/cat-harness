@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_Process_SwarmPeerCheck" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="swarm-manager" name="Swarm manager"/>
+  <bpmn:collaboration id="Collaboration_Process_SwarmPeerCheck">
+    <bpmn:participant id="Participant_Process_SwarmPeerCheck" name="Check for other active swarm managers and coordinate through work items" processRef="Process_SwarmPeerCheck"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SwarmPeerCheck" name="Check for other active swarm managers and coordinate through work items" isExecutable="false">
+    <bpmn:documentation>At open and at every heartbeat the swarm manager reads the swarm-management milestone for other swarm work items (owner ruling 2026-12-14: swarm managers should see if other swarm managers are active and use work items to coordinate). Live peers (pushed within 30 minutes) are cross-linked and any shared resource goes in one coordination work item; stale peers (not pushed within 30 minutes) are flagged for adoption. Skill swarm-work-item; tool swarm-liveness.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_SwarmPeerCheck">
+      <bpmn:lane id="Lane_Manager" name="Swarm manager" partitionElementRef="swarm-manager">
+        <bpmn:documentation>Swarm manager: the swarm manager, or the agent adopting its swarm.</bpmn:documentation>
+        <bpmn:flowNodeRef>Peer_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_Read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_GwActive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_Coordinate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_GwJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_GwStale</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_Flag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_GwJoin2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Peer_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Peer_Start" name="Open or heartbeat">
+      <bpmn:outgoing>PFlow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Peer_Read" name="Read swarm liveness from the state branch">
+      <bpmn:documentation>git fetch --depth=1 origin cat/cat-harness/beans; bun run cat swarm:liveness --ref FETCH_HEAD. Exit 2 is could-not-determine and is reported as such, never as all live.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>PFlow_1</bpmn:incoming>
+      <bpmn:outgoing>PFlow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Peer_GwActive" name="Other live swarm managers?">
+      <bpmn:documentation>Yes when another in-progress work item under the milestone was pushed within 30 minutes.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>PFlow_2</bpmn:incoming>
+      <bpmn:outgoing>PFlow_3</bpmn:outgoing>
+      <bpmn:outgoing>PFlow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Peer_Coordinate" name="Cross-link peers and record shared lanes">
+      <bpmn:documentation>Add each live peer to related and the Peers region (swarm:heartbeat does this); read its lanes; name shared paths, PRs, work items or merge resources and their owner on your own item; put a contested resource or shared decision in one Coordination work item under the milestone that both items link. Never edit a peer&#x27;s item.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>PFlow_3</bpmn:incoming>
+      <bpmn:outgoing>PFlow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Peer_GwJoin" name="Joined">
+      <bpmn:incoming>PFlow_4</bpmn:incoming>
+      <bpmn:incoming>PFlow_5</bpmn:incoming>
+      <bpmn:outgoing>PFlow_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Peer_GwStale" name="Any stale swarm work item?">
+      <bpmn:documentation>Yes when an in-progress work item under the milestone was last pushed more than 30 minutes ago (or has no readable date).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>PFlow_6</bpmn:incoming>
+      <bpmn:outgoing>PFlow_7</bpmn:outgoing>
+      <bpmn:outgoing>PFlow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Peer_Flag" name="Flag the stale manager">
+      <bpmn:documentation>Name the stale work item, its age and its manager in your status report and on your own item; offer adoption (Process_SwarmWorkItemAdopt) to the owner, or adopt it when it is your own swarm or the owner named you heir.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="stalled-agent-triage"/></bpmn:extensionElements>
+      <bpmn:incoming>PFlow_7</bpmn:incoming>
+      <bpmn:outgoing>PFlow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Peer_GwJoin2" name="Joined">
+      <bpmn:incoming>PFlow_8</bpmn:incoming>
+      <bpmn:incoming>PFlow_9</bpmn:incoming>
+      <bpmn:outgoing>PFlow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Peer_End" name="Peers checked">
+      <bpmn:incoming>PFlow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="PFlow_1" sourceRef="Peer_Start" targetRef="Peer_Read"/>
+    <bpmn:sequenceFlow id="PFlow_2" sourceRef="Peer_Read" targetRef="Peer_GwActive"/>
+    <bpmn:sequenceFlow id="PFlow_3" name="Yes" sourceRef="Peer_GwActive" targetRef="Peer_Coordinate"/>
+    <bpmn:sequenceFlow id="PFlow_4" name="No" sourceRef="Peer_GwActive" targetRef="Peer_GwJoin"/>
+    <bpmn:sequenceFlow id="PFlow_5" sourceRef="Peer_Coordinate" targetRef="Peer_GwJoin"/>
+    <bpmn:sequenceFlow id="PFlow_6" sourceRef="Peer_GwJoin" targetRef="Peer_GwStale"/>
+    <bpmn:sequenceFlow id="PFlow_7" name="Yes" sourceRef="Peer_GwStale" targetRef="Peer_Flag"/>
+    <bpmn:sequenceFlow id="PFlow_8" name="No" sourceRef="Peer_GwStale" targetRef="Peer_GwJoin2"/>
+    <bpmn:sequenceFlow id="PFlow_9" sourceRef="Peer_Flag" targetRef="Peer_GwJoin2"/>
+    <bpmn:sequenceFlow id="PFlow_10" sourceRef="Peer_GwJoin2" targetRef="Peer_End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_SwarmPeerCheck">
+    <bpmndi:BPMNPlane id="Plane_Process_SwarmPeerCheck" bpmnElement="Collaboration_Process_SwarmPeerCheck">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_SwarmPeerCheck" bpmnElement="Participant_Process_SwarmPeerCheck" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1540" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1510" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_Start" bpmnElement="Peer_Start">
+        <dc:Bounds x="192" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="150" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_Read" bpmnElement="Peer_Read">
+        <dc:Bounds x="300" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_GwActive" bpmnElement="Peer_GwActive" isMarkerVisible="true">
+        <dc:Bounds x="485" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="450" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_Coordinate" bpmnElement="Peer_Coordinate">
+        <dc:Bounds x="600" y="280" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_GwJoin" bpmnElement="Peer_GwJoin" isMarkerVisible="true">
+        <dc:Bounds x="785" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_GwStale" bpmnElement="Peer_GwStale" isMarkerVisible="true">
+        <dc:Bounds x="935" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="900" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_Flag" bpmnElement="Peer_Flag">
+        <dc:Bounds x="1050" y="280" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_GwJoin2" bpmnElement="Peer_GwJoin2" isMarkerVisible="true">
+        <dc:Bounds x="1235" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Peer_End" bpmnElement="Peer_End">
+        <dc:Bounds x="1392" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1350" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_PFlow_1" bpmnElement="PFlow_1">
+        <di:waypoint x="228" y="170"/>
+        <di:waypoint x="300" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_2" bpmnElement="PFlow_2">
+        <di:waypoint x="420" y="170"/>
+        <di:waypoint x="485" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_3" bpmnElement="PFlow_3">
+        <di:waypoint x="510" y="195"/>
+        <di:waypoint x="510" y="320"/>
+        <di:waypoint x="600" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_4" bpmnElement="PFlow_4">
+        <di:waypoint x="535" y="170"/>
+        <di:waypoint x="785" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_5" bpmnElement="PFlow_5">
+        <di:waypoint x="660" y="280"/>
+        <di:waypoint x="660" y="170"/>
+        <di:waypoint x="785" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_6" bpmnElement="PFlow_6">
+        <di:waypoint x="835" y="170"/>
+        <di:waypoint x="935" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_7" bpmnElement="PFlow_7">
+        <di:waypoint x="960" y="195"/>
+        <di:waypoint x="960" y="320"/>
+        <di:waypoint x="1050" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_8" bpmnElement="PFlow_8">
+        <di:waypoint x="985" y="170"/>
+        <di:waypoint x="1235" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_9" bpmnElement="PFlow_9">
+        <di:waypoint x="1110" y="280"/>
+        <di:waypoint x="1110" y="170"/>
+        <di:waypoint x="1235" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PFlow_10" bpmnElement="PFlow_10">
+        <di:waypoint x="1285" y="170"/>
+        <di:waypoint x="1392" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

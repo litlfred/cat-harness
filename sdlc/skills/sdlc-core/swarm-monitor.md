@@ -16,6 +16,7 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, Schedule
 satisfies:
   - "req:agent-workflow#bidirectional-relay-continuity"
   - "req:agent-workflow#shared-sibling-caches"
+  - "req:agent-workflow#swarm-session-cap-waiting-list"
 input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
@@ -58,6 +59,8 @@ Many distinct swarms can run across a repository over time for different goals �
 Every long-running Swarm Coordinator or Merge Steward will eventually hit context-window limits, token quota caps, container eviction, or session stalls. Holding the swarm's goals, queue order, worktree map, or owner rulings only inside an ephemeral chat transcript guarantees lost context, orphaned branches, or duplicate worker dispatches when the coordinator stalls.
 
 ### Mandatory parent Swarm Work Item (`Task_InitOrClaimSwarmEpic`)
+
+> **Swarm management milestone (owner, 2026-12-14).** Every swarm also has a work item under the single "Swarm management" milestone, which is the swarm manager's handover document. It is opened by `Task_InitOrClaimSwarmEpic` (now a call to `Process_SwarmWorkItemOpen`), pushed to the beans branch at least every 30 minutes by `Task_RefreshSwarmHandover` (a call to `Process_SwarmWorkItemHeartbeat`), and read for staleness by `bun run cat swarm:liveness`. A manager that finds other live managers coordinates with them through work items under the same milestone. See [`swarm-work-item`](swarm-work-item.md) and `req:agent-workflow#swarm-work-item-heartbeat`.
 
 Starting any swarm — or taking over cold after an active coordinator or merge steward has been silent past the liveness window (`> 20–30 min`, per [`merge-manager-watcher`](merge-manager-watcher.md) §"Liveness and stalls" and [`stalled-agent-triage`](stalled-agent-triage.md)) — MUST first bind to a parent **Swarm Work Item** (`--type epic` or `--type milestone` in `beans`, parameterized by `--epic-id <bean-id>` or `--swarm-title "<Title>"`):
 
@@ -246,6 +249,17 @@ Never invent a parallel or ad-hoc merge procedure inside a swarm. Every pull req
 - **Slot refill (`Mon_Refill`):** Whenever a worker completes (or parks on a documented blocker), exit criteria `EC-1..EC-k` are not yet all met, and host CPU/memory/swap/disk headroom is healthy, claim the highest-priority unblocked item from the Swarm Work Item's `queued` list, verify no sibling branch or open PR already holds it, dispatch a fresh isolated-worktree worker with [`dispatch-agent`](dispatch-agent.md) §1 + §1b, refresh the handover runbook, and re-arm the fallback timer.
 
 ---
+
+### Idle sweep and session-cap waiting list (`STRICT`, owner 2026-12-19)
+
+This mirrors the qou rule in `skills/local/swarm-sibling-launch.md` §5 ([litlfred/qou#15961](https://github.com/litlfred/qou/pull/15961)), stated here for any swarm. The owner's words: *"Are all siblings active. Check every 20 minutes. They should take on follow-on work. If none, they should work appropriate backlog work items"*; *"keep idle siblings queue filled with workitme backlog"*; *"Lots of siblings waiting thread slot.  Keep track who is waiting and make sure they get restart as slots free up.  Update swarm manage skills"* (`req:agent-workflow#swarm-session-cap-waiting-list`).
+
+1. **Sweep every 20 minutes and re-arm the timer each time.** A thread is **idle** when it is unresolved, its last activity is more than 20 minutes old, and it is not waiting only on a decision card. A thread blocked on a card is left alone, because the card is the owner's to answer.
+2. **Give each idle thread its follow-on work first.** That work comes from what landed on main and from review of its own PR. If there is none, give it a backlog work item that fits the thread's subject, highest priority first, and name a backup. Never give the same item to two threads. Record each assignment so the next sweep can check it.
+3. **Keep a slot waitlist.** When the account reaches its concurrent-session cap, a thread that was sent work may not start. It shows no activity after the nudge, or it reports in one line that it was refused a slot. Record every such thread in the waitlist, with the thread link, what it was sent and when, and its last activity. The waitlist is a `## Waiting` section of the [swarm work item](swarm-work-item.md), or the project's handoff file (qou: `/mnt/project-files/handoff/slot-waitlist-<date>.md`). On each sweep, and whenever a thread finishes, re-ping the waitlisted threads first, oldest first, as slots free. Remove a thread from the waitlist only once it shows activity again. Resolve finished threads so their slots free. While anyone is waiting, give follow-on work to existing threads before starting a new one.
+4. **Budget cross-thread messages.** Each thread may send about 60 messages an hour, and the messaging tool reports when the hour resets. Combine follow-on work, backup item and merge-check reminder into one message. If the budget runs out, keep the waitlist and spend the first messages after the reset on waitlisted and cap-stalled threads.
+5. **Every nudge names the merge checks** that the thread runs on its own head before handing a PR to the merge steward. qou lists them in `swarm-sibling-launch` §5.
+6. **Report only what changed.** Tell the coordinator which threads were nudged or restarted, and with what. A sweep that changed nothing gets one line or no report.
 
 ## 6. Reference portable CLI (`swarm-epic-sync`)
 

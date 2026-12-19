@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_Process_SwarmWorkItemOpen" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="swarm-manager" name="Swarm manager"/>
+  <bpmn:collaboration id="Collaboration_Process_SwarmWorkItemOpen">
+    <bpmn:participant id="Participant_Process_SwarmWorkItemOpen" name="Open or resume the swarm work item" processRef="Process_SwarmWorkItemOpen"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SwarmWorkItemOpen" name="Open or resume the swarm work item" isExecutable="false">
+    <bpmn:documentation>Open, or resume, the one handover work item a swarm keeps under the single swarm-management milestone (owner ruling 2026-12-14). Find the milestone by tag or exact title and create it only when none exists; find this swarm&#x27;s work item by exact title and create it only when none exists; fill the handover template; check for other active swarm managers; push. Called from Process_SwarmDispatchAndMonitor at swarm start or cold takeover. Skill swarm-work-item; tool swarm-work-item-open.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_SwarmWorkItemOpen">
+      <bpmn:lane id="Lane_Manager" name="Swarm manager" partitionElementRef="swarm-manager">
+        <bpmn:documentation>Swarm manager: the swarm manager, or the agent adopting its swarm.</bpmn:documentation>
+        <bpmn:flowNodeRef>Open_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_FindMilestone</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_GwExists</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_Resume</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_GwJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_Peers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_Push</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Open_Start" name="Swarm starts or is taken over">
+      <bpmn:documentation>A swarm is approved (swarm-management) or a manager takes over a swarm whose work item is missing or stale.</bpmn:documentation>
+      <bpmn:outgoing>OFlow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Open_FindMilestone" name="Find or create the swarm-management milestone">
+      <bpmn:documentation>Look up the milestone tagged swarm-management, else titled Swarm management, in the mounted work plan (bun run cat swarm:open does this). Create it only when neither exists; two milestones split the liveness check.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_1</bpmn:incoming>
+      <bpmn:outgoing>OFlow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Open_GwExists" name="Work item for this swarm exists?">
+      <bpmn:documentation>Yes when an in-progress task under the milestone carries this swarm&#x27;s exact title (re-running swarm:open finds it). No otherwise.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_2</bpmn:incoming>
+      <bpmn:outgoing>OFlow_3</bpmn:outgoing>
+      <bpmn:outgoing>OFlow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Open_Create" name="Create the work item from the handover template">
+      <bpmn:documentation>bun run cat swarm:open --title &lt;goal&gt; --manager &lt;thread&gt;: an in-progress task under the milestone with goal, manager, cadence, exit criteria, lanes and sections, open questions, Peers region and keeper log. Name any existing swarm epic in related.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_4</bpmn:incoming>
+      <bpmn:outgoing>OFlow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Open_Resume" name="Read the work item and record the manager">
+      <bpmn:documentation>Read the handover first (handover-report). On a takeover, the adoption subprocess has already recorded who took over and why.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="handover-report"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_3</bpmn:incoming>
+      <bpmn:outgoing>OFlow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Open_GwJoin" name="Joined">
+      <bpmn:documentation>Both paths continue with the same work item.</bpmn:documentation>
+      <bpmn:incoming>OFlow_5</bpmn:incoming>
+      <bpmn:incoming>OFlow_6</bpmn:incoming>
+      <bpmn:outgoing>OFlow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Open_Peers" name="Check for other active swarm managers" calledElement="Process_SwarmPeerCheck">
+      <bpmn:documentation>Run the peer check before the first push, so lanes are agreed before work is dispatched.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_7</bpmn:incoming>
+      <bpmn:outgoing>OFlow_8</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Open_Push" name="Push the work item to the state branch">
+      <bpmn:documentation>bun run cat state:push. The push starts the 30-minute clock; a work item that is only written locally is invisible to everyone else.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>OFlow_8</bpmn:incoming>
+      <bpmn:outgoing>OFlow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Open_End" name="Swarm work item live">
+      <bpmn:incoming>OFlow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="OFlow_1" sourceRef="Open_Start" targetRef="Open_FindMilestone"/>
+    <bpmn:sequenceFlow id="OFlow_2" sourceRef="Open_FindMilestone" targetRef="Open_GwExists"/>
+    <bpmn:sequenceFlow id="OFlow_3" name="Yes" sourceRef="Open_GwExists" targetRef="Open_Resume"/>
+    <bpmn:sequenceFlow id="OFlow_4" name="No" sourceRef="Open_GwExists" targetRef="Open_Create"/>
+    <bpmn:sequenceFlow id="OFlow_5" sourceRef="Open_Resume" targetRef="Open_GwJoin"/>
+    <bpmn:sequenceFlow id="OFlow_6" sourceRef="Open_Create" targetRef="Open_GwJoin"/>
+    <bpmn:sequenceFlow id="OFlow_7" sourceRef="Open_GwJoin" targetRef="Open_Peers"/>
+    <bpmn:sequenceFlow id="OFlow_8" sourceRef="Open_Peers" targetRef="Open_Push"/>
+    <bpmn:sequenceFlow id="OFlow_9" sourceRef="Open_Push" targetRef="Open_End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_SwarmWorkItemOpen">
+    <bpmndi:BPMNPlane id="Plane_Process_SwarmWorkItemOpen" bpmnElement="Collaboration_Process_SwarmWorkItemOpen">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_SwarmWorkItemOpen" bpmnElement="Participant_Process_SwarmWorkItemOpen" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1390" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1360" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_Start" bpmnElement="Open_Start">
+        <dc:Bounds x="192" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="150" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_FindMilestone" bpmnElement="Open_FindMilestone">
+        <dc:Bounds x="300" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_GwExists" bpmnElement="Open_GwExists" isMarkerVisible="true">
+        <dc:Bounds x="485" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="450" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_Create" bpmnElement="Open_Create">
+        <dc:Bounds x="600" y="280" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_Resume" bpmnElement="Open_Resume">
+        <dc:Bounds x="600" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_GwJoin" bpmnElement="Open_GwJoin" isMarkerVisible="true">
+        <dc:Bounds x="785" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_Peers" bpmnElement="Open_Peers">
+        <dc:Bounds x="900" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_Push" bpmnElement="Open_Push">
+        <dc:Bounds x="1050" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open_End" bpmnElement="Open_End">
+        <dc:Bounds x="1242" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_OFlow_1" bpmnElement="OFlow_1">
+        <di:waypoint x="228" y="170"/>
+        <di:waypoint x="300" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_2" bpmnElement="OFlow_2">
+        <di:waypoint x="420" y="170"/>
+        <di:waypoint x="485" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_3" bpmnElement="OFlow_3">
+        <di:waypoint x="535" y="170"/>
+        <di:waypoint x="600" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_4" bpmnElement="OFlow_4">
+        <di:waypoint x="510" y="195"/>
+        <di:waypoint x="510" y="320"/>
+        <di:waypoint x="600" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_5" bpmnElement="OFlow_5">
+        <di:waypoint x="720" y="170"/>
+        <di:waypoint x="785" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_6" bpmnElement="OFlow_6">
+        <di:waypoint x="660" y="280"/>
+        <di:waypoint x="660" y="170"/>
+        <di:waypoint x="785" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_7" bpmnElement="OFlow_7">
+        <di:waypoint x="835" y="170"/>
+        <di:waypoint x="900" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_8" bpmnElement="OFlow_8">
+        <di:waypoint x="1020" y="170"/>
+        <di:waypoint x="1050" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_OFlow_9" bpmnElement="OFlow_9">
+        <di:waypoint x="1170" y="170"/>
+        <di:waypoint x="1242" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
