@@ -1,0 +1,230 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "CodeAgent : Autonomous Communicative Agents for Code Review",
+    "version": "5",
+    "document_number": "arXiv:2402.02172v5",
+    "date": "2024-09-24",
+    "publisher": "arXiv (cs.SE)"
+  },
+  "source": {
+    "file": "arxiv-2402.02172v5.pdf",
+    "sha256": "aedb2b60076ad9516c3238fd81816b0489c5eda06880b5f8368398f5fdf452c5",
+    "bytes": 11796138,
+    "mtime": "2026-10-06T19:42:06Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "CodeAgent",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Tasks",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Pipeline",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "Role Card Definition",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "Self-Improving CoT with QA Checker",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "Experimental Setup",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "Datasets",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "Metrics",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "State-of-the-Art Tools and Models",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "Experimental Result Analysis",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "Vulnerability Analysis",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "Consistency and Format Detection",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "Code Revision",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Related Work",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Conclusion",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Details of QA-Checker Algorithm",
+      "page": 13
+    },
+    {
+      "level": 1,
+      "title": "Complete Related Work",
+      "page": 14
+    },
+    {
+      "level": 1,
+      "title": "Experimental Details",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Role Definition",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Execute Time Across Languages",
+      "page": 16
+    },
+    {
+      "level": 1,
+      "title": "Comparative Analysis of QA-Checker AI System and Recursive Self-Improvement Systems",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "Comparison Table",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "Differences and Implications",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "Importance of QA-Checker in Role Conversations",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "Conclusion",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "Capabilities Analysis between CodeAgent and Other Methods",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "Dataset",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "Key Factors Leading to Vulnerabilities",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "Data Leakage Statement",
+      "page": 19
+    },
+    {
+      "level": 1,
+      "title": "Algorithmic Description of CodeAgent Pipeline with QA-Checker",
+      "page": 19
+    },
+    {
+      "level": 1,
+      "title": "Detailed Performance of CodeAgent in Various Languages on VA task",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "More detailed experimental results on CA and FA tasks",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "Case Study",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "title": "Performance on 9 languages",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "title": "Difference of CodeAgent-3.5 and CodeAgent-4.0",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "Ablation study",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "Cost statement",
+      "page": 24
+    },
+    {
+      "level": 1,
+      "title": "Tool",
+      "page": 35
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2402.02172v5"
+      }
+    },
+    "note": "Text withheld by licence. The full text ingested earlier (from the bytes identified by source.sha256, held in litlfred/qou-private uploads/2402.02172v5.pdf) was moved to the Recycle Bin on 2026-12-19; nothing was deleted."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv's non-exclusive distribution licence 1.0 (https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html) grants no rights to third parties. The owner asked for a reference-only record on 2026-12-19 and chose to move the held text to the Recycle Bin (fsh-guts/retired/agent-papers-distribution-only-fulltext.md on branch cat/cat-harness/fsh-guts)."
+  }
+}
