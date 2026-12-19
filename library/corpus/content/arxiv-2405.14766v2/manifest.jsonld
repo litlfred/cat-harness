@@ -47,6 +47,12 @@
   ],
   "provenance": "ingested",
   "inSubgraph": "https://litlfred.github.io/folio-assistant/cat-harness/directory/library",
+  "license": "CC-BY-4.0",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "CC-BY-4.0",
+    "basis": "The licence arXiv states for arXiv:2405.14766v2 on its abstract page https://arxiv.org/abs/2405.14766v2: a link to http://creativecommons.org/licenses/by/4.0/ (read 2026-12-19). Licence text: https://creativecommons.org/licenses/by/4.0/legalcode. Terms: share and adapt for any purpose, with attribution to the authors and a link to the licence, indicating changes."
+  },
   "meta": {
     "doc_id": "arxiv-2405.14766v2",
     "title_source": "corroborated",
