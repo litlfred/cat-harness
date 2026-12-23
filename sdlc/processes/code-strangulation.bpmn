@@ -21,6 +21,7 @@
     </bpmn:extensionElements>
     <bpmn:laneSet id="LaneSet_CodeStrangulation">
       <bpmn:lane id="L_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:documentation>Names the line and its ratchet, ranks the shards, moves one shard per pull request, runs the ratchet diff on each head, and re-ranks what is left until the baseline is empty. It asks the owner whenever the shape or the order is the owner's call.</bpmn:documentation>
         <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Line</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Detangle</bpmn:flowNodeRef>
@@ -33,9 +34,11 @@
         <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Owner" name="User" partitionElementRef="user">
+        <bpmn:documentation>The owner, who settles the shape of the strangler or the order of its shards when the agent puts that question on a card.</bpmn:documentation>
         <bpmn:flowNodeRef>C_Ask</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Steward" name="Merge steward" partitionElementRef="merge-steward">
+        <bpmn:documentation>Holds the merge queue to the ratchet: a pull request that adds a new crossing or grows the baseline is refused, and one that does not is merged.</bpmn:documentation>
         <bpmn:flowNodeRef>X_Cross</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>C_Merge</bpmn:flowNodeRef>
       </bpmn:lane>

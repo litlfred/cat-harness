@@ -19,7 +19,7 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 
 **The hierarchy.** `Process_CodeStrangulation` (this skill, any repository)
 → a domain strangler process, for Lean `Process_LeanStrangler`
-(`folio-assistant-sci`, skill `lean-strangler`) → one sub-process per
+(in the Lean domain's layer, skill `lean-strangler`) → one sub-process per
 strangler. A repository's **milestones and epics are instances**: each names the
 strangler it runs, its ratchet, its bean and its PRs, in a registry the
 repository keeps (for qou, `docs/coordination/strangler-instances.json`).
