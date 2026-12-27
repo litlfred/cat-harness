@@ -44,7 +44,7 @@
     </bpmn:startEvent>
 
     <bpmn:task id="Mon_Sweep" name="Sweep progress, queues and swap">
-      <bpmn:documentation>Run the targeted JSONL progress extractor, query live forge PR/issue counts and synced beans states against origin/main, and inspect CPU load, root disk free space (df -h /), and total plus compressed/swap memory (top -l 1 -o mem -stats pid,command,mem,cmprs on macOS or VmRSS + VmSwap on Linux, never ps -o rss alone).</bpmn:documentation>
+      <bpmn:documentation>Run the targeted JSONL progress extractor, query live forge PR/issue counts and synced beans states against origin/main, and inspect CPU load, root disk free space (df -h /), and total plus compressed/swap memory (top -l 1 -o mem -stats pid,command,mem,cmprs on macOS or VmRSS + VmSwap on Linux, never ps -o rss alone). Also read the paired merge manager's latest PR digest and queue each rebase, re-test, reuse or stop-duplicate for the child it names. On a drain or backlog swarm, read each child's last activity (last commit, PR push or message) about every 15 minutes (owner, 2026-12-27).</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-monitor"/></bpmn:extensionElements>
       <bpmn:incoming>SFlow_1</bpmn:incoming>
       <bpmn:outgoing>SFlow_2</bpmn:outgoing>

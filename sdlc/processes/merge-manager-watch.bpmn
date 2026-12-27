@@ -23,6 +23,10 @@
         <bpmn:flowNodeRef>Gw_Needed</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Lapse</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_Lapsed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PausedWatch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Stale</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Takeover</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Paused</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gw_Route</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Relieve</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Call_Meta</bpmn:flowNodeRef>
@@ -62,17 +66,19 @@
       <bpmn:timerEventDefinition id="Timer_Wake"/>
     </bpmn:startEvent>
     <bpmn:task id="Task_Read" name="Read the queue, acknowledge requests">
-      <bpmn:documentation>Read live, never from a stored copy: the open PRs (draft, head, mergeable, owed checks, open owner decisions), the queued and running runs with the age of the oldest, the latest main push run, each PR owner's last push or comment, and every harness repository's open main-red issue with its newest failed runs on main and gh-pages, whether or not the lane holds a PR there (gh api repos/&lt;owner&gt;/&lt;repo&gt;/actions/runs?branch=&lt;default&gt;&amp;event=push: the latest completed push run per workflow, conclusion failure). One sweep runs merge:watch over every repository it holds, in dependency order (lowest first); merge:watch leaves out PRs labelled content. Liveness duty: acknowledge each new merge request within holding.heartbeatMinutes, and post a heartbeat with each sweep, so siblings can tell a live merge manager from a stalled one. A repin+merge: request is re-pinned by the merge manager itself, as its own re-pin PR in a re-pin train, before the requested PR lands; only the merge manager merges or re-pins, and a scheduled routine never merges (owner rulings, 2026-11-13).</bpmn:documentation>
+      <bpmn:documentation>Read live, never from a stored copy: the open PRs (draft, head, mergeable, owed checks, open owner decisions), the queued and running runs with the age of the oldest, the latest main push run, each PR owner's last push or comment, and every harness repository's open main-red issue with its newest failed runs on main and gh-pages, whether or not the lane holds a PR there (gh api repos/&lt;owner&gt;/&lt;repo&gt;/actions/runs?branch=&lt;default&gt;&amp;event=push: the latest completed push run per workflow, conclusion failure). One sweep runs merge:watch over every repository it holds, in dependency order (lowest first); merge:watch leaves out PRs labelled content. Liveness duty: acknowledge each new merge request within holding.heartbeatMinutes, and post a heartbeat with each sweep, so siblings can tell a live merge manager from a stalled one. A repin+merge: request is re-pinned by the merge manager itself, as its own re-pin PR in a re-pin train, before the requested PR lands; only the merge manager merges or re-pins, and a scheduled routine never merges (owner rulings, 2026-11-13). Every merge manager, active or paused, also turns each PR transition it sees (ready, draft, merged, closed) into a PR digest line for its paired swarm manager, naming the swarm children the PR touches (owner, 2026-12-27). The active one also starts local QA and a diff-only preview for each PR newly marked ready, and refreshes the PR board with --session on each PR event and in full on each sweep (merge-manager-watcher §A PR marked ready, §Keep the PR board current).</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
       <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_34</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="Gw_Needed" name="Still holding the lane?">
-      <bpmn:documentation>Yes while this session holds the lane. The lane does not lapse (owner ruling, 2026-11-13): a quiet queue still goes through the merge manager, and laneNeeded only says when the queue is contended. No when it hands over to a named session.</bpmn:documentation>
+    <bpmn:exclusiveGateway id="Gw_Needed" name="Active, paused, or handing over?">
+      <bpmn:documentation>Active while this session holds the lane and its claim is the one on the PR board. The lane does not lapse (owner ruling, 2026-11-13): a quiet queue still goes through the merge manager, and laneNeeded only says when the queue is contended. Paused: a merge manager paired with a swarm manager while another holds the lane; it monitors and never merges (owner, 2026-12-27). Handing over: it hands the lane to a named session.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_19</bpmn:outgoing>
       <bpmn:outgoing>Flow_20</bpmn:outgoing>
+      <bpmn:outgoing>Flow_30</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:task id="Task_Lapse" name="Announce the hand-over">
       <bpmn:documentation>Tell every sibling and the owner, and update the durable note with the session that holds the lane now. Nobody merges between holders.</bpmn:documentation>
@@ -82,6 +88,28 @@
     </bpmn:task>
     <bpmn:endEvent id="End_Lapsed" name="Lane released">
       <bpmn:incoming>Flow_21</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_PausedWatch" name="Send the PR digest, read the board claim">
+      <bpmn:documentation>A paused merge manager does not merge, re-pin, label, raise batch cards, dispatch publishes or refresh the board. It forwards merge requests to the active one, sends its swarm manager the PR digest, runs local QA for its own swarm's ready PRs, and reads the active claim on the PR board (mergeManager: session, activeSince, lastRefresh; owner, 2026-12-27).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gw_Stale" name="Claim stale, and first in order?">
+      <bpmn:documentation>Yes when the claim's lastRefresh is more than 60 minutes old and the claimed session is inactive or has not acknowledged within 10 minutes, and this session is first among the live paused managers in election order (P0 owner, else earliest-created). Otherwise no (owner, 2026-12-27: "if calimed actived is inactive, then they can take over").</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_32</bpmn:outgoing>
+      <bpmn:outgoing>Flow_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Takeover" name="Re-read the claim, claim with --session, announce">
+      <bpmn:documentation>Fetch the gh-pages tip and read the claim again; stop if it changed. Refresh the board with this session's --session as a fast-forward on that tip; a refused push means a newer claim wins and this session stays paused. Then announce "merge manager: &lt;id&gt; (took over from &lt;old id&gt;)" to every swarm manager, the old holder and the owner, and pick up the queue from the swarm's handover runbook. A returning old holder stays paused.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Paused" name="Paused wake handled">
+      <bpmn:incoming>Flow_33</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:exclusiveGateway id="Gw_Route" name="What does the queue need?">
       <bpmn:documentation>Saturated: queued runs are 60+ minutes old and nothing has landed, or the owner says the runners are full. Stalled: a PR owner has been silent for 2+ hours. Ready: a merge request is in, with green owed CI. Main red: the main-red issue is open, or the latest completed push run of a workflow on a harness repository's main (or a gh-pages deploy) failed. Otherwise nothing.</bpmn:documentation>
@@ -201,9 +229,14 @@
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_Wake" targetRef="Task_Read"/>
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Read" targetRef="Gw_Needed"/>
-    <bpmn:sequenceFlow id="Flow_19" name="Yes" sourceRef="Gw_Needed" targetRef="Gw_Route"/>
-    <bpmn:sequenceFlow id="Flow_20" name="No" sourceRef="Gw_Needed" targetRef="Task_Lapse"/>
+    <bpmn:sequenceFlow id="Flow_19" name="Active" sourceRef="Gw_Needed" targetRef="Gw_Route"/>
+    <bpmn:sequenceFlow id="Flow_20" name="Handing over" sourceRef="Gw_Needed" targetRef="Task_Lapse"/>
     <bpmn:sequenceFlow id="Flow_21" sourceRef="Task_Lapse" targetRef="End_Lapsed"/>
+    <bpmn:sequenceFlow id="Flow_30" name="Paused" sourceRef="Gw_Needed" targetRef="Task_PausedWatch"/>
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Task_PausedWatch" targetRef="Gw_Stale"/>
+    <bpmn:sequenceFlow id="Flow_32" name="Yes" sourceRef="Gw_Stale" targetRef="Task_Takeover"/>
+    <bpmn:sequenceFlow id="Flow_33" name="No" sourceRef="Gw_Stale" targetRef="End_Paused"/>
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Task_Takeover" targetRef="Task_Read"/>
     <bpmn:sequenceFlow id="Flow_3" name="Saturated" sourceRef="Gw_Route" targetRef="Task_Relieve"/>
     <bpmn:sequenceFlow id="Flow_4" name="Ready" sourceRef="Gw_Route" targetRef="Gw_Green"/>
     <bpmn:sequenceFlow id="Flow_5" name="Stalled" sourceRef="Gw_Route" targetRef="Call_Stalled"/>
@@ -232,13 +265,13 @@
   <bpmndi:BPMNDiagram id="Diagram_Process_MergeManagerWatch">
     <bpmndi:BPMNPlane id="Plane_Process_MergeManagerWatch" bpmnElement="Collaboration_Process_MergeManagerWatch">
       <bpmndi:BPMNShape id="Shape_Participant_Process_MergeManagerWatch" bpmnElement="Participant_Process_MergeManagerWatch" isHorizontal="true">
-        <dc:Bounds x="30" y="60" width="1270" height="860"/>
+        <dc:Bounds x="30" y="60" width="1270" height="900"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Steward" bpmnElement="Lane_Steward" isHorizontal="true">
-        <dc:Bounds x="60" y="60" width="1240" height="700"/>
+        <dc:Bounds x="60" y="60" width="1240" height="740"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Lane_Owner" bpmnElement="Lane_Owner" isHorizontal="true">
-        <dc:Bounds x="60" y="760" width="1240" height="160"/>
+        <dc:Bounds x="60" y="800" width="1240" height="160"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Start_Wake" bpmnElement="Start_Wake">
         <dc:Bounds x="132" y="412" width="36" height="36"/>
@@ -299,7 +332,7 @@
         <dc:Bounds x="765" y="520" width="120" height="120"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Owner_Approve" bpmnElement="Owner_Approve">
-        <dc:Bounds x="765" y="780" width="120" height="120"/>
+        <dc:Bounds x="765" y="820" width="120" height="120"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_Gw_Train" bpmnElement="Gw_Train" isMarkerVisible="true">
         <dc:Bounds x="960" y="405" width="50" height="50"/>
@@ -337,6 +370,51 @@
         <dc:Bounds x="202" y="122" width="36" height="36"/>
         <bpmndi:BPMNLabel><dc:Bounds x="110" y="85" width="80" height="36"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_PausedWatch" bpmnElement="Task_PausedWatch">
+        <dc:Bounds x="250" y="520" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Stale" bpmnElement="Gw_Stale" isMarkerVisible="true">
+        <dc:Bounds x="145" y="690" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="120" y="648" width="100" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Takeover" bpmnElement="Task_Takeover">
+        <dc:Bounds x="110" y="520" width="120" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Paused" bpmnElement="End_Paused">
+        <dc:Bounds x="250" y="742" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="228" y="780" width="80" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_30" bpmnElement="Flow_30">
+        <di:waypoint x="445" y="455"/>
+        <di:waypoint x="445" y="494"/>
+        <di:waypoint x="310" y="494"/>
+        <di:waypoint x="310" y="520"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="330" y="494" width="40" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_31" bpmnElement="Flow_31">
+        <di:waypoint x="310" y="640"/>
+        <di:waypoint x="310" y="715"/>
+        <di:waypoint x="195" y="715"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_32" bpmnElement="Flow_32">
+        <di:waypoint x="145" y="715"/>
+        <di:waypoint x="100" y="715"/>
+        <di:waypoint x="100" y="580"/>
+        <di:waypoint x="110" y="580"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="104" y="690" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_33" bpmnElement="Flow_33">
+        <di:waypoint x="170" y="740"/>
+        <di:waypoint x="170" y="760"/>
+        <di:waypoint x="250" y="760"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="176" y="744" width="20" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_34" bpmnElement="Flow_34">
+        <di:waypoint x="170" y="520"/>
+        <di:waypoint x="170" y="510"/>
+        <di:waypoint x="280" y="510"/>
+        <di:waypoint x="280" y="490"/>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
         <di:waypoint x="168" y="430"/>
         <di:waypoint x="250" y="430"/>
@@ -353,7 +431,7 @@
       <bpmndi:BPMNEdge id="Edge_Flow_20" bpmnElement="Flow_20">
         <di:waypoint x="445" y="455"/>
         <di:waypoint x="445" y="520"/>
-        <bpmndi:BPMNLabel><dc:Bounds x="450" y="470" width="30" height="20"/></bpmndi:BPMNLabel>
+        <bpmndi:BPMNLabel><dc:Bounds x="452" y="466" width="76" height="14"/></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_21" bpmnElement="Flow_21">
         <di:waypoint x="445" y="640"/>
@@ -415,11 +493,11 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_15" bpmnElement="Flow_15">
         <di:waypoint x="825" y="640"/>
-        <di:waypoint x="825" y="780"/>
+        <di:waypoint x="825" y="820"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_22" bpmnElement="Flow_22">
-        <di:waypoint x="885" y="840"/>
-        <di:waypoint x="985" y="840"/>
+        <di:waypoint x="885" y="880"/>
+        <di:waypoint x="985" y="880"/>
         <di:waypoint x="985" y="455"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_Flow_16" bpmnElement="Flow_16">

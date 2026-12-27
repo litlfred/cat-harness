@@ -18,14 +18,15 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Skill: `merge-manager-watcher`.
 - What: Read live, never from a stored copy: the open PRs (draft, head, mergeable, owed checks, open owner decisions), the queued and running runs with the age of the oldest, the latest main push run, each PR owner's last push or comment, and every harness repository's open main-red issue with its newest fa
 - Record it: `workflow_complete` with `node: "Task_Read"`.
-- next: → `Gw_Needed` (Still holding the lane?)
+- next: → `Gw_Needed` (Active, paused, or handing over?)
 
-### Decide — Still holding the lane? (`Gw_Needed`)
+### Decide — Active, paused, or handing over? (`Gw_Needed`)
 
-- Yes while this session holds the lane.
+- Active while this session holds the lane and its claim is the one on the PR board.
 - Call `workflow_complete` with `node: "Gw_Needed"` and `outcome` set to the label that holds:
-  - «Yes» → `Gw_Route` (What does the queue need?)
-  - «No» → `Task_Lapse` (Announce the hand-over)
+  - «Active» → `Gw_Route` (What does the queue need?)
+  - «Handing over» → `Task_Lapse` (Announce the hand-over)
+  - «Paused» → `Task_PausedWatch` (Send the PR digest, read the board claim)
 
 ### Decide — What does the queue need? (`Gw_Route`)
 
@@ -45,7 +46,15 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Record it: `workflow_complete` with `node: "Task_Lapse"`.
 - next: → `End_Lapsed` (Lane released)
 
-### 3. Relieve the runners (`Task_Relieve`)
+### 3. Send the PR digest, read the board claim (`Task_PausedWatch`)
+
+- Who: the `Merge steward` lane (role `merge-steward`).
+- Skill: `merge-manager-watcher`.
+- What: A paused merge manager does not merge, re-pin, label, raise batch cards, dispatch publishes or refresh the board.
+- Record it: `workflow_complete` with `node: "Task_PausedWatch"`.
+- next: → `Gw_Stale` (Claim stale, and first in order?)
+
+### 4. Relieve the runners (`Task_Relieve`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - Skill: `merge-manager-watcher`.
@@ -60,7 +69,7 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
   - «Yes» → `Gw_Approved` (Pre-approved?)
   - «No» → `End_NotGreen` (Not green yet)
 
-### 4. Stalled-agent triage (`Call_Stalled`)
+### 5. Stalled-agent triage (`Call_Stalled`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - What: A PR owner who stalled: tell the owner, then take the stalled PR over.
@@ -82,7 +91,14 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-### 5. Saturation meta-merge (`Call_Meta`)
+### Decide — Claim stale, and first in order? (`Gw_Stale`)
+
+- Yes when the claim's lastRefresh is more than 60 minutes old and the claimed session is inactive or has not acknowledged within 10 minutes, and this session is first among the live paused managers in election order (P0 owner, else earliest-created).
+- Call `workflow_complete` with `node: "Gw_Stale"` and `outcome` set to the label that holds:
+  - «Yes» → `Task_Takeover` (Re-read the claim, claim with --session, announce)
+  - «No» → `End_Paused` (Paused wake handled)
+
+### 6. Saturation meta-merge (`Call_Meta`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - What: Offer the card and land only on the owner's tap.
@@ -115,6 +131,18 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
   - «Infrastructure» → `Task_Rerun` (Re-run the failed job once)
   - «Code or pins» → `Task_DispatchFixer` (Dispatch a fixer)
 
+### 7. Re-read the claim, claim with --session, announce (`Task_Takeover`)
+
+- Who: the `Merge steward` lane (role `merge-steward`).
+- Skill: `merge-manager-watcher`.
+- What: Fetch the gh-pages tip and read the claim again; stop if it changed.
+- Record it: `workflow_complete` with `node: "Task_Takeover"`.
+- next: → `Task_Read` (Read the queue, acknowledge requests)
+
+## Done — Paused wake handled (`End_Paused`)
+
+- The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
+
 ## Done — Wake handled (`End_MetaDone`)
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
@@ -126,7 +154,7 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
   - «Yes» → `Call_Train` (Merge train)
   - «No» → `Task_Direct` (Merge single PR to main)
 
-### 6. Post the request in chat, then the batch card (`Task_Card`)
+### 8. Post the request in chat, then the batch card (`Task_Card`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - Skill: `interaction-modality`.
@@ -134,7 +162,7 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Record it: `workflow_complete` with `node: "Task_Card"`.
 - next: → `Owner_Approve` (Approve the batch card)
 
-### 7. Re-run the failed job once (`Task_Rerun`)
+### 9. Re-run the failed job once (`Task_Rerun`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - Skill: `merge-manager-watcher`.
@@ -142,7 +170,7 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Record it: `workflow_complete` with `node: "Task_Rerun"`.
 - next: → `End_RedHandled` (Fix under way)
 
-### 8. Dispatch a fixer (`Task_DispatchFixer`)
+### 10. Dispatch a fixer (`Task_DispatchFixer`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - Skill: `merge-manager-watcher`.
@@ -150,14 +178,14 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Record it: `workflow_complete` with `node: "Task_DispatchFixer"`.
 - next: → `End_RedHandled` (Fix under way)
 
-### 9. Merge train (`Call_Train`)
+### 11. Merge train (`Call_Train`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - What: Run Process_MergeTrain across the queued ready PRs: in a CI-runner repository add the merge-train label (or run merge:train) so CI judges the combined batch once; in a local-gate or dispatch-only repository compose 4-8 mutually independent PRs (merge-overlap on authoredPaths) onto merge-train/<base>
 - A subprocess (`Process_MergeTrain`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `End_Done` (Wake handled)
 
-### 10. Merge single PR to main (`Task_Direct`)
+### 12. Merge single PR to main (`Task_Direct`)
 
 - Who: the `Merge steward` lane (role `merge-steward`).
 - Skill: `merge-manager-watcher`.
@@ -165,7 +193,7 @@ The loop run by the session that holds the merge-steward lane (actor merge-manag
 - Record it: `workflow_complete` with `node: "Task_Direct"`.
 - next: → `End_Done` (Wake handled)
 
-### 11. Approve the batch card (`Owner_Approve`)
+### 13. Approve the batch card (`Owner_Approve`)
 
 - Who: the `Owner` lane (role `user`).
 - Skill: `interaction-modality`.
