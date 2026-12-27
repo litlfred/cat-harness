@@ -269,14 +269,20 @@ For qou (litlfred/qou PR 20879), from the repository root, with a `gh`
 token that can write:
 
 ```sh
-bash scripts/preview-index-publish.sh --by "<merge manager thread title or link>"
+bash scripts/preview-index-publish.sh --by "<merge manager name>" --session "<session or thread url>"
 ```
 
 It takes about 1 to 2 minutes and about 170 `gh api` calls, pushes only
 the changed `branches/` files on gh-pages as a fast-forward with retry,
 and runs no Actions. Add `--no-checks` for the quick per-event refresh of
 rule 2: it keeps the check badges of PRs whose head did not move. Use the
-full run on the sweep.
+full run on the sweep. Pass `--session` on every refresh, not only the
+first: the script keeps `activeSince` while the same URL refreshes and
+resets it when a different URL appears, so that is how rule 6's claim is
+written (`--active-since <ISO time>` sets the start by hand). A run
+without `--session` leaves the existing claim unchanged. The claim is
+also stored in `branches/prs.json` as `mergeManager`, and the board warns
+when it has not been refreshed for more than 6 hours.
 
 1. **Only the active merge manager refreshes it.** Owner, verbatim:
    *"the active merge manager only handles refresh so no conflict"*. A
