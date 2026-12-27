@@ -23,9 +23,13 @@ output: schemas/skills/shared/change-set.schema.json
 > knowledge: it hides it from the swarm
 > ([`req:agent-workflow#no-project-memory`](../../requirements/agent-workflow.json)).
 
-A subagent declaring project memory gets its own directory; the first **200
-lines (or 25 KB)** of that directory's `MEMORY.md` are injected into its system
-prompt at start, and it reads and writes the directory as it works.
+A subagent declaring project memory gets its own directory, and it reads and
+writes the directory as it works. The harness is meant to inject the first
+**200 lines (or 25 KB)** of that directory's `MEMORY.md` into its system
+prompt at start, **but do not rely on it**: in a Claude Code remote session a
+subagent launched through the Agent tool was measured (2026-09-03, two agents
+asked independently) to receive none of it. Read the memory yourself, and
+hand it on in a prompt, as the next section says.
 
 **Maintaining it is part of the work.** A session that establishes a durable
 fact in an agent's area adds it in the same change; a session that re-measures
@@ -139,6 +143,37 @@ agent.
 is not the constraint — a detail split makes room; forcing a fact into an
 unrelated lane is. Archive it, record why, and say what would justify
 un-archiving it.
+
+## Scoped by process: the memory is read when the task starts
+
+Owner, 2026-12-27: memories give context to a process, so **each memory entry
+is tagged to the process it serves**, in the `processes` field (a BPMN process
+id) and, when it concerns one step, in `tasks` (the process and the task id).
+Both fields are already in the carried-note schema.
+
+**The rule.** Whoever starts or picks up a task in process P reads every live
+entry tagged P, and every entry tagged to that task, before acting. The context
+travels with the task, not with the agent, so it reaches whoever does the work:
+a subagent, a sibling in a swarm or a person.
+
+**An entry that names no process is reached by no task.** `agent-memory.ts`
+warns on every live entry whose `processes` and `tasks` are both empty. It is a
+warning only, so an untagged backlog can drain without blocking anything.
+Archived entries are exempt.
+
+**How each role uses memory.** This is the general pattern; each role's own
+skill gives the detail.
+
+| Role | When it reads | What it does with what it reads | What it writes back |
+|---|---|---|---|
+| **Swarm manager** | Before it launches a sibling | Puts the entries tagged to that sibling's process and tasks into the sibling's prompt. The prompt is the only channel shown to reach a subagent. | Traps from sibling reports, tagged to the process they came from |
+| **Merge manager** | At the start of each merge pass | Reads the entries tagged to the merge process: known refusals, which status codes clear and which never do, gates that cannot fire | New merge traps |
+| **Agent on a process task** (any BPMN task) | On entering the task | Reads the entries for that process and that task before acting | A trap when the task failed in a new way; a baseline when it measured something |
+| **Test or QA engine** | Before a run | Reads the baselines tagged to the test process as the comparison point, with their command and date, and re-measures them rather than quoting them | New baselines, which must carry `measured` |
+| **Skill author** | When a trap recurs | Promotes the trap into the governing skill and archives the entry | — |
+
+**Tag with the process the entry's own text names.** Moving an entry to a
+process its text does not name is a judgement and goes to the owner.
 
 ## Scoping: by agent, with role tags
 
