@@ -313,7 +313,41 @@ when it has not been refreshed for more than 6 hours.
    paused manager never writes it. The line is the visible half of the
    claim; the liveness record in §Am I the active merge manager? stays
    the authority, and where the two disagree the board is rebuilt.
-7. **The board is a view, not a record.** The PR, its checks and the
+7. **Paused managers watch the claim, and take over a stale one.** Owner,
+   verbatim: *"and make sure non-active merge managers check that... if
+   calimed actived is inactive, then they can take over"*. On every wake,
+   a paused merge manager reads the claim (`mergeManager` in the board's
+   data, for qou `branches/prs.json`: `session`, `activeSince`,
+   `lastRefresh`). The claim is **stale** when both hold:
+   - `lastRefresh` is more than **60 minutes** old. A live active manager
+     refreshes on every PR event and on the 30-minute backstop, so 60
+     minutes is two missed backstops. The board's 6-hour warning is for a
+     person; the takeover threshold is shorter;
+   - the claimed session is inactive (`get_session` / `list_sessions`), or
+     it has not acknowledged a message sent to it within 10 minutes.
+
+   A paused manager takes over only through these steps, so two cannot
+   both take it:
+   1. **Check who is first.** Among the paused managers that are live, the
+      election order of §"Am I the active merge manager?" decides: the
+      owner of a P0 PR first, else the earliest-created session. A paused
+      manager that is not first waits one more wake, then checks again.
+   2. **Re-read just before claiming.** Fetch the gh-pages tip and read the
+      claim again. If it changed since step 1 (the old manager came back,
+      or another took over), stop.
+   3. **Claim by refreshing.** Run the board command with its own
+      `--session` (qou: `bash scripts/preview-index-publish.sh --by
+      "<name>" --session "<url>"`). The push is a fast-forward on the tip
+      read in step 2. If it is refused, re-read: a newer claim by someone
+      else wins, and this manager stays paused.
+   4. **Announce.** Tell every swarm manager, the old holder and the owner
+      `merge manager: <session id> (took over from <old id>, claim stale
+      since <UTC>)`, and pick up the queue from the parent Swarm Work
+      Item's handover runbook, as in §"Liveness and stalls".
+
+   An old holder that comes back and finds a newer claim is paused; it
+   does not reclaim.
+8. **The board is a view, not a record.** The PR, its checks and the
    merge request stay the source of truth; a wrong row is fixed by
    rebuilding, never by editing the page.
 
