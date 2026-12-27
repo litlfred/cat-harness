@@ -186,6 +186,8 @@ do the monitoring"*.
    `re-test` (a merged PR changed a number, gate or input a child relies
    on), `reuse` (the PR already does part of a child's work, or gives a
    result the child needs), `stop duplicate` (the PR does the child's work).
+   A ready PR's line also carries its QA verdict and preview
+   (§"A PR marked ready: start its QA and its preview").
    A transition that touches nothing in the swarm still goes in the digest,
    marked `touches: none`, so the swarm manager sees the results.
 6. **The swarm manager decides and tells its children.** The merge manager
@@ -204,6 +206,56 @@ do the monitoring"*.
    active, and every swarm manager updates its holder note. A swarm manager
    whose paired merge manager stalls starts or pairs a new one, which starts
    paused unless the lane is vacant.
+
+## A PR marked ready: start its QA and its preview (STRICT, owner 2026-12-27)
+
+Owner, 2026-12-27: *"once they see a PR is marked ready, they should start
+the CI -QA checks and gh-pages for the feature branch preview staging
+builds on gh-pages. careful on GitHub action resource over-utilization -
+agents run locally where they can. focus on the diff/preview builds."*
+
+1. **The trigger.** A PR moves from draft to ready for review, or a ready
+   PR gets a new head. A draft starts nothing. The latest head is the only
+   one worth building: a newer push replaces any QA or preview still
+   waiting for an older head of the same PR.
+2. **QA, locally first.** The merge manager runs the repository's checks on
+   the PR's diff in its own checkout, at the PR's head SHA: the gate set
+   (`bun run cat gates` in a layer, the folio's own pre-merge checks in a
+   folio), narrowed to what the diff touches where the gate allows it. It
+   posts one comment on the PR naming the head SHA, what ran, and each
+   failure with its file and the command to reproduce it. A check that
+   cannot run locally (it needs a runner, a secret, or a toolchain the
+   container lacks) is left to the PR's own CI. It is never dispatched
+   twice, and a re-run follows the re-run policy (§"Red mains and failing
+   runs").
+3. **The preview: the diff, on `gh-pages`.** The merge manager starts the
+   feature-branch staging build under `gh-pages/branches/<slug>/`
+   ([`feature-staging`](../../../skills/ui/ui-core/feature-staging.md)).
+   That build pushes only the pages that differ from main. Where the
+   repository declares `site.agentRun`, it builds locally with
+   `stage-local.ts` and pushes the result, which spends no runner. Elsewhere
+   it makes one staging run through the publication queue
+   ([`publication-engine`](publication-engine.md)), after adding the
+   repository's preview label where it gates previews by label. Each preview
+   comes with the list of changed pages and their before and after
+   ([`before-after-preview`](before-after-preview.md),
+   [`visual-diff`](visual-diff.md)). A change with no rendered output gets
+   `no preview: <reason>` instead of a build.
+4. **Runner budget.** Local work comes first. The merge manager dispatches
+   no workflow run that a local run could replace. It never dispatches in a
+   batch. It holds a preview run while the repository has more than about 10
+   queued runs (§"When is a merge manager needed?"), and cancels a queued
+   preview made stale by a newer head of the same PR. It never cancels a
+   main push run.
+5. **Who does it.** The active merge manager does all of it. A paused merge
+   manager (§"Paired merge managers") does the local QA for its own swarm's
+   PRs, because that spends no runner. It sends the preview to the active
+   merge manager as a `publish:` request and dispatches nothing itself.
+6. **Where the results go.** The QA verdict and the preview URL go back to
+   the PR's session, so that lines 4 and 6 of its merge request
+   (§"The merge request: six lines") are already filled. They also go into
+   the PR digest to the swarm manager, as
+   `qa: <pass|fail: n> preview: <url|queued|none>` on the PR's line.
 
 ## The sibling's side: find the merge manager first
 
