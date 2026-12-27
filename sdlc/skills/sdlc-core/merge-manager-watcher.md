@@ -280,7 +280,17 @@ full run on the sweep. Pass `--session` on every refresh, not only the
 first: the script keeps `activeSince` while the same URL refreshes and
 resets it when a different URL appears, so that is how rule 6's claim is
 written (`--active-since <ISO time>` sets the start by hand). A run
-without `--session` leaves the existing claim unchanged. The claim is
+without `--session` leaves the existing claim unchanged. The active
+manager also passes `--train <file>` (qou PR 20936): a file in the
+`qou-merge-train/v1` shape (`schemas/merge-train/merge-train.schema.json`,
+worked example `schemas/merge-train/example.json`) that lists its planned
+merge order across repositories, each entry with `dependsOn`
+(`owner/name#n`) and `blockers` (kind `owner-tap`, `red-gate`, `repin`,
+`conflict`, `waiting` or `other`). It writes the train it is actually
+working, refreshed whenever the order or a blocker changes, so the board
+shows what lands next and what holds each PR. The full refresh is
+`... --session "<url>" --train <file>`; a run without `--train` keeps the
+train already on the board. The claim is
 also stored in `branches/prs.json` as `mergeManager`, and the board warns
 when it has not been refreshed for more than 6 hours.
 
