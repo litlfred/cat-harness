@@ -1078,7 +1078,7 @@ function realisedStatementHtml(s, root, blockHref){
    how far each cited result has got (owner, 2026-12-04: fair use only, with
    links back to the source). Rungs come from cited-result-escalation. */
 var RUNG_WORDS = [["proved", "proved"], ["stated", "stated as a named hypothesis"], ["extracted", "claim node only"], ["defect", "defect (sorry or axiom)"]];
-function realisationHeadHtml(doc){
+function realisationHeadHtml(doc, noTally){
   var src = doc && doc.source, ss = (doc && doc.statements) || [];
   var card = "";
   if (src && src.title) {
@@ -1090,19 +1090,93 @@ function realisationHeadHtml(doc){
   }
   var counts = {};
   ss.forEach(function(s){ if (s.rung) counts[s.rung] = (counts[s.rung] || 0) + 1; });
-  var tally = RUNG_WORDS.filter(function(r){ return counts[r[0]]; }).map(function(r){
+  var tally = noTally ? "" : RUNG_WORDS.filter(function(r){ return counts[r[0]]; }).map(function(r){
     return '<span><b>' + counts[r[0]] + '</b> ' + esc(r[1]) + '</span>';
   }).join("");
   if (!card && !tally) return "";
   return '<div class="real-head">' + card + (tally ? '<p class="real-tally">' + tally + '</p>' : '') + '</div>';
 }
+/* THE OVERVIEW: every numbered statement of the entry with how far its
+   formal form has got, not only the realised ones (owner, 2026-12-04: a
+   per-paper overview for every ingested paper). Numbers, kinds and pages
+   only: it quotes nothing. The filter is radio buttons and CSS, so it works
+   inside innerHTML with no handler. */
+var OVERVIEW_WORDS = [
+  ["proved", "Proved", "a declaration names the result and proves it, with no sorry"],
+  ["stated", "Stated", "a named hypothesis states it; not yet proved"],
+  ["defect", "Defect", "a sorry or an axiom carries it"],
+  ["ingest-linked", "Unconfirmed match", "ingestion matched a declaration by name; nothing links it to the result, so it is not counted as proved"],
+  ["paper-cited", "Not in Lean yet", "the folio cites the paper, but no declaration names this result"],
+  ["none", "Not formalised", "neither cited nor formalised"]
+];
+function overviewLabel(r){
+  var l = [r.kind, r.number].filter(Boolean).join(" ");
+  return l ? l.charAt(0).toUpperCase() + l.slice(1) : r.claim;
+}
+function overviewHtml(doc, root, blockHref){
+  var ov = doc && doc.overview;
+  if (!ov || !ov.results) return "";
+  var rows = ov.results, n = rows.length, tally = ov.tally || {};
+  var realised = {};
+  ((doc && doc.statements) || []).forEach(function(s){ realised[s.claim] = true; });
+  var present = OVERVIEW_WORDS.filter(function(w){ return tally[w[0]]; });
+  var bar = n ? '<div class="ov-bar" role="img" aria-label="' + esc(present.map(function(w){ return tally[w[0]] + " " + w[1].toLowerCase(); }).join(", ")) + '">' +
+    present.map(function(w){ return '<span class="ov-' + w[0] + '" style="width:' + (100 * tally[w[0]] / n).toFixed(2) + '%"></span>'; }).join("") + '</div>' : '';
+  /* Divs, not a list: a theme's list bullets would sit beside the colour keys. */
+  var key = '<div class="ov-places">' + present.map(function(w){
+    return '<div title="' + esc(w[2]) + '"><span class="ov-key ov-' + w[0] + '" aria-hidden="true"></span>' + esc(w[1]) + ': <b>' + tally[w[0]] + '</b></div>';
+  }).join("") + '</div>';
+  var skipped = Object.keys(ov.notListed || {}).filter(function(k){ return ov.notListed[k]; }).map(function(k){ return ov.notListed[k] + " " + k + (ov.notListed[k] === 1 ? "" : "s"); });
+  var lead = '<p class="note">' + n + ' numbered result' + (n === 1 ? '' : 's') + (skipped.length ? ', plus ' + esc(skipped.join(", ")) + ' not listed' : '') +
+    '. Only numbers and pages are listed here; the statements are the authors\u2019.</p>';
+  var filter = n > 1 && present.length > 1 ? '<input type="radio" name="ovf" id="ovf-all" checked><label for="ovf-all"><span>All ' + n + '</span></label>' +
+    present.map(function(w){ return '<input type="radio" name="ovf" id="ovf-' + w[0] + '"><label for="ovf-' + w[0] + '"><span>' + esc(w[1]) + ' ' + tally[w[0]] + '</span></label>'; }).join("") : '';
+  var words = {}; OVERVIEW_WORDS.forEach(function(w){ words[w[0]] = w; });
+  var body = rows.map(function(r){
+    var w = words[r.status] || [r.status, r.status, ""];
+    var label = esc(overviewLabel(r));
+    var to = realised[r.claim] ? "#real-" + String(r.claim).replace(/[^A-Za-z0-9_-]+/g, "-") : (r.block && blockHref ? blockHref(r.block) : null);
+    var lean = (r.lean || []).map(function(f){
+      /* The last part of the name, in full on hover: the column stays narrow. */
+      var name = '<code title="' + esc(f.name) + '">' + esc(String(f.name).split(".").pop()) + '</code>';
+      return (f.href ? '<a href="' + esc(root + f.href) + '">' + name + '</a>' : name) + (f.status === "unconfirmed" ? ' <span class="note">(unconfirmed)</span>' : '');
+    }).join("<br>");
+    return '<tr data-s="' + esc(r.status) + '"><td>' + (to ? '<a href="' + esc(to) + '">' + label + '</a>' : label) + '</td>' +
+      '<td>' + (r.pages ? 'p. ' + esc(r.pages) : '') + '</td>' +
+      '<td><span class="ov-chip ov-' + esc(r.status) + '" title="' + esc(w[2]) + '">' + esc(w[1]) + '</span></td>' +
+      '<td>' + (lean || '<span class="note">\u2014</span>') + '</td></tr>';
+  }).join("");
+  var table = n ? '<div class="ov-table"><table><thead><tr><th scope="col">Result</th><th scope="col">Pages</th><th scope="col">Lean</th><th scope="col">Declaration</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '';
+  var cb = ov.citedBy, places = (cb && cb.places) || [];
+  /* The directories' common leading part is said once, so each place reads short. */
+  var common = places.length > 1 ? places.map(function(p){ return p.path.split("/"); }).reduce(function(a, b){
+    var i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return a.slice(0, i);
+  }) : [];
+  var cut = common.length ? common.join("/") + "/" : "";
+  var cited = places.length ? '<h3>Where the folio cites this paper <span class="note">(' + cb.files + ' file' + (cb.files === 1 ? '' : 's') +
+      (cut ? ', under ' + esc(cut) : '') + ')</span></h3><div class="ov-places">' +
+    places.map(function(p){
+      var t = esc(p.path.slice(cut.length) || p.path) + ' <span class="note">' + p.files + '</span>';
+      return '<div>' + (p.href ? '<a href="' + esc(p.href) + '">' + t + '</a>' : t) + '</div>';
+    }).join("") + '</div>' : '';
+  /* The radios sit beside the table, so a checked one can hide the other rows (CSS ~). */
+  var list = table ? '<div class="ov-filter"' + (filter ? ' role="group" aria-label="Show results by Lean status"' : '') + '>' + filter + table + '</div>' : '';
+  return '<div class="ov">' + bar + key + lead + list + cited + '</div>';
+}
 function realisationsHtml(doc, root, blockHref, heading){
   var ss = (doc && doc.statements) || [];
-  if (!ss.length) return "";
-  return (heading === false ? '' : '<h2>This paper\u2019s Lean <span class="note">(' + ss.length + ' cited result' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
-    realisationHeadHtml(doc) +
-    '<p class="note">Each result as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>') +
-    ss.map(function(s){ return realisedStatementHtml(s, root, blockHref); }).join("");
+  var ov = heading === false ? "" : overviewHtml(doc, root, blockHref);
+  if (!ss.length && !ov) return "";
+  if (heading === false) return ss.map(function(s){ return realisedStatementHtml(s, root, blockHref); }).join("");
+  var detail = ss.length ? '<p class="note">Each result as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>' +
+    ss.map(function(s){ return realisedStatementHtml(s, root, blockHref); }).join("") : '';
+  if (ov) {
+    var n = doc.overview.results.length;
+    return '<h2>This paper\u2019s Lean <span class="note">(' + n + ' result' + (n === 1 ? '' : 's') + ')</span></h2>' + realisationHeadHtml(doc, true) + ov +
+      (detail ? '<h3>Cited results, as printed and formalised <span class="note">(' + ss.length + ')</span></h3>' + detail : '');
+  }
+  return '<h2>This paper\u2019s Lean <span class="note">(' + ss.length + ' cited result' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
+    realisationHeadHtml(doc) + detail;
 }
 /* A badge on the statement's own row in the block table, pointing up at it. */
 function markRealisedRows(doc, rowId){
@@ -1121,7 +1195,7 @@ function markRealisedRows(doc, rowId){
   });
 }
 
-    return { fetchRealisations, realisationsHtml, markRealisedRows, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n.real-head { border: 1px solid rgba(127,127,127,.35); border-radius: 6px; padding: .6rem .8rem; margin: .6rem 0 1rem; }\n.real-head p { margin: .2rem 0; }\n.real-tally { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }\n.real-tally b { font-size: 1.15rem; }\n" };
+    return { fetchRealisations, realisationsHtml, markRealisedRows, css: "\n.realised { border-left: 3px solid var(--accent, #3b6ea5); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }\n.realised h3 { margin: .1rem 0 .3rem; font-size: 1rem; }\n.realised blockquote { margin: .3rem 0; padding: .3rem .6rem; border-left: 2px solid rgba(127,127,127,.4); font-size: .92rem; }\n.realised .layer { display: inline-block; min-width: 1.9em; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 .25em; margin-right: .35em; text-align: center; opacity: .8; }\n.realised pre.l2 { white-space: pre-wrap; font-size: .85rem; margin: .3rem 0; }\n.realised ul.used { margin: .2rem 0 .4rem 1.2rem; padding: 0; }\n.realised figure.snap { margin: .3rem 0; }\n.realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }\n.realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }\n.pill.l3 { font-size: .72rem; }\n.real-head { border: 1px solid rgba(127,127,127,.35); border-radius: 6px; padding: .6rem .8rem; margin: .6rem 0 1rem; }\n.real-head p { margin: .2rem 0; }\n.real-tally { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }\n.real-tally b { font-size: 1.15rem; }\n.ov { margin: .6rem 0 1.2rem; }\n.ov-bar { display: flex; height: .7rem; border-radius: .35rem; overflow: hidden; background: rgba(127,127,127,.2); margin: .4rem 0 .6rem; }\n.ov-bar span { display: block; height: 100%; }\n.ov-key { display: inline-block; width: .7em; height: .7em; border-radius: 2px; margin-right: .35em; vertical-align: baseline; }\n.ov-proved { background: #15803d; } .ov-stated { background: #0e7490; } .ov-defect { background: #b91c1c; }\n.ov-ingest-linked { background: #b45309; } .ov-paper-cited { background: #1d4ed8; } .ov-none { background: #9ca3af; }\n.ov-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }\n.ov-filter input { position: absolute; opacity: 0; pointer-events: none; }\n.ov-filter label { display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0 .75rem; border: 1px solid rgba(127,127,127,.5); border-radius: 1.1rem; cursor: pointer; font-size: .85rem; }\n.ov-filter input:checked + label { background: var(--accent, #3b6ea5); border-color: var(--accent, #3b6ea5); }\n.ov-filter input:checked + label span { color: #fff; font-weight: 600; }\n.ov-filter input:focus-visible + label { outline: 2px solid var(--accent, #3b6ea5); outline-offset: 2px; }\n.ov-table { overflow-x: auto; flex-basis: 100%; }\n.ov-table table { border-collapse: collapse; width: 100%; font-size: .9rem; }\n.ov-table th, .ov-table td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid rgba(127,127,127,.25); vertical-align: top; }\n.ov-chip { display: inline-block; padding: 0 .5em; border-radius: .6em; font-size: .78rem; font-weight: 600; color: #fff; white-space: nowrap; }\n.ov-chip.ov-none { color: #111; }\n#ovf-proved:checked ~ .ov-table tr[data-s]:not([data-s=\"proved\"]),\n#ovf-stated:checked ~ .ov-table tr[data-s]:not([data-s=\"stated\"]),\n#ovf-defect:checked ~ .ov-table tr[data-s]:not([data-s=\"defect\"]),\n#ovf-ingest-linked:checked ~ .ov-table tr[data-s]:not([data-s=\"ingest-linked\"]),\n#ovf-paper-cited:checked ~ .ov-table tr[data-s]:not([data-s=\"paper-cited\"]),\n#ovf-none:checked ~ .ov-table tr[data-s]:not([data-s=\"none\"]) { display: none; }\n.ov-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .3rem .8rem; margin: .3rem 0; font-size: .9rem; }\n" };
   })();
   const blkOf = (box) => (box && (box.closest(".fa-block") || box.closest("[data-src]") || box.parentElement)) || null;
   const keyOfHref = (h) => { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch { return ""; } };
@@ -1221,6 +1295,52 @@ function markRealisedRows(doc, rowId){
         if (rs.length === 1 && r.href) det.open = true;
       }
       all();
+    },
+  };
+  // 🐞 Bugs and work items (owner, 2026-12-27, qou: "on the content block
+  // right hand side open panel ... link to the related bugs", "bugs are work
+  // items"). A site that publishes them names a folio-block-work-items/v1
+  // file in <meta name="fa-block-work-src">: { board, blocks: {label: [{id,
+  // title, type, status, priority, link, page}]} }, open items only, bugs
+  // first (cat-harness-tools scripts/lib/block-work-items.ts). link is
+  // "target" when the work item's targets: names the block, "mention" when
+  // its text only names the label. A missing file is no pane, never an error.
+  const workSrc = () => {
+    const m = typeof document.querySelector === "function" && document.querySelector('meta[name="fa-block-work-src"][content]');
+    const c = m && m.getAttribute("content");
+    return c ? new URL(c, location.href).href : "";
+  };
+  let workLoading = null, workData = null;
+  const workLoad = () => workLoading || (workLoading = fetch(workSrc()).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => (workData = d && d.blocks ? d : null)));
+  const workOf = (label) => (workData && label && workData.blocks[label]) || [];
+  const workHref = (page) => new URL((workData.board || "") + (page || ""), workSrc()).href;
+  const workBugs = (items) => items.filter((i) => i.type === "bug").length;
+  panes.work = {
+    icon: "🐞",
+    title: "Bugs and work items",
+    short: "Bugs",
+    has: (box) => workOf(box.dataset.block).length > 0,
+    page: () => (workData ? workHref("") : ""),
+    render: (label, body) => {
+      const items = workOf(label), bugs = items.filter((i) => i.type === "bug"), rest = items.filter((i) => i.type !== "bug");
+      const row = (i) => {
+        const li = el("li", {}, [el("span", { className: "bp-work-id", textContent: i.id }), el("a", { href: workHref(i.page), textContent: i.title || i.id })]);
+        li.append(el("span", { className: "bp-chip bp-s-" + (i.status === "in-progress" ? "warn" : "unknown"), textContent: i.status }));
+        if (i.priority && i.priority !== "normal") li.append(el("span", { className: "bp-chip bp-s-" + (/^(critical|high)$/.test(i.priority) ? "fail" : "unknown"), textContent: i.priority }));
+        if (i.type !== "bug") li.append(el("span", { className: "bp-chip bp-s-unknown", textContent: i.type }));
+        if (i.link === "mention") li.append(el("span", { className: "bp-chip bp-s-unknown", title: "The work item names this block in its text; its targets: field does not list it.", textContent: "mentions" }));
+        return li;
+      };
+      const list = (xs) => el("ul", { className: "bp-work" }, xs.map(row));
+      body.append(el("p", { className: "bp-sub", textContent: bugs.length
+        ? (bugs.length === 1 ? "One open bug" : bugs.length + " open bugs") + " about this block" + (rest.length ? ", and " + rest.length + " other open work item" + (rest.length === 1 ? "" : "s") + "." : ".")
+        : "No open bug names this block. " + (rest.length === 1 ? "One open work item does." : rest.length + " open work items do.") }));
+      if (bugs.length) body.append(list(bugs));
+      if (rest.length) {
+        if (!bugs.length) body.append(list(rest));
+        else { const det = el("details", {}, [el("summary", { textContent: "Other work items (" + rest.length + ")" }), list(rest)]); body.append(det); }
+      }
+      body.append(el("p", {}, [el("a", { href: workHref(""), textContent: "The whole work plan" })]));
     },
   };
   // The block in the page's other languages, at the same anchor. A page whose
@@ -1335,7 +1455,7 @@ function markRealisedRows(doc, rowId){
     // Owner, 2026-12-15: "should also have badge when lean is there" and
     // "biblio does not look like a book": the ∀ (a Lean declaration) and the
     // 📖 (cited sources) show again under the ⋮, as badges of what the block has.
-    "html.fa-bp .block-actions>.ba-ic:not(.ba-trigger):not(.ba-lean):not(.ba-refs),html.fa-bp .fa-block-panel .block-actions>.ba-ic{display:none}" +
+    "html.fa-bp .block-actions>.ba-ic:not(.ba-trigger):not(.ba-lean):not(.ba-refs):not(.ba-work),html.fa-bp .fa-block-panel .block-actions>.ba-ic{display:none}" +
     "html.fa-bp .block-actions>.ba-trigger{font-weight:700}" +
     ".ba-trigger .ba-qa{position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--body-background-color,#fff)}" +
     ".ba-qa.bp-s-pass,.bp-dot.bp-s-pass{background:#2e7d32}.ba-qa.bp-s-warn,.bp-dot.bp-s-warn{background:#b35900}.ba-qa.bp-s-fail,.bp-dot.bp-s-fail{background:#c62828}.ba-qa.bp-s-unknown,.bp-dot.bp-s-unknown{background:#8a8d99}" +
@@ -1412,11 +1532,11 @@ function markRealisedRows(doc, rowId){
     "html.fa-bp .fa-hot+.fa-sec-actions>.ba-ic" + ON +
     // Its feedback link is the panel's content, not a second icon on the page.
     "html.fa-bp .fa-sec-actions>a{display:none}html.fa-bp .fa-block-panel .fa-sec-actions>a{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}" +
-    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs{width:20px;height:20px;border:0;background:none;font-size:13px;opacity:.75;filter:none}" +
+    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs,html.fa-bp .block-actions>.ba-work{width:20px;height:20px;border:0;background:none;font-size:13px;opacity:.75;filter:none}" +
     "html.fa-bp .block-actions>.ba-trigger .ba-n{top:-4px;right:-6px;font-size:9px;padding:0 3px}" +
     // The ∀ and 📖 badges under the ⋮ are shorter than it, so a short block's
     // column stays about as tall as the block (owner, 2026-12-15).
-    "html.fa-bp .main-content .block-actions>.ba-lean,html.fa-bp .main-content .block-actions>.ba-refs{height:16px;line-height:16px;font-size:12px}" +
+    "html.fa-bp .main-content .block-actions>.ba-lean,html.fa-bp .main-content .block-actions>.ba-refs,html.fa-bp .main-content .block-actions>.ba-work{height:16px;line-height:16px;font-size:12px}" +
     "html.fa-bp .block-actions:hover>.ba-trigger,html.fa-bp .ba-trigger:focus-visible,html.fa-bp .ba-trigger[aria-expanded=true],html.fa-bp :not(.main-content,.fa-doc,main):hover>.block-actions>.ba-trigger,html.fa-bp p:has(+.fa-blk:hover)>.block-actions>.ba-trigger" + ON +
     // Owner, 2026-11-09: "anchor is only highlighted on the content block it
     // is in, but not feedback and bookmark ... always highlighted on any
@@ -1430,13 +1550,18 @@ function markRealisedRows(doc, rowId){
     // The 📖 badge lights with its block like the ∀.
     "html.fa-bp .block-actions:hover>.ba-refs,html.fa-bp .ba-refs:focus-visible,html.fa-bp .ba-refs[aria-expanded=true],html.fa-bp :not(.main-content,.fa-doc,main):hover>.block-actions>.ba-refs,html.fa-bp p:has(+.fa-blk:hover)>.block-actions>.ba-refs" + ON +
     ".ba-refs svg{width:1em;height:1em;vertical-align:-.12em}" +
+    // The 🐞 badge (owner, 2026-12-27) lights with its block like the 📖, and
+    // carries the number of open work items about the block.
+    "html.fa-bp .block-actions:hover>.ba-work,html.fa-bp .ba-work:focus-visible,html.fa-bp .ba-work[aria-expanded=true],html.fa-bp :not(.main-content,.fa-doc,main):hover>.block-actions>.ba-work,html.fa-bp p:has(+.fa-blk:hover)>.block-actions>.ba-work" + ON +
+    "html.fa-bp .block-actions>.ba-work{width:auto;min-width:20px;white-space:nowrap}.ba-work .ba-wn{font-size:.72em;font-weight:700;margin-left:1px;vertical-align:.15em}.ba-work[data-bugs] .ba-wn{color:#c62828}:root[data-fa-scheme=dark] .ba-work[data-bugs] .ba-wn{color:#ef9a9a}" +
+    ".bp-work{list-style:none;padding:0;margin:.3em 0}.bp-work li{margin:.35em 0;line-height:1.35}.bp-work .bp-chip{margin-left:.35em}.bp-work-id{font-family:monospace;font-size:.85em;opacity:.75;margin-right:.35em}" +
     "html.fa-bp .block-actions:hover>.ba-bookmark,html.fa-bp .ba-bookmark:focus-visible,html.fa-bp .ba-bookmark[aria-pressed=true],html.fa-bp :not(.main-content,.fa-doc,main):hover>.block-actions>.ba-bookmark,html.fa-bp p:has(+.fa-blk:hover)>.block-actions>.ba-bookmark" + ON +
     // Owner, 2026-11-08: "pin icon does not get highlighted on hover". A
     // pressed 🔖 is always in full colour, so hovering it changed nothing.
     // Every gutter icon now lights a tinted tile under the pointer, pressed
     // or not, so the one you are about to press is always the one that shows.
-    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs,html.fa-bp .main-content .anchor-heading{border-radius:5px;transition:background-color .12s}" +
-    "html.fa-bp .block-actions>.ba-trigger:hover,html.fa-bp .block-actions>.ba-bookmark:hover,html.fa-bp .block-actions>.ba-lean:hover,html.fa-bp .block-actions>.ba-refs:hover,html.fa-bp .main-content .anchor-heading:hover{opacity:1;filter:none;background:color-mix(in srgb,var(--link,#0b5cad) 18%,transparent)}" +
+    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs,html.fa-bp .block-actions>.ba-work,html.fa-bp .main-content .anchor-heading{border-radius:5px;transition:background-color .12s}" +
+    "html.fa-bp .block-actions>.ba-trigger:hover,html.fa-bp .block-actions>.ba-bookmark:hover,html.fa-bp .block-actions>.ba-lean:hover,html.fa-bp .block-actions>.ba-refs:hover,html.fa-bp .block-actions>.ba-work:hover,html.fa-bp .main-content .anchor-heading:hover{opacity:1;filter:none;background:color-mix(in srgb,var(--link,#0b5cad) 18%,transparent)}" +
     // Owner, 2026-11-09: "no indication if a bookmark has been selected or
     // not". Hovering a block lights every gutter icon in full colour, so a
     // pressed 🔖 looked the same as one that was not. A pressed 🔖 now keeps
@@ -1465,8 +1590,8 @@ function markRealisedRows(doc, rowId){
     // text and off the right edge of the window (smart-trust-demo, 11-11).
     "html.fa-bp .main-content .fa-sec-actions{right:-3rem;margin:0}" +
     "html.fa-bp .fa-page-main.main-content:has(>.fa-sec-actions){margin-right:3.25rem}" +
-    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs{width:30px;height:30px;font-size:20px}" +
-    "html.fa-bp .block-actions>.ba-trigger .ba-n{top:-5px;right:-8px;font-size:12px;padding:0 4px}html.fa-bp .main-content .block-actions>.ba-lean,html.fa-bp .main-content .block-actions>.ba-refs{height:22px;line-height:22px;font-size:16px}}" +
+    "html.fa-bp .block-actions>.ba-trigger,html.fa-bp .block-actions>.ba-bookmark,html.fa-bp .block-actions>.ba-lean,html.fa-bp .block-actions>.ba-refs,html.fa-bp .block-actions>.ba-work{width:30px;height:30px;font-size:20px}" +
+    "html.fa-bp .block-actions>.ba-trigger .ba-n{top:-5px;right:-8px;font-size:12px;padding:0 4px}html.fa-bp .main-content .block-actions>.ba-lean,html.fa-bp .main-content .block-actions>.ba-refs,html.fa-bp .main-content .block-actions>.ba-work{height:22px;line-height:22px;font-size:16px}html.fa-bp .block-actions>.ba-work{width:auto;min-width:30px}}" +
     "html.fa-bp .main-content .fa-hot>.anchor-heading svg,html.fa-bp .main-content :hover>.anchor-heading svg,html.fa-bp .main-content .anchor-heading:focus svg" + ON +
     ".fa-block-panel a[data-fa-link][hidden]{display:none}" +
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
@@ -1488,7 +1613,7 @@ function markRealisedRows(doc, rowId){
   // to the whole window and ⤡ brings it back. The ∀ no longer opens its own
   // panel: it is the Lean pane, and the 🔖 and 🔗 are tray buttons.
   // Panes after "edit", in this order, when the block has them.
-  const TAIL = ["refs", "languages", "qa", "lean"];
+  const TAIL = ["refs", "work", "languages", "qa", "lean"];
   let panel = null, home = null, moved = null, state = null, full = false;
   const titleOf = (box) => {
     if (box.dataset.sec) return box.dataset.sec;
@@ -1534,7 +1659,7 @@ function markRealisedRows(doc, rowId){
     const t = [];
     if (box.querySelector(":scope > a[data-fa-link]")) t.push("edit");
     for (const k of TAIL) if (panes[k] && panes[k].render && (!panes[k].has || panes[k].has(box))) t.push(k);
-    for (const b of box.querySelectorAll(":scope > .ba-ic:not(.ba-link):not(.ba-bookmark):not(.ba-lean):not(.ba-refs)")) {
+    for (const b of box.querySelectorAll(":scope > .ba-ic:not(.ba-link):not(.ba-bookmark):not(.ba-lean):not(.ba-refs):not(.ba-work)")) {
       const k = b.dataset.pane;
       if (k && k !== "edit" && panes[k] && panes[k].render && !t.includes(k)) t.push(k);
     }
@@ -1699,7 +1824,7 @@ function markRealisedRows(doc, rowId){
   // The one icon a block shows: 📣 when it has links, else the first pane's
   // own icon. The 📣 carries the count of the other panes (public comments).
   const retrigger = (box) => {
-    const ics = Array.from(box.querySelectorAll(":scope > .ba-ic:not(.ba-link):not(.ba-bookmark):not(.ba-lean):not(.ba-refs)"));
+    const ics = Array.from(box.querySelectorAll(":scope > .ba-ic:not(.ba-link):not(.ba-bookmark):not(.ba-lean):not(.ba-refs):not(.ba-work)"));
     // Owner, 2026-12-04: "all RHS icons going into single icon w/ complex
     // panel ... should be condensed". The ∀ and 🔖 no longer show beside the
     // block; the one trigger opens a panel holding them. A block with a Lean
@@ -1774,6 +1899,30 @@ function markRealisedRows(doc, rowId){
     g.innerHTML = BOOK_SVG;
     b.append(g);
     box.insertBefore(b, box.querySelector(":scope > .ba-bookmark"));
+  };
+  // 🐞 badge under the ⋮ (owner, 2026-12-27: "badging for the number of
+  // bugs"): the number of open work items about the block, red when any is a
+  // bug. Placed after the 📖 and before the 🔖; it opens the Bugs pane.
+  const workIcon = (box) => {
+    const items = workOf(box.dataset.block);
+    if (!items.length || box.querySelector(":scope > .ba-work")) return;
+    const nb = workBugs(items);
+    const t = "Work items: " + items.length + " open" + (nb ? " (" + nb + (nb === 1 ? " bug" : " bugs") + ")" : "");
+    const b = el("button", { className: "ba-ic ba-work", type: "button", title: t });
+    b.dataset.pane = "work";
+    if (nb) b.dataset.bugs = String(nb);
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", t);
+    b.append(el("span", { textContent: "🐞" }), el("b", { className: "ba-wn", textContent: String(items.length) }));
+    box.insertBefore(b, box.querySelector(":scope > .ba-bookmark"));
+    if (!box.querySelector(":scope > .ba-trigger")) icon(box, "menu");
+  };
+  const workIcons = (root) => {
+    if (!workSrc() || !(root || document).querySelector(".block-actions[data-block]")) return;
+    workLoad().then(() => {
+      if (!workData) return;
+      for (const box of (root || document).querySelectorAll(".block-actions[data-block]")) if (!box.closest(".fa-block-panel")) workIcon(box);
+    });
   };
   const copyLink = (b) => {
     const url = location.href.replace(/#.*$/, "") + "#" + encodeURIComponent(b.dataset.anchor).replace(/%3A/g, ":").replace(/%2F/g, "/");
@@ -1964,6 +2113,7 @@ function markRealisedRows(doc, rowId){
       if (!box.querySelector(":scope > .ba-trigger") && (box.dataset.lean || (label && qaBase()))) icon(box, "menu");
     }
     qaDots(r);
+    workIcons(r);
   };
   // The heading whose section the pointer is in: walk up to the document's
   // top level, then back to the nearest heading before it.

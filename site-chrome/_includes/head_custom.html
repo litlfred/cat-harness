@@ -424,6 +424,11 @@
 {%- comment -%} The todo GRAPH (#1941): the typed edges — node, person, bean — the board
      filters and groups by, and each todo's own page. {%- endcomment -%}
 <meta name="fa-todo-graph" content="{{ '/todos.jsonld' | relative_url }}">
+{%- comment -%} The open work items about each content block (folio-block-work-items/v1,
+     owner 2026-12-27): the block panel's 🐞 Bugs pane and its counted badge.
+     Written by cat-harness-tools beans-board.ts --blocks-out. Fetched only on a
+     page with block actions; a missing file is no pane, not an error. {%- endcomment -%}
+<meta name="fa-block-work-src" content="{{ '/assets/work-items/blocks.json' | relative_url }}">
 
 {%- comment -%}
   THE SEMANTIC-ZOOM DECLARATION — when the card stops rendering its words and
