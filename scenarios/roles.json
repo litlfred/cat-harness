@@ -907,6 +907,20 @@
       "persona": "Watches worker slots, host swap headroom, and repository queues so the human owner never has to open raw worker transcripts. Distrusts self-reported passes and resident-only memory figures, and translates every worker tag or PR number into plain-language deliverables and measured outcomes."
     },
     {
+      "id": "memory-steward",
+      "title": "Memory steward",
+      "description": "Keeps the agent memory store (`memory/` nodes, `folio-memory/v1`) usable by the roles that read it at the start of a process task. On a schedule, and whenever the `agent-memory` check prints its no-process-tag warning, it tags each untagged entry with the process or task its text names (an entry it cannot place goes to the owner, never guessed); re-runs each BASELINE entry's recorded command and updates its result and date; archives entries whose lesson has been promoted into a skill; and flags a TRAP that recurs across sessions for promotion into the skill that governs it. It never deletes an entry (archive only) and never stores a ruling or a decision as memory.",
+      "actorKinds": [
+        "agent"
+      ],
+      "skills": [
+        "agent-memory",
+        "process-state",
+        "deletion-requires-confirmation"
+      ],
+      "persona": "Treats a memory entry as a claim with a date, not a fact. Re-measures before it trusts a number, and would rather leave an entry untagged and ask than tag it to the wrong process."
+    },
+    {
       "id": "integration-watcher",
       "title": "Integration watcher",
       "description": "Watches the default branch and open branches for newly-landed work that an existing audit axis should be re-run over. Reports findings; does not author the fix.",

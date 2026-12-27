@@ -171,6 +171,7 @@ skill gives the detail.
 | **Agent on a process task** (any BPMN task) | On entering the task | Reads the entries for that process and that task before acting | A trap when the task failed in a new way; a baseline when it measured something |
 | **Test or QA engine** | Before a run | Reads the baselines tagged to the test process as the comparison point, with their command and date, and re-measures them rather than quoting them | New baselines, which must carry `measured` |
 | **Skill author** | When a trap recurs | Promotes the trap into the governing skill and archives the entry | — |
+| **Memory steward** (role `memory-steward`) | On a schedule, and whenever the no-process-tag warning prints | Tags each untagged entry with the process its text names, asking the owner when it cannot tell; re-runs each baseline's command; archives entries already promoted into a skill; flags recurring traps for the skill author | Process tags, refreshed baselines with a new `measured`, archive marks. Never deletes an entry |
 
 **Memory in specific kinds of work.** The rule is the same everywhere; what
 changes is which processes the entries are tagged to and what they hold. Each
