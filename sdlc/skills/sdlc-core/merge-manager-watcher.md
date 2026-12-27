@@ -263,8 +263,20 @@ Owner, verbatim: *"and make sure merge manager keeps that updated. how
 ensure dynamic as possible"*. "That" is the folio's PR board: the
 `branches/` page on its gh-pages, which lists every open pull request
 with its state, checks, QA verdict and preview. The board's build command
-is named by the folio (for qou, the dashboard thread's script); this rule
-says when it runs and who runs it.
+is named by the folio; this rule says when it runs and who runs it.
+
+For qou (litlfred/qou PR 20879), from the repository root, with a `gh`
+token that can write:
+
+```sh
+bash scripts/preview-index-publish.sh --by "<merge manager thread title or link>"
+```
+
+It takes about 1 to 2 minutes and about 170 `gh api` calls, pushes only
+the changed `branches/` files on gh-pages as a fast-forward with retry,
+and runs no Actions. Add `--no-checks` for the quick per-event refresh of
+rule 2: it keeps the check badges of PRs whose head did not move. Use the
+full run on the sweep.
 
 1. **Only the active merge manager refreshes it.** Owner, verbatim:
    *"the active merge manager only handles refresh so no conflict"*. A
