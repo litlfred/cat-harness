@@ -297,7 +297,17 @@ full run on the sweep.
    re-fetch, rebuild on the new tip and push again.
 5. **Say how fresh it is.** The board shows the time it was generated and
    which merge manager generated it, so a stale board is visible as stale.
-6. **The board is a view, not a record.** The PR, its checks and the
+6. **Claim the board when you become active.** Owner, verbatim: *"active
+   merge manager should claim when they started being active/record
+   session in the Drafts page."* The moment a merge manager becomes
+   active (by claim, hand-over or election), it refreshes the board with
+   a header line naming it: `active merge manager: <session or thread
+   link>, active since <UTC time>`. Every later refresh keeps that line
+   unchanged until another manager becomes active and replaces it. A
+   paused manager never writes it. The line is the visible half of the
+   claim; the liveness record in §Am I the active merge manager? stays
+   the authority, and where the two disagree the board is rebuilt.
+7. **The board is a view, not a record.** The PR, its checks and the
    merge request stay the source of truth; a wrong row is fixed by
    rebuilding, never by editing the page.
 
