@@ -54,6 +54,8 @@
     },
     "leanRef": "cat-harness:leanRef",
     "sorryFree": "cat-harness:sorryFree",
+    "proofSketch": "cat-harness:proofSketch",
+    "leanVerified": "cat-harness:leanVerified",
     "text": {
       "@id": "cat-harness:text"
     },
