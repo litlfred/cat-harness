@@ -179,9 +179,9 @@ repository's own skill names its processes and says what belongs there.
 
 | Work | Tag to (process ids) | Typical entries | Skill |
 |---|---|---|---|
-| Authoring a document | `Process_DocumentAuthoring`, `Process_Lifecycle`, `Process_ContentChangeReview` | a source whose text extracts wrongly; a reviewer objection that keeps coming back; a term the glossary check misreads | folio-assistant-core `content-author` |
-| Research and ingestion | `Process_EvidenceRetrieval`, `Process_DeepDocumentResearch`, the `Process_*` library ingest steps | a publisher that blocks downloads; a source with a known erratum; a section layout the extractor splits badly | folio-assistant-core `content-author` |
-| SMART guideline, new or adapted | `Process_SgEndToEnd` and its stage tasks; `Process_L2Dak`, `Process_Terminology`, `Process_DakL3Ig`, `Process_Translation` | a WHO component that needs a workaround; a jurisdiction's terminology server that lacks a code system; an adaptation that keeps failing a check | smart-base `smart-guideline-end-to-end` |
+| Authoring a document | `Process_DocumentAuthoring`, `Process_Lifecycle`, `Process_ContentChangeReview` | a source whose text extracts wrongly; a reviewer objection that keeps coming back; a term the glossary check misreads | `content-author` |
+| Research and ingestion | `Process_EvidenceRetrieval`, `Process_DeepDocumentResearch`, the `Process_*` library ingest steps | a publisher that blocks downloads; a source with a known erratum; a section layout the extractor splits badly | `content-author` |
+| SMART guideline, new or adapted | `Process_SgEndToEnd` and its stage tasks; `Process_L2Dak`, `Process_Terminology`, `Process_DakL3Ig`, `Process_Translation` | a WHO component that needs a workaround; a jurisdiction's terminology server that lacks a code system; an adaptation that keeps failing a check | `smart-guideline-end-to-end` |
 | Merging | the merge process | refusals, which errors clear and which never do | `merge-manager-watcher` |
 | Swarms | the swarm's epic process | what siblings got wrong last time | `swarm-sibling-launch` |
 | Tests and QA | the test process | baselines with the command and date | the test skill |
