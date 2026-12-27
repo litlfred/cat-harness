@@ -426,6 +426,32 @@ touching the work item store invalidates your last test run.** Re-run at least
 `bun test cat-harness-tools/scripts/tests/check-bean-parents.test.ts` before
 pushing. **A green suite is green for the tree you ran it against.**
 
+### A work item about a content block names it in `targets:`
+
+When a work item is about one or more content blocks (a bug in a definition,
+a gap in a proof, a review finding on a section), list each block's label in
+the front matter, beside `parent:`:
+
+```yaml
+targets:
+    - 'def:mass-identity'
+    - 'prop:operator-selection-lp'
+```
+
+This is the formal link from a work item to a block
+(`BeanFrontMatterSchema.targets`). The block panel's 🐞 Bugs tab and its
+counted badge read it (`beans-board.ts --blocks-out`,
+`folio-block-work-items/v1`). A label named only in the title or body is
+still picked up, but it is shown as a weaker "mentions" link, because a work
+item can name a block in passing. `beans create` has no flag for it: add the
+key by hand right after creating, and read the front matter back as above.
+
+It binds both **authoring** (an agent filing work on content it is writing)
+and **agentic review** (a reviewer, watcher or adjudicator filing a finding
+as a work item): the reviewed block's label goes in `targets:`. Quote each
+label, since it contains a colon. Use the block's own label exactly; a label
+that names no block reaches no panel.
+
 ### A new bean also owes `readme:subgraphs` — and this is the most-missed step
 
 `beans/README.md` is GENERATED and carries per-subdirectory counts, so creating
