@@ -172,6 +172,24 @@ skill gives the detail.
 | **Test or QA engine** | Before a run | Reads the baselines tagged to the test process as the comparison point, with their command and date, and re-measures them rather than quoting them | New baselines, which must carry `measured` |
 | **Skill author** | When a trap recurs | Promotes the trap into the governing skill and archives the entry | — |
 
+**Memory in specific kinds of work.** The rule is the same everywhere; what
+changes is which processes the entries are tagged to and what they hold. Each
+repository's own skill names its processes and says what belongs there.
+
+| Work | Tag to (process ids) | Typical entries | Skill |
+|---|---|---|---|
+| Authoring a document | `Process_DocumentAuthoring`, `Process_Lifecycle`, `Process_ContentChangeReview` | a source whose text extracts wrongly; a reviewer objection that keeps coming back; a term the glossary check misreads | folio-assistant-core `content-author` |
+| Research and ingestion | `Process_EvidenceRetrieval`, `Process_DeepDocumentResearch`, the `Process_*` library ingest steps | a publisher that blocks downloads; a source with a known erratum; a section layout the extractor splits badly | folio-assistant-core `content-author` |
+| SMART guideline, new or adapted | `Process_SgEndToEnd` and its stage tasks; `Process_L2Dak`, `Process_Terminology`, `Process_DakL3Ig`, `Process_Translation` | a WHO component that needs a workaround; a jurisdiction's terminology server that lacks a code system; an adaptation that keeps failing a check | smart-base `smart-guideline-end-to-end` |
+| Merging | the merge process | refusals, which errors clear and which never do | `merge-manager-watcher` |
+| Swarms | the swarm's epic process | what siblings got wrong last time | `swarm-sibling-launch` |
+| Tests and QA | the test process | baselines with the command and date | the test skill |
+
+**Memory is not where decisions go.** A choice made in the work (an `adapt`
+decision, a reading the owner picked, a dependency) is recorded where its
+process records it: the KG, the work item, the owner's rulings. Memory holds
+what helps the next person doing the same task.
+
 **Tag with the process the entry's own text names.** Moving an entry to a
 process its text does not name is a judgement and goes to the owner.
 

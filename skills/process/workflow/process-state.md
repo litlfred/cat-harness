@@ -173,6 +173,19 @@ tab, an issue). That is `definitions.discussion` of the
 input schema, and it is what lets the thread hand its cards, questions and
 results back instead of leaving them in its own channel.
 
+## Read the process's memory on entering a task
+
+Before you act in a task, read the live memory entries tagged to its process
+(`processes`) and to the task itself (`tasks`: the process id and the task
+id). This is the same step for every BPMN process in every repository, so no
+diagram has to draw it. The rule, who reads and who writes, and the warning
+on untagged entries are in [`agent-memory`](../../conduct/conduct-core/agent-memory.md#scoped-by-process-the-memory-is-read-when-the-task-starts).
+
+When you hand a task to another agent, put those entries in its prompt: a
+subagent does not reliably receive memory any other way. When the task fails
+in a new way, or you measure something the next run will need, write an entry
+tagged to the same process and task before you leave it.
+
 ## How to tell you are out of process
 
 **You are outside the process if any of these is true**, and each is cheap to
