@@ -4,7 +4,7 @@ The skills this repository publishes. Generated; edit each skill's front matter,
 
 <!-- skills:index:begin -->
 
-_275 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
+_276 skills in 22 directories, generated from each skill's front matter. `bun run cat readme:sync` rewrites this list and `readme:sync:check` fails when it is stale. Skills this repository inherits are listed by the repositories that publish them._
 
 **`skills/authoring/authoring-core/`** (17)
 
@@ -240,7 +240,7 @@ _275 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`materialize-remote`](library/skills/large-datasets/materialize-remote.md) | Landing remote content locally — the five gates, the three states, and the two purposes. |
 | [`sample-import`](library/skills/large-datasets/sample-import.md) | Testing an import of a SAMPLE of a remote source into a knowledge graph or other structured store: scope it, let materialize-remote gate it, land it in the library (permanent) or the kept,… |
 
-**`library/skills/library-core/`** (14)
+**`library/skills/library-core/`** (15)
 
 | Skill | What it is for |
 |---|---|
@@ -248,6 +248,7 @@ _275 skills in 22 directories, generated from each skill's front matter. `bun ru
 | [`asset-extraction`](library/skills/library-core/asset-extraction.md) | Reading a container — a zip, a PDF, a saved web page — into the knowledge graph. |
 | [`code-lists`](library/skills/library-core/code-lists.md) | Author, extend or consume a code list: a closed set of codes, each with a label, a definition and a source, kept as a node and published as SKOS. |
 | [`content-acquisition`](library/skills/library-core/content-acquisition.md) | Getting a resource INTO the graph in the first place — accepting one offered unprompted, or asking for one and then asking for it to be uploaded. |
+| [`ingestion-depth`](library/skills/library-core/ingestion-depth.md) | Decide how deep to ingest a source of any kind: light (a node with its metadata and provenance) or deep (its content addressable in the knowledge graph through a schema, imported or by reference). |
 | [`library-ingestion`](library/skills/library-core/library-ingestion.md) | The BASIC ingestion flow every asset takes: an upload is accepted, its metadata goes into the knowledge graph, and the asset lands in `library/<slug>/` if it is materialized. |
 | [`literature-search`](library/skills/library-core/literature-search.md) | Finding the source a node cites but does not hold — memory first, then this repository, then open-access services. |
 | [`term-disagreement`](library/skills/library-core/term-disagreement.md) | When a glossary term the extractor minted and an authorised terminology disagree — the corpus spells a concept differently from the authority, or uses a word the authority does not carry — decide… |

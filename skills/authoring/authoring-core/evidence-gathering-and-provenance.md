@@ -98,7 +98,11 @@ texts or dataset files:
 ### Step 3 — Knowledge Graph ingestion (zero unindexed scratch URLs)
 
 Every retrieved artifact is ingested into the instance's declared Knowledge
-Graph directories — never left as an unindexed URL in notes:
+Graph directories — never left as an unindexed URL in notes. Item 1 alone is a
+**light** ingestion (metadata and provenance), enough for a source that is only
+cited as a whole; items 2 and 3 are **deep** ones, needed when a claim or value
+inside the source is used
+([`ingestion-depth`](../../../library/skills/library-core/ingestion-depth.md)):
 
 1. **Bibliographic reference nodes (`references/`):** write or update a
    validated `folio-reference/v1` CSL-JSON node carrying persistent identifiers

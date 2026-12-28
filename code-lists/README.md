@@ -20,6 +20,8 @@ Part of [C@T Harness](../README.md) 0.1.0, declared as `code-lists`, holding `co
 | [`adjudication-translation-drift.json`](adjudication-translation-drift.json) | Round-trip drift outcomes |  |
 | [`adjudication-translation-passage.json`](adjudication-translation-passage.json) | Flagged translation passage outcomes |  |
 | [`concern-group.json`](concern-group.json) | Concern groups |  |
+| [`ingestion-content-mode.json`](ingestion-content-mode.json) | [Content](https://litlfred.github.io/bootstrap/schemas/#content) mode of a deep ingestion |  |
+| [`ingestion-depth.json`](ingestion-depth.json) | Ingestion depth |  |
 | [`own-namespaces.json`](own-namespaces.json) | Namespaces this project mints |  |
 | [`retired-prose-words.json`](retired-prose-words.json) | Words prose no longer uses |  |
 
