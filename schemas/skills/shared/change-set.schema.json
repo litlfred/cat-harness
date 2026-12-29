@@ -32,6 +32,50 @@
       "items": {
         "type": "string"
       }
+    },
+    "origin": {
+      "type": "object",
+      "description": "Where the change was asked for and made, so a reader can go from the pull request to the conversation behind it. Required whenever pullRequest is set. Give thread when the work ran in a project thread; otherwise say so in outside.",
+      "properties": {
+        "thread": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the project thread that asked for and drove the work."
+        },
+        "session": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the agent session that made the change."
+        },
+        "outside": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why there is no project thread, for example 'session started outside the project'. In a PR body it is written as the marker <!-- no-project-thread -->."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "thread"
+          ]
+        },
+        {
+          "required": [
+            "outside"
+          ]
+        }
+      ],
+      "additionalProperties": false
     }
+  },
+  "if": {
+    "required": [
+      "pullRequest"
+    ]
+  },
+  "then": {
+    "required": [
+      "origin"
+    ]
   }
 }

@@ -114,6 +114,20 @@
       ]
     },
     {
+      "key": "pr-names-origin-thread",
+      "label": "A pull request links the thread that asked for it",
+      "conformance": "SHALL",
+      "requirement": "Every pull request an agent opens SHALL link, in its body, the project thread that asked for and drove the work, using the attribution line its session was given, unchanged. A session with no project thread SHALL say so with the marker <!-- no-project-thread -->. A thread named in plain text, or no line at all, does not meet this. It is the origin field of the change-set contract, the output of pr-description (owner card 2026-12-29).",
+      "actors": ["authoring-agent"],
+      "successCriteria": [
+        {
+          "key": "pr-body-has-origin",
+          "criterion": "Every open pull request body contains a thread link or the no-project-thread marker.",
+          "verification": "test"
+        }
+      ]
+    },
+    {
       "key": "never-self-merge",
       "label": "An agent hands its PR to the merge manager and never merges it",
       "conformance": "SHALL",
