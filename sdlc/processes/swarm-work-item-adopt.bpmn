@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_Process_SwarmWorkItemAdopt" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="swarm-manager" name="Swarm manager"/>
+  <bpmn:collaboration id="Collaboration_Process_SwarmWorkItemAdopt">
+    <bpmn:participant id="Participant_Process_SwarmWorkItemAdopt" name="Adopt a swarm whose manager is stale" processRef="Process_SwarmWorkItemAdopt"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SwarmWorkItemAdopt" name="Adopt a swarm whose manager is stale" isExecutable="false">
+    <bpmn:documentation>Take over a swarm whose work item has not been pushed to the state branch within 30 minutes (owner ruling 2026-12-14). The stale verdict is re-read from the branch, the owner is asked unless the swarm is the adopter&#x27;s own or an heir was named, the takeover is recorded in the work item, the stalled-agent-triage reconciliation runs, and the adopter heartbeats. Nothing is deleted. Skill swarm-work-item; tools swarm-liveness and swarm-heartbeat.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_SwarmWorkItemAdopt">
+      <bpmn:lane id="Lane_Manager" name="Swarm manager" partitionElementRef="swarm-manager">
+        <bpmn:documentation>Swarm manager: the swarm manager, or the agent adopting its swarm.</bpmn:documentation>
+        <bpmn:flowNodeRef>Adopt_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_Reread</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_GwStill</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_GwYes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_Beat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt_EndNo</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Adopt_Start" name="A swarm work item reads stale">
+      <bpmn:outgoing>AFlow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Adopt_Reread" name="Re-read the verdict from the state branch">
+      <bpmn:documentation>Fetch again and run swarm:liveness --ref FETCH_HEAD. Only a stale verdict read from the branch may be acted on.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_1</bpmn:incoming>
+      <bpmn:outgoing>AFlow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Adopt_GwStill" name="Still stale?">
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_2</bpmn:incoming>
+      <bpmn:outgoing>AFlow_3</bpmn:outgoing>
+      <bpmn:outgoing>AFlow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Adopt_Ask" name="Ask the owner, unless own swarm or named heir">
+      <bpmn:documentation>Adoption changes who drives someone else&#x27;s work: a decision card with the item, its age and what is in flight.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="interaction-modality"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_3</bpmn:incoming>
+      <bpmn:outgoing>AFlow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Adopt_GwYes" name="Adoption approved?">
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_5</bpmn:incoming>
+      <bpmn:outgoing>AFlow_6</bpmn:outgoing>
+      <bpmn:outgoing>AFlow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Adopt_Record" name="Record the takeover and reconcile">
+      <bpmn:documentation>Log who, when, the stale age and the previous manager in the work item; set Manager to yourself; run stalled-agent-triage section 0b before dispatching.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="stalled-agent-triage"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_6</bpmn:incoming>
+      <bpmn:outgoing>AFlow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Adopt_Beat" name="Heartbeat and push" calledElement="Process_SwarmWorkItemHeartbeat">
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>AFlow_8</bpmn:incoming>
+      <bpmn:outgoing>AFlow_9</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Adopt_End" name="Swarm adopted">
+      <bpmn:incoming>AFlow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Adopt_EndNo" name="Not adopted">
+      <bpmn:documentation>The manager pushed again, or the owner declined. Nothing changes.</bpmn:documentation>
+      <bpmn:incoming>AFlow_4</bpmn:incoming>
+      <bpmn:incoming>AFlow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="AFlow_1" sourceRef="Adopt_Start" targetRef="Adopt_Reread"/>
+    <bpmn:sequenceFlow id="AFlow_2" sourceRef="Adopt_Reread" targetRef="Adopt_GwStill"/>
+    <bpmn:sequenceFlow id="AFlow_3" name="Yes" sourceRef="Adopt_GwStill" targetRef="Adopt_Ask"/>
+    <bpmn:sequenceFlow id="AFlow_4" name="No" sourceRef="Adopt_GwStill" targetRef="Adopt_EndNo"/>
+    <bpmn:sequenceFlow id="AFlow_5" sourceRef="Adopt_Ask" targetRef="Adopt_GwYes"/>
+    <bpmn:sequenceFlow id="AFlow_6" name="Yes" sourceRef="Adopt_GwYes" targetRef="Adopt_Record"/>
+    <bpmn:sequenceFlow id="AFlow_7" name="No" sourceRef="Adopt_GwYes" targetRef="Adopt_EndNo"/>
+    <bpmn:sequenceFlow id="AFlow_8" sourceRef="Adopt_Record" targetRef="Adopt_Beat"/>
+    <bpmn:sequenceFlow id="AFlow_9" sourceRef="Adopt_Beat" targetRef="Adopt_End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_SwarmWorkItemAdopt">
+    <bpmndi:BPMNPlane id="Plane_Process_SwarmWorkItemAdopt" bpmnElement="Collaboration_Process_SwarmWorkItemAdopt">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_SwarmWorkItemAdopt" bpmnElement="Participant_Process_SwarmWorkItemAdopt" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1390" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1360" height="380"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_Start" bpmnElement="Adopt_Start">
+        <dc:Bounds x="192" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="150" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_Reread" bpmnElement="Adopt_Reread">
+        <dc:Bounds x="300" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_GwStill" bpmnElement="Adopt_GwStill" isMarkerVisible="true">
+        <dc:Bounds x="485" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="450" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_Ask" bpmnElement="Adopt_Ask">
+        <dc:Bounds x="600" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_GwYes" bpmnElement="Adopt_GwYes" isMarkerVisible="true">
+        <dc:Bounds x="785" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="199" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_Record" bpmnElement="Adopt_Record">
+        <dc:Bounds x="900" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_Beat" bpmnElement="Adopt_Beat">
+        <dc:Bounds x="1050" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_End" bpmnElement="Adopt_End">
+        <dc:Bounds x="1242" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Adopt_EndNo" bpmnElement="Adopt_EndNo">
+        <dc:Bounds x="942" y="302" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="900" y="342" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_AFlow_1" bpmnElement="AFlow_1">
+        <di:waypoint x="228" y="170"/>
+        <di:waypoint x="300" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_2" bpmnElement="AFlow_2">
+        <di:waypoint x="420" y="170"/>
+        <di:waypoint x="485" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_3" bpmnElement="AFlow_3">
+        <di:waypoint x="535" y="170"/>
+        <di:waypoint x="600" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_4" bpmnElement="AFlow_4">
+        <di:waypoint x="510" y="195"/>
+        <di:waypoint x="510" y="320"/>
+        <di:waypoint x="942" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_5" bpmnElement="AFlow_5">
+        <di:waypoint x="720" y="170"/>
+        <di:waypoint x="785" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_6" bpmnElement="AFlow_6">
+        <di:waypoint x="835" y="170"/>
+        <di:waypoint x="900" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_7" bpmnElement="AFlow_7">
+        <di:waypoint x="810" y="195"/>
+        <di:waypoint x="810" y="320"/>
+        <di:waypoint x="942" y="320"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_8" bpmnElement="AFlow_8">
+        <di:waypoint x="1020" y="170"/>
+        <di:waypoint x="1050" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_AFlow_9" bpmnElement="AFlow_9">
+        <di:waypoint x="1170" y="170"/>
+        <di:waypoint x="1242" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

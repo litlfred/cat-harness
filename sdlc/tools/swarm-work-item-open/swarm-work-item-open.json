@@ -1,0 +1,101 @@
+{
+  "$schema": "tool-definition/v1",
+  "tool": {
+    "id": "swarm-work-item-open",
+    "title": "Open or resume a swarm's handover work item under the swarm-management milestone",
+    "description": "Find the swarm-management milestone (tag `swarm-management`, else title `Swarm management`) or create it, then find this swarm's work item under it by exact title or create it as an in-progress `task` carrying the handover template: goal, manager, cadence, exit criteria, lanes and sections, open questions, a Peers region and a keeper log. Idempotent: re-running never mints a duplicate milestone or work item. The caller pushes the result (`bun run cat state:push`).",
+    "install": {
+      "none": true
+    },
+    "invoke": {
+      "shell": "bun run cat swarm:open"
+    },
+    "io": {
+      "inputs": [
+        {
+          "name": "title",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "The swarm work item's title: the swarm's goal, not the session.",
+          "required": true,
+          "arg": {
+            "flag": "--title"
+          }
+        },
+        {
+          "name": "manager",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "The managing thread or session, by link.",
+          "required": false,
+          "arg": {
+            "flag": "--manager"
+          }
+        },
+        {
+          "name": "goal",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "One-line goal written into the template; default the title.",
+          "required": false,
+          "arg": {
+            "flag": "--goal"
+          }
+        },
+        {
+          "name": "milestone",
+          "schema": {
+            "$type": "BeanId"
+          },
+          "description": "The swarm-management milestone; default the milestone tagged `swarm-management`, else the one titled `Swarm management`.",
+          "required": false,
+          "arg": {
+            "flag": "--milestone"
+          }
+        },
+        {
+          "name": "root",
+          "schema": {
+            "$type": "RepoPath"
+          },
+          "description": "Checkout whose `.beans.yml` names the work-plan store; default the current directory.",
+          "required": false,
+          "arg": {
+            "flag": "--root"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "work-item",
+          "schema": {
+            "$type": "BeanId"
+          },
+          "description": "The swarm work item opened or found, and the milestone it sits under."
+        }
+      ]
+    },
+    "satisfies": [
+      "swarm-work-item",
+      "swarm-monitor"
+    ],
+    "selection": {
+      "when": "When a swarm manager starts a swarm, or adopts one that has no work item under the swarm-management milestone.",
+      "limits": "Writes the mounted store only; it does not push. Needs the work-plan store mounted (`bun run cat state:mount`).",
+      "cost": "Under a second: one read of the store and at most two file writes."
+    },
+    "requires": {
+      "runtime": [
+        "bun",
+        "git"
+      ],
+      "network": false
+    },
+    "subprocesses": [
+      "swarm-work-item-open"
+    ]
+  }
+}

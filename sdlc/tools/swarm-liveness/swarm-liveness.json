@@ -1,0 +1,120 @@
+{
+  "$schema": "tool-definition/v1",
+  "tool": {
+    "id": "swarm-liveness",
+    "title": "Check which swarm managers are live and which are stale (not pushed within 30 minutes)",
+    "description": "Lists every in-progress work item under the swarm-management milestone with its age, read from a git ref of the work-plan state branch (`--ref`) or from the mount, and marks each live or STALE by whether its `updated_at` is within the window (default 30 minutes). An item with no readable date is stale. Exit 0 all live, 1 at least one stale, 2 could not determine (an unreadable store or ref is never reported as all live).",
+    "install": {
+      "none": true
+    },
+    "invoke": {
+      "shell": "bun run cat swarm:liveness"
+    },
+    "io": {
+      "inputs": [
+        {
+          "name": "ref",
+          "schema": {
+            "$type": "Branch"
+          },
+          "description": "Git ref of the state branch to read, for example `FETCH_HEAD` after `git fetch --depth=1 origin cat/cat-harness/beans`; default the mounted store.",
+          "required": false,
+          "arg": {
+            "flag": "--ref"
+          }
+        },
+        {
+          "name": "milestone",
+          "schema": {
+            "$type": "BeanId"
+          },
+          "description": "The swarm-management milestone; default the milestone tagged `swarm-management`, else the one titled `Swarm management`.",
+          "required": false,
+          "arg": {
+            "flag": "--milestone"
+          }
+        },
+        {
+          "name": "now",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "RFC 3339 instant to measure ages from; default the current time.",
+          "required": false,
+          "arg": {
+            "flag": "--now"
+          }
+        },
+        {
+          "name": "window-min",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "Minutes after which an unpushed work item is stale; default 30 (owner ruling 2026-12-14).",
+          "required": false,
+          "arg": {
+            "flag": "--window-min"
+          }
+        },
+        {
+          "name": "json",
+          "schema": {
+            "$type": "Flag"
+          },
+          "description": "Print the verdicts as JSON.",
+          "required": false,
+          "arg": {
+            "flag": "--json"
+          }
+        },
+        {
+          "name": "root",
+          "schema": {
+            "$type": "RepoPath"
+          },
+          "description": "Checkout whose `.beans.yml` names the work-plan store; default the current directory.",
+          "required": false,
+          "arg": {
+            "flag": "--root"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "verdicts",
+          "schema": {
+            "$type": "Text"
+          },
+          "description": "One line (or JSON record) per swarm work item: id, age in minutes, live or STALE, title."
+        }
+      ]
+    },
+    "satisfies": [
+      "swarm-work-item",
+      "stalled-agent-triage",
+      "swarm-monitor"
+    ],
+    "selection": {
+      "when": "At every heartbeat (to find active peers), before adopting a swarm (to confirm its manager is stale on the branch), and in status reports.",
+      "limits": "Reading with `--ref` needs a fetch of the state branch first; without it the mount is read and may be older than the branch.",
+      "cost": "Under two seconds: one shallow fetch and one `git ls-tree` plus a `git show` per work item."
+    },
+    "requires": {
+      "runtime": [
+        "bun",
+        "git"
+      ],
+      "network": true
+    },
+    "subprocesses": [
+      "swarm-peer-check",
+      "swarm-work-item-adopt"
+    ],
+    "remedies": [
+      {
+        "host": "github.com",
+        "none": "Run against the mounted store (omit `--ref`) and say the answer is read from the mount, not the branch; push once the forge is reachable again."
+      }
+    ]
+  }
+}

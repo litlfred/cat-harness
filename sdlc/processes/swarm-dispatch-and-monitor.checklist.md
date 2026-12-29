@@ -17,7 +17,7 @@ Binds or cold-resumes any multi-agent swarm on a parent Swarm Work Item (epic or
 - Who: the `Coordinator` lane (role `session-coordinator`).
 - Skill: `bean-coordination`.
 - What: Query beans for an active parent Swarm Work Item (epic or milestone, parameterized by --epic-id or --swarm-title; check before creating).
-- Record it: `workflow_complete` with `node: "Task_InitOrClaimSwarmEpic"`.
+- A subprocess (`Process_SwarmWorkItemOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `Swarm_Decompose` (Decompose disjoint sub-beans)
 
 ### 2. Decompose disjoint sub-beans (`Swarm_Decompose`)

@@ -106,6 +106,8 @@ Apply this matrix when assigning models across swarm sub-beans:
 
 ## Bind a parent Swarm Work Item, then decompose into sub-beans
 
+The swarm manager also opens its own work item under the single "Swarm management" milestone (found or created), keeps it as the handover document, pushes it at least every 30 minutes, and checks the milestone for other live swarm managers ([`swarm-work-item`](swarm-work-item.md), `Process_SwarmWorkItemOpen`, owner 2026-12-14).
+
 Starting a swarm is itself a **parent Swarm Work Item** (`--type epic` or `--type milestone` in `beans`, parameterized over any goal — for example, a `'Stability'` epic for repository stabilization and merge draining, a proof-closure epic, a graph-detangling epic, a literature-audit epic, or an outreach epic). Before launching workers (`Task_InitOrClaimSwarmEpic` in [`sdlc/processes/swarm-dispatch-and-monitor.bpmn`](../../processes/swarm-dispatch-and-monitor.bpmn)), check `beans` before creating, claim or resume the parent Swarm Work Item, and record:
 
 - **Measurable Acceptance Criteria / End State (`EC-1..EC-k`):** explicit exit gates defining when the swarm is done;

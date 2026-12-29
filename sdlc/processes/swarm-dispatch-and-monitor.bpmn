@@ -64,8 +64,8 @@
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
 
-    <bpmn:task id="Task_InitOrClaimSwarmEpic" name="Bind or resume swarm epic">
-      <bpmn:documentation>Query beans for an active parent Swarm Work Item (epic or milestone, parameterized by --epic-id or --swarm-title; check before creating). On cold takeover after a stall, read its Cold-Start Handover Runbook first; otherwise define measurable exit criteria (EC-1..EC-k), structured child queues (completed, active, queued, idle-backlog), and user-selected status cadence (on-demand vs periodic).</bpmn:documentation>
+    <bpmn:callActivity id="Task_InitOrClaimSwarmEpic" calledElement="Process_SwarmWorkItemOpen" name="Bind or resume swarm epic">
+      <bpmn:documentation>Query beans for an active parent Swarm Work Item (epic or milestone, parameterized by --epic-id or --swarm-title; check before creating). On cold takeover after a stall, read its Cold-Start Handover Runbook first; otherwise define measurable exit criteria (EC-1..EC-k), structured child queues (completed, active, queued, idle-backlog), and user-selected status cadence (on-demand vs periodic). Calls Process_SwarmWorkItemOpen: the swarm manager finds or creates the single Swarm management milestone and opens (or resumes) its own swarm work item under it, which is the handover document (skill swarm-work-item, tool swarm-work-item-open; owner 2026-12-14).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="bean-coordination"/>
         <cat-harness.processes:bean op="note"/>
@@ -75,7 +75,7 @@
       <bpmn:dataOutputAssociation id="DOA_InitSwarmEpic">
         <bpmn:targetRef>DSR_work_plan</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:task>
+    </bpmn:callActivity>
 
     <bpmn:task id="Swarm_Decompose" name="Decompose disjoint sub-beans">
       <bpmn:documentation>Verify that a swarm is justified over serial execution (swarm-management), partition the goal into child work items with disjoint writable paths (or persistent deep-niche domains for research agents, with cross-fertilization fan-out reserved for interface questions), explicit Done-when criteria, and non-compute-heavy idle-backlog items, and size worker count, model tiers (cost-aware routing), and host concurrency bounds.</bpmn:documentation>

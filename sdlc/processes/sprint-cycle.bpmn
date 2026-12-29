@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/v0/processes/ns/"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/v0/processes/ns/"
+                  id="Definitions_Process_SprintCycle" targetNamespace="https://litlfred.github.io/folio-assistant/workflows"
+                  exporter="folio-assistant" exporterVersion="1">
+  <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
+  <bpmn:resource id="swarm-manager" name="Swarm manager"/>
+  <bpmn:resource id="merge-steward" name="Merge steward"/>
+  <bpmn:collaboration id="Collaboration_Process_SprintCycle">
+    <bpmn:participant id="Participant_Process_SprintCycle" name="Sprint cycle: open, merge train, handover and a near-final build" processRef="Process_SprintCycle"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SprintCycle" name="Sprint cycle: open, merge train, handover and a near-final build" isExecutable="false">
+    <bpmn:documentation>A sprint is one pass of a swarm from goal to a verified near-final build (owner 2026-11-29 19:38Z: "i want a near final build on current sprint ... create sprint cycles w/ swarm manager, handover"). The swarm manager opens it in the swarm work item, the merge steward runs the merge train, the handover is pushed at least every 30 minutes because sessions end without warning, and the sprint closes with one re-pin and one build from that main. Skills swarm-work-item, swarm-monitor, merge-manager-watcher, publication-engine; work item qou-spr1.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="strict"/>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="LaneSet_Process_SprintCycle">
+      <bpmn:lane id="Lane_Manager" name="Swarm manager" partitionElementRef="swarm-manager">
+        <bpmn:documentation>Swarm manager: names the sprint, keeps the handover, closes the sprint.</bpmn:documentation>
+        <bpmn:flowNodeRef>Sprint_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Plan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Beat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_GwDone</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Steward" name="Merge steward" partitionElementRef="merge-steward">
+        <bpmn:documentation>Merge steward: the one merge-train owner for the sprint; re-pins and requests the build.</bpmn:documentation>
+        <bpmn:flowNodeRef>Sprint_Train</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Repin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_Build</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sprint_GwBuild</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Sprint_Start" name="Owner asks for a sprint, or the last sprint closed">
+      <bpmn:documentation>Abrupt shutdown is the normal case (owner 2026-11-29): any agent can start here from the swarm work item alone.</bpmn:documentation>
+      <bpmn:outgoing>SFlow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="Sprint_Open" name="Open or adopt the swarm work item" calledElement="Process_SwarmWorkItemOpen">
+      <bpmn:documentation>The sprint&#x27;s handover document is the swarm work item under the swarm-management milestone. Adopt it if a manager is stale.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_1</bpmn:incoming>
+      <bpmn:outgoing>SFlow_2</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="Sprint_Plan" name="Name the sprint goal, threads and merge-train owner">
+      <bpmn:documentation>Write in the work item: the sprint goal, the threads with their PRs, and the one merge steward who runs the train (owner 2026-11-29 17:39Z: merge train so things do not collide).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-monitor"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_2</bpmn:incoming>
+      <bpmn:outgoing>SFlow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Sprint_Train" name="Run the merge train" calledElement="Process_MergeTrain">
+      <bpmn:documentation>Threads open PRs and mark them ready; only the train merges, green only. Re-pin at most every 15 minutes. Each merge and re-pin is logged as it happens.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_3</bpmn:incoming>
+      <bpmn:incoming>SFlow_6</bpmn:incoming>
+      <bpmn:outgoing>SFlow_4</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Sprint_Beat" name="Heartbeat the handover" calledElement="Process_SwarmWorkItemHeartbeat">
+      <bpmn:documentation>Update and push the work item at least every 30 minutes, with the idle sweep and slot waitlist (swarm-monitor §5).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_4</bpmn:incoming>
+      <bpmn:outgoing>SFlow_5</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Sprint_GwDone" name="Sprint goal met, or owner closes the sprint?">
+      <bpmn:documentation>No while ready PRs or sprint threads remain; yes when the goal is met or the owner closes it.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-monitor"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_5</bpmn:incoming>
+      <bpmn:outgoing>SFlow_6</bpmn:outgoing>
+      <bpmn:outgoing>SFlow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Sprint_Repin" name="Re-pin once">
+      <bpmn:documentation>One re-pin of the platform layers after the last merge of the sprint.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="merge-manager-watcher"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_7</bpmn:incoming>
+      <bpmn:outgoing>SFlow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Sprint_Build" name="Build the site and PDF from that main">
+      <bpmn:documentation>One near-final build from the re-pinned main, through the publication lane (members never dispatch a build themselves).</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="publication-engine"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_8</bpmn:incoming>
+      <bpmn:incoming>SFlow_11</bpmn:incoming>
+      <bpmn:outgoing>SFlow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Sprint_GwBuild" name="Build verified?">
+      <bpmn:documentation>Yes when the build ran on the re-pinned main sha and its artefacts are there. No: fix on main through the train and build again.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="publication-engine"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_9</bpmn:incoming>
+      <bpmn:outgoing>SFlow_10</bpmn:outgoing>
+      <bpmn:outgoing>SFlow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Sprint_Close" name="Close the sprint in the work item">
+      <bpmn:documentation>Record the sprint result, the main sha, the build link and what carries over to the next sprint; push it.</bpmn:documentation>
+      <bpmn:extensionElements><bootstrap.processes:skill ref="swarm-work-item"/><cat-harness.processes:bean op="note"/></bpmn:extensionElements>
+      <bpmn:incoming>SFlow_10</bpmn:incoming>
+      <bpmn:outgoing>SFlow_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Sprint_End" name="Sprint closed with a verified build">
+      <bpmn:incoming>SFlow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFlow_1" sourceRef="Sprint_Start" targetRef="Sprint_Open"/>
+    <bpmn:sequenceFlow id="SFlow_2" sourceRef="Sprint_Open" targetRef="Sprint_Plan"/>
+    <bpmn:sequenceFlow id="SFlow_3" sourceRef="Sprint_Plan" targetRef="Sprint_Train"/>
+    <bpmn:sequenceFlow id="SFlow_4" sourceRef="Sprint_Train" targetRef="Sprint_Beat"/>
+    <bpmn:sequenceFlow id="SFlow_5" sourceRef="Sprint_Beat" targetRef="Sprint_GwDone"/>
+    <bpmn:sequenceFlow id="SFlow_6" name="No" sourceRef="Sprint_GwDone" targetRef="Sprint_Train"/>
+    <bpmn:sequenceFlow id="SFlow_7" name="Yes" sourceRef="Sprint_GwDone" targetRef="Sprint_Repin"/>
+    <bpmn:sequenceFlow id="SFlow_8" sourceRef="Sprint_Repin" targetRef="Sprint_Build"/>
+    <bpmn:sequenceFlow id="SFlow_9" sourceRef="Sprint_Build" targetRef="Sprint_GwBuild"/>
+    <bpmn:sequenceFlow id="SFlow_10" name="Yes" sourceRef="Sprint_GwBuild" targetRef="Sprint_Close"/>
+    <bpmn:sequenceFlow id="SFlow_11" name="No, fix and rebuild" sourceRef="Sprint_GwBuild" targetRef="Sprint_Build"/>
+    <bpmn:sequenceFlow id="SFlow_12" sourceRef="Sprint_Close" targetRef="Sprint_End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_SprintCycle">
+    <bpmndi:BPMNPlane id="Plane_Process_SprintCycle" bpmnElement="Collaboration_Process_SprintCycle">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_SprintCycle" bpmnElement="Participant_Process_SprintCycle" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="1540" height="440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="1510" height="220"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Steward" bpmnElement="Lane_Steward" isHorizontal="true">
+        <dc:Bounds x="90" y="280" width="1510" height="220"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Start" bpmnElement="Sprint_Start">
+        <dc:Bounds x="170" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="128" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Open" bpmnElement="Sprint_Open">
+        <dc:Bounds x="240" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Plan" bpmnElement="Sprint_Plan">
+        <dc:Bounds x="390" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Train" bpmnElement="Sprint_Train">
+        <dc:Bounds x="540" y="350" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Beat" bpmnElement="Sprint_Beat">
+        <dc:Bounds x="690" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_GwDone" bpmnElement="Sprint_GwDone" isMarkerVisible="true">
+        <dc:Bounds x="850" y="145" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="815" y="101" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Repin" bpmnElement="Sprint_Repin">
+        <dc:Bounds x="930" y="350" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Build" bpmnElement="Sprint_Build">
+        <dc:Bounds x="1080" y="350" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_GwBuild" bpmnElement="Sprint_GwBuild" isMarkerVisible="true">
+        <dc:Bounds x="1235" y="365" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="321" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_Close" bpmnElement="Sprint_Close">
+        <dc:Bounds x="1320" y="130" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sprint_End" bpmnElement="Sprint_End">
+        <dc:Bounds x="1500" y="152" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1458" y="192" width="120" height="40"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_SFlow_1" bpmnElement="SFlow_1">
+        <di:waypoint x="206" y="170"/>
+        <di:waypoint x="240" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_2" bpmnElement="SFlow_2">
+        <di:waypoint x="360" y="170"/>
+        <di:waypoint x="390" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_3" bpmnElement="SFlow_3">
+        <di:waypoint x="510" y="170"/>
+        <di:waypoint x="525" y="170"/>
+        <di:waypoint x="525" y="390"/>
+        <di:waypoint x="540" y="390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_4" bpmnElement="SFlow_4">
+        <di:waypoint x="660" y="390"/>
+        <di:waypoint x="675" y="390"/>
+        <di:waypoint x="675" y="170"/>
+        <di:waypoint x="690" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_5" bpmnElement="SFlow_5">
+        <di:waypoint x="810" y="170"/>
+        <di:waypoint x="850" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_6" bpmnElement="SFlow_6">
+        <di:waypoint x="875" y="195"/>
+        <di:waypoint x="875" y="470"/>
+        <di:waypoint x="600" y="470"/>
+        <di:waypoint x="600" y="430"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_7" bpmnElement="SFlow_7">
+        <di:waypoint x="900" y="170"/>
+        <di:waypoint x="915" y="170"/>
+        <di:waypoint x="915" y="390"/>
+        <di:waypoint x="930" y="390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_8" bpmnElement="SFlow_8">
+        <di:waypoint x="1050" y="390"/>
+        <di:waypoint x="1080" y="390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_9" bpmnElement="SFlow_9">
+        <di:waypoint x="1200" y="390"/>
+        <di:waypoint x="1235" y="390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_10" bpmnElement="SFlow_10">
+        <di:waypoint x="1285" y="390"/>
+        <di:waypoint x="1302" y="390"/>
+        <di:waypoint x="1302" y="170"/>
+        <di:waypoint x="1320" y="170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_11" bpmnElement="SFlow_11">
+        <di:waypoint x="1260" y="415"/>
+        <di:waypoint x="1260" y="470"/>
+        <di:waypoint x="1140" y="470"/>
+        <di:waypoint x="1140" y="430"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_SFlow_12" bpmnElement="SFlow_12">
+        <di:waypoint x="1440" y="170"/>
+        <di:waypoint x="1500" y="170"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

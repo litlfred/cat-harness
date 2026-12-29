@@ -48,6 +48,8 @@ worth more than a complete one that never lands.
 
 ## Where it goes
 
+**A swarm manager's handover is its swarm work item** under the "Swarm management" milestone, not a note: it is updated in place and pushed at least every 30 minutes, so its age tells others whether the manager is live ([`swarm-work-item`](swarm-work-item.md), owner 2026-12-14). Everyone else uses a note as below.
+
 A work item note on the work item you are working, or on its epic if you hold several:
 
 ```sh
