@@ -15,12 +15,13 @@
     <bpmn:participant id="Participant_CodeStrangulation" name="Code strangulation: move a backlog across a line that only drains" processRef="Process_CodeStrangulation"/>
   </bpmn:collaboration>
   <bpmn:process id="Process_CodeStrangulation" name="Code strangulation: move a backlog across a line that only drains" isExecutable="false">
-    <bpmn:documentation>The general code-strangulation process: how any repository moves a backlog across a line that only drains, without the line regrowing. A strangler STARTS with its ratchet (a script with --check and --selftest, a drain-only baseline and a strict row in the gate runner), the backlog is moved across it in small PRs, and the baseline only shrinks. Which shard to move next is not chosen by hand: it is ranked with the graph-detanglement skill (downstream counts, cut points, import cycles). Each concrete strangler is a sub-process of a domain process; Process_LeanStrangler (folio-assistant-sci) is the Lean one, and a repository&#x27;s milestones are INSTANCES of this process, recorded in a registry of the repository&#x27;s own.&#10;&#10;Why the gate is in the merge queue: every strangler that reached zero regrew when nothing ran its ratchet as work landed. Only a NEW crossing, or baseline growth without a designed-admit line, blocks a merge; the backlog never does.</bpmn:documentation>
+    <bpmn:documentation>The general code-strangulation process: how any repository moves a backlog across a line that only drains, without the line regrowing. A strangler STARTS with its ratchet (a script with --check and --selftest, a drain-only baseline and a strict row in the gate runner), the backlog is moved across it in small PRs, and the baseline only shrinks. Which shard to move next is not chosen by hand: it is ranked with the graph-detanglement skill (downstream counts, cut points, import cycles). Each concrete strangler is a sub-process of a domain process; Process_LeanStrangler (in the Lean domain&#x27;s layer) is the Lean one, and a repository&#x27;s milestones are INSTANCES of this process, recorded in a registry of the repository&#x27;s own.&#10;&#10;Why the gate is in the merge queue: every strangler that reached zero regrew when nothing ran its ratchet as work landed. Only a NEW crossing, or baseline growth without a designed-admit line, blocks a merge; the backlog never does.</bpmn:documentation>
     <bpmn:extensionElements>
       <cat-harness.processes:policy enforcement="strict"/>
     </bpmn:extensionElements>
     <bpmn:laneSet id="LaneSet_CodeStrangulation">
       <bpmn:lane id="L_Agent" name="Authoring agent" partitionElementRef="authoring-agent">
+        <bpmn:documentation>Names the line and its ratchet, ranks the shards, moves one shard per pull request, runs the ratchet diff on each head, and re-ranks what is left until the baseline is empty. It asks the owner whenever the shape or the order is the owner&#x27;s call.</bpmn:documentation>
         <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Line</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_Detangle</bpmn:flowNodeRef>
@@ -33,9 +34,11 @@
         <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Owner" name="User" partitionElementRef="user">
+        <bpmn:documentation>The owner, who settles the shape of the strangler or the order of its shards when the agent puts that question on a card.</bpmn:documentation>
         <bpmn:flowNodeRef>C_Ask</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="L_Steward" name="Merge steward" partitionElementRef="merge-steward">
+        <bpmn:documentation>Holds the merge queue to the ratchet: a pull request that adds a new crossing or grows the baseline is refused, and one that does not is merged.</bpmn:documentation>
         <bpmn:flowNodeRef>X_Cross</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>C_Merge</bpmn:flowNodeRef>
       </bpmn:lane>

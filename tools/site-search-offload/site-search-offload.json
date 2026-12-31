@@ -8,7 +8,7 @@
       "none": true
     },
     "invoke": {
-      "shell": "bun run cat-harness-tools/scripts/search-offload.ts --dir _site --repo ."
+      "shell": "bun run cat search:offload --dir _site --repo ."
     },
     "io": {
       "inputs": [
