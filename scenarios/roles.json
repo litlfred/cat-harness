@@ -653,7 +653,7 @@
     },
     {
       "id": "work-plan",
-      "title": "Work plan (beans)",
+      "title": "Work plan (work items)",
       "description": "The shared store. A MECHANICAL role: tasks act ON it and a reader needs to see where the plan is touched, and its skills are the contract the store is held to.",
       "actorKinds": [
         "system"

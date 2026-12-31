@@ -10,7 +10,7 @@
                   exporter="folio-assistant" exporterVersion="1">
   <bpmn:import namespace="https://litlfred.github.io/bootstrap/v0/processes/ns/" location="https://litlfred.github.io/bootstrap/v0/processes/ns.jsonld" importType="http://www.w3.org/ns/json-ld"/>
   <bpmn:resource id="swarm-monitor" name="Swarm monitor"/>
-  <bpmn:resource id="work-plan" name="Work plan (beans)"/>
+  <bpmn:resource id="work-plan" name="Work plan (work items)"/>
   <bpmn:collaboration id="Collaboration_Process_SwarmMonitorSweep">
     <bpmn:participant id="Participant_Process_SwarmMonitorSweep" name="Swarm monitor sweep and handover sync" processRef="Process_SwarmMonitorSweep"/>
   </bpmn:collaboration>
@@ -139,7 +139,7 @@
 
     <bpmn:dataObject id="DataObject_HandoverRunbook"/>
     <bpmn:dataObjectReference id="DOR_HandoverRunbook" name="Cold-start handover runbook" dataObjectRef="DataObject_HandoverRunbook"/>
-    <bpmn:dataStoreReference id="DSR_work_plan" name="Work plan (beans)" dataStoreRef="work-plan"/>
+    <bpmn:dataStoreReference id="DSR_work_plan" name="Work plan (work items)" dataStoreRef="work-plan"/>
 
     <bpmn:sequenceFlow id="SFlow_1" sourceRef="Sweep_Start" targetRef="Mon_Sweep"/>
     <bpmn:sequenceFlow id="SFlow_2" sourceRef="Mon_Sweep" targetRef="Mon_GwHealthy"/>

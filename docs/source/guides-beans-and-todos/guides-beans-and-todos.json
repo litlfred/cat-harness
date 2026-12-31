@@ -3,7 +3,7 @@
   "builder": "webpage",
   "data": {
     "slug": "guides/beans-and-todos",
-    "title": "Beans and todos",
+    "title": "Work items and todos",
     "documents": [
       "beans",
       "todos"
@@ -21,12 +21,12 @@
       },
       {
         "id": "the-agent-bean-lifecycle",
-        "title": "The agent bean lifecycle",
+        "title": "The agent work item lifecycle",
         "block": "the-agent-bean-lifecycle"
       },
       {
         "id": "never-delete",
-        "title": "A bean is never deleted",
+        "title": "A work item is never deleted",
         "block": "never-delete"
       },
       {

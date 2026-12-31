@@ -11,9 +11,9 @@
   <bpmn:resource id="authoring-agent" name="Authoring agent"/>
   <bpmn:resource id="business-analyst" name="Business analyst"/>
   <bpmn:collaboration id="Collaboration_Process_CRDM_Signoff">
-    <bpmn:participant id="Participant_Process_CRDM_Signoff" name="CRDM Phase 5 — beans and sign-off" processRef="Process_CRDM_Signoff"/>
+    <bpmn:participant id="Participant_Process_CRDM_Signoff" name="CRDM Phase 5 — work items and sign-off" processRef="Process_CRDM_Signoff"/>
   </bpmn:collaboration>
-  <bpmn:process id="Process_CRDM_Signoff" name="CRDM Phase 5 — beans and sign-off" isExecutable="false">
+  <bpmn:process id="Process_CRDM_Signoff" name="CRDM Phase 5 — work items and sign-off" isExecutable="false">
     <bpmn:documentation>The approved requirements become work-plan items, the BA signs off, and the branch is announced on the issue. The announcement is on the single edge into delivery, so the three loops back into implementation do not re-announce.</bpmn:documentation>
     <bpmn:extensionElements>
       <cat-harness.processes:policy enforcement="strict"/>
@@ -39,7 +39,7 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_Process_CRDM_Signoff" name="Phase begins"/>
-    <bpmn:task id="A_CreateBeans" name="Phase 5: Create beans">
+    <bpmn:task id="A_CreateBeans" name="Phase 5: Create work items">
       <bpmn:documentation>The agent mints the implementation beans itself with
 `beans create`, running the exact-title existence check first. The engine has
 no `create` op — it claims, notes and resolves the instance's OWN bean — so
@@ -120,7 +120,7 @@ The default creates NOTHING. An agent that decides on its own that a requirement
       <bpmn:outgoing>SF_Kg_3</bpmn:outgoing>
       <bpmn:outgoing>SF_Kg_None</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="A_RecordKg" name="Run placement, file a bean">
+    <bpmn:serviceTask id="A_RecordKg" name="Run placement, file a work item">
       <bpmn:documentation>The offer produces a DECISION, not a node. `placement` then decides layer, graph and node kind — it is the step that catches a hardcoded path or a literal naming one folio — and the authoring itself becomes a bean, because work here is a bean before it is a file.
 
 `op="note"` and not `create`, for the reason `A_CreateBeans` above states: the engine has no `create` op — it claims, notes and resolves the instance's OWN bean. The agent mints the authoring bean itself with `beans create`, running the exact-title existence check first, and what this step records is a note that the decision was taken.</bpmn:documentation>

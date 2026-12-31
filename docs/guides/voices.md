@@ -39,7 +39,13 @@ from an agent.
 
 ## Activation
 
-To activate voices, list them in your `folio.config.json` under `voices.active[]`.
+Ask your agent to enable the editorial voices you want for your folio (for
+example, *"Activate the WHO editorial voice for this folio"*). The agent records
+them in `folio.config.json` under `voices.active[]`. Platform docs themselves
+carry no voice (`voices.active[]` is empty or absent).
+
+<details markdown="1">
+<summary><strong>Do it yourself — configure <code>folio.config.json</code> directly</strong></summary>
 
 ```json
 {
@@ -52,14 +58,14 @@ To activate voices, list them in your `folio.config.json` under `voices.active[]
 }
 ```
 
-Platform docs themselves carry no voice, meaning their `voices.active[]` array is empty or absent.
+</details>
 
 ## The authoring cycle
 
 Voices are designed to be part of the entire document lifecycle:
 
-- **Before writing:** Follow the [voice-authoring-guidance](../../skills/authoring/authoring-core/voice-authoring-guidance.md) skill, because honouring terminology and stylistic rules as you type is cheaper than retrofitting them.
-- **After writing:** Use the [voice-overlay-review](../../skills/authoring/authoring-core/voice-overlay-review.md) skill. This reviews your blocks against the rules of your active voices and places findings on the QA sidecar.
+- **Before writing:** Your agent follows the [voice-authoring-guidance](../../skills/authoring/authoring-core/voice-authoring-guidance.md) skill while drafting, because honouring terminology and stylistic rules upfront is cheaper than retrofitting them.
+- **After writing:** Ask your agent to run a voice review (the [voice-overlay-review](../../skills/authoring/authoring-core/voice-overlay-review.md) skill). It checks your blocks against the rules of your active voices and records findings on each block's QA sidecar.
 
 ## How voice review works
 

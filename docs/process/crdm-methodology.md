@@ -177,7 +177,7 @@ folio-assistant already has the primitives it needs:
 | Stakeholder identification | `<name>.config.json` roles, GitHub CODEOWNERS |
 | Business process documentation | BPMN workflow diagrams under `processes/` |
 | Requirements artefact | GitHub issue with structured fields |
-| Work-plan items | `beans` — the single todo mechanism |
+| Work-plan items | [Work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) (stored in `beans/`) — the single work-plan mechanism |
 | Impact analysis | Content graph (`content-graph.ts`), schema constraints, QA registry |
 | Iterative review | PR-based feedback, `content_validate`, `qa_sweep` |
 
@@ -428,7 +428,7 @@ the platform and any active folios.
 **Deliverable:** an impact assessment section in the GitHub issue listing every
 affected file, folio, and workflow, with a migration plan if applicable.
 
-## Phase 5 — Sign-off and bean creation
+## Phase 5 — Sign-off and work item creation
 {: #phase-5-sign-off-and-beans data-fa-label="sec:crdm-phase_5_sign_off_and_beans" }
 
 [✎ Edit](https://github.com/litlfred/cat-harness/edit/main/docs/source/process-crdm-methodology/phase-5-sign-off-and-beans.md){: .fa-node-edit title="Edit docs/source/process-crdm-methodology/phase-5-sign-off-and-beans.md" data-fa-link="edit" data-src="docs/source/process-crdm-methodology/phase-5-sign-off-and-beans.md" data-repo="litlfred/cat-harness" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="phase-5-sign-off-and-beans.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/process-crdm-methodology/phase-5-sign-off-and-beans.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/process-crdm-methodology/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="phase-5-sign-off-and-beans.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/process-crdm-methodology/phase-5-sign-off-and-beans.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/process-crdm-methodology/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
@@ -456,7 +456,8 @@ requirements and implementation.
    thread records each iteration.
 
 4. **Create work items** — once the requirements are agreed, the agent creates
-   `beans` for each unit of implementation work. Each work item:
+   [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) (via the
+   `beans` CLI) for each unit of implementation work. Each work item:
    - References the parent issue
    - Has a clear title describing the deliverable
    - Is scoped to a single PR-sized unit of work
@@ -468,7 +469,7 @@ requirements and implementation.
    decision record. It states what was agreed, what was deferred, and links to
    the work items that will implement it.
 
-**Deliverable:** a sign-off comment on the issue, plus work items for each work item.
+**Deliverable:** a sign-off comment on the issue, plus a work item for each unit of implementation work.
 
 ## Phase 6 — Iterative MVP development and stakeholder review
 {: #phase-6-iterative-development data-fa-label="sec:crdm-phase_6_iterative_development" }
@@ -490,7 +491,7 @@ The BA and agent work together in tight iterations:
                 │   Agent                        BA        │
                 │   ┌─────────┐    PR + demo    ┌──────┐  │
                 │   │Implement├───────────────►│Review │  │
-                │   │ (bean)  │                │ + test│  │
+                │   │ (item)  │                │ + test│  │
                 │   │         │◄───────────────┤       │  │
                 │   └─────────┘   feedback      └──────┘  │
                 │                                          │
@@ -529,7 +530,7 @@ testing**, they bring stakeholders in:
    │        ▼                                                     │
    │   Translate findings into                                    │
    │   agent-actionable feedback                                  │
-   │   (new beans or bean updates)                                │
+   │   (new or updated work items)                                │
    │        │                                                     │
    │        ▼                                                     │
    │   Re-enter inner loop                                        │

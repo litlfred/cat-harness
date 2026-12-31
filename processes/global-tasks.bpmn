@@ -25,7 +25,7 @@
        tasks that read or write it say so with data associations. Each id is
        the store's Role id in scenarios/roles.json, where its store block says
        what it holds and how it is reached, and its skills are its contract. -->
-  <bpmn:dataStore id="work-plan" name="Work plan (beans)"/>
+  <bpmn:dataStore id="work-plan" name="Work plan (work items)"/>
   <bpmn:dataStore id="corpus" name="Corpus"/>
   <bpmn:dataStore id="log" name="Activity log"/>
   <bpmn:dataStore id="session-record" name="Session record"/>

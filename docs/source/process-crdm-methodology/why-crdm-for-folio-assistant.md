@@ -20,7 +20,7 @@ folio-assistant already has the primitives it needs:
 | Stakeholder identification | `<name>.config.json` roles, GitHub CODEOWNERS |
 | Business process documentation | BPMN workflow diagrams under `processes/` |
 | Requirements artefact | GitHub issue with structured fields |
-| Work-plan items | `beans` — the single todo mechanism |
+| Work-plan items | [Work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) (stored in `beans/`) — the single work-plan mechanism |
 | Impact analysis | Content graph (`content-graph.ts`), schema constraints, QA registry |
 | Iterative review | PR-based feedback, `content_validate`, `qa_sweep` |
 

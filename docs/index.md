@@ -34,11 +34,18 @@ and a typed content-object model.
 
 ## Four things, in order
 
-**1. The work plan is where you say what you are doing.**
-Not a chat message, not a comment — [work items]({{ '/docs/cat-harness/guides/beans-and-todos.html' | relative_url }}), a committed
-store any session or agent can read. Claim before you work so a sibling session
-does not pick up the same item; a work item that turns out not to be wanted is
-`scrapped`, with its reasons, never deleted.
+**1. Direct your agent; the work plan tracks what is in flight.**
+Tell your agent what you want built, drafted, or reviewed. Rather than keeping
+plans in ephemeral chat messages, the agent records durable
+[work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) in a
+committed store (`beans/`, see
+[Work items and todos]({{ '/docs/cat-harness/guides/beans-and-todos.html' | relative_url }}))
+that any session can read. Your agent claims an item before starting so sibling
+sessions do not collide, and marks unwanted items `scrapped` with reasons rather
+than deleting them.
+
+<details markdown="1">
+<summary><strong>Do it yourself — inspect or manage work items from the CLI</strong></summary>
 
 ```sh
 cat-harness-tools/scripts/install-beans.sh && export PATH="$HOME/.local/bin:$PATH"
@@ -47,16 +54,25 @@ beans create "<title>"              # ...after checking the title does not exist
 bun run cat beans:claim <id>        # claim it, visibly
 ```
 
-**2. Make your first folio.** This repository is the *platform*; your content
-lives in its own. One command scaffolds it — the manifests, the declaration, the
-agent files and the link back here:
+</details>
+
+**2. Start your first folio.** This repository is the *platform*; your content
+lives in its own. Open your agent and tell it *"I want to create a folio"* —
+the agent walks through intent triage, calls `folio_init` to scaffold the
+manifests, declaration, agent files, and work plan, and hands you a link back
+here.
+
+<details markdown="1">
+<summary><strong>Do it yourself — scaffold a folio from the CLI</strong></summary>
 
 ```sh
 bun run cat init-folio --help
 ```
 
-Then [Get started]({{ '/docs/cat-harness/start/getting-started.html' | relative_url }}) walks the first block through validate,
-render and review.
+</details>
+
+Then [Get started]({{ '/docs/cat-harness/start/getting-started.html' | relative_url }}) walks the first conversation through scaffolding,
+validation, rendering, and review.
 
 **3. Know which kind of thing you are writing.** A *document* is structured
 prose; a *paper* is that plus the block kinds whose assertion is a formal claim,

@@ -130,7 +130,7 @@ the editor; only an accepted change is written to the corpus.
 <img src="https://litlfred.github.io/folio-assistant/assets/img/workflows/draft-to-publication.svg" alt="BPMN swimlane diagram: corpus to draft publication, review team and SME sign-off, programme-manager authorisation, publication" width="100%">
 
 **One cycle of a folio, plan → retire.** Both diagrams above appear here as call
-activities, and the **work plan (work items)** lane runs through all three —
+activities, and the **work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem))** lane runs through all three —
 claimed before work starts, updated with findings, resolved on commit — so a
 human and an agent read the same answer to *what is done, and what is next*.
 
@@ -145,13 +145,23 @@ Per content type: [document](https://litlfred.github.io/folio-assistant/assets/i
 ## Start a new folio
 
 A **folio** is your content repository — the paper, the guidance note, the
-guideline; this is the platform it uses. `bun run cat init-folio --help`, or the
-`folio_init` tool, scaffolds one: the manifests, `<name>.config.json` selecting
-the adapter, `AGENTS.md` with its `CLAUDE.md` / `GEMINI.md` stubs, `.mcp.json`,
-the session-start hook and the work plan — and nothing that is subject matter.
-`--dry-run` shows what it would write, and re-running never overwrites your
-edits unless you pass `--force`. Then **open your agent in the folio, not
+guideline; this is the platform it uses. Tell your agent what you want to write
+(for example, *"Start a new paper folio on topic X"* or *"Start a new document
+folio for our policy handbook"*). The agent calls `folio_init` to scaffold the
+manifests, `<name>.config.json` selecting the adapter, `AGENTS.md` with its
+`CLAUDE.md` / `GEMINI.md` stubs, `.mcp.json`, the session-start hook, and the
+[work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) work plan —
+with nothing that is subject matter. Then **open your agent in the folio, not
 here**, and ask it to *add a chapter*.
+
+<details markdown="1">
+<summary><strong>Do it yourself — scaffold from the command line</strong></summary>
+
+`bun run cat init-folio --help` runs the same scaffolder directly (`--dry-run`
+shows what it would write, and re-running never overwrites your edits unless
+you pass `--force`).
+
+</details>
 
 | You are writing | `--type` | Needs |
 |---|---|---|

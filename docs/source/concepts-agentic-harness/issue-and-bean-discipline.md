@@ -1,7 +1,7 @@
-Feature work must be linked to a GitHub issue. Content work uses work items. The
+Feature work must be linked to a GitHub issue. Content work uses [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem). The
 two are related but not synonymous.
 
-### Issues vs beans
+### Issues vs work items
 
 | | GitHub issue | Work item |
 |---|---|---|
@@ -38,5 +38,5 @@ two are related but not synonymous.
 6. **Requirements may span multiple issues.** The agent should link to all
    relevant issues and note the relationships.
 
-7. **Work items are not issues.** `beans create` is for work-plan items. Issues are
+7. **Work items are not issues.** `beans create` records [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) in the work plan. Issues are
    for stakeholder-facing requirements. Do not conflate them.

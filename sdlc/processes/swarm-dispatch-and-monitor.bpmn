@@ -14,7 +14,7 @@
   <bpmn:resource id="authoring-agent" name="Authoring agent"/>
   <bpmn:resource id="swarm-monitor" name="Swarm monitor"/>
   <bpmn:resource id="merge-steward" name="Merge steward"/>
-  <bpmn:resource id="work-plan" name="Work plan (beans)"/>
+  <bpmn:resource id="work-plan" name="Work plan (work items)"/>
   <bpmn:collaboration id="Collaboration_Process_SwarmDispatchAndMonitor">
     <bpmn:participant id="Participant_Process_SwarmDispatchAndMonitor" name="Swarm dispatch and monitor" processRef="Process_SwarmDispatchAndMonitor"/>
   </bpmn:collaboration>
@@ -77,7 +77,7 @@
       </bpmn:dataOutputAssociation>
     </bpmn:task>
 
-    <bpmn:task id="Swarm_Decompose" name="Decompose disjoint sub-beans">
+    <bpmn:task id="Swarm_Decompose" name="Decompose disjoint sub-items">
       <bpmn:documentation>Verify that a swarm is justified over serial execution (swarm-management), partition the goal into child work items with disjoint writable paths (or persistent deep-niche domains for research agents, with cross-fertilization fan-out reserved for interface questions), explicit Done-when criteria, and non-compute-heavy idle-backlog items, and size worker count, model tiers (cost-aware routing), and host concurrency bounds.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="bean-coordination"/></bpmn:extensionElements>
       <bpmn:incoming>Flow_1b</bpmn:incoming>
@@ -197,7 +197,7 @@
       <bpmn:incoming>Flow_23</bpmn:incoming>
     </bpmn:endEvent>
 
-    <bpmn:dataStoreReference id="DSR_work_plan" name="Work plan (beans)" dataStoreRef="work-plan"/>
+    <bpmn:dataStoreReference id="DSR_work_plan" name="Work plan (work items)" dataStoreRef="work-plan"/>
 
     <bpmn:sequenceFlow id="Flow_1" sourceRef="Swarm_Start" targetRef="Task_InitOrClaimSwarmEpic"/>
     <bpmn:sequenceFlow id="Flow_1b" sourceRef="Task_InitOrClaimSwarmEpic" targetRef="Swarm_Decompose"/>

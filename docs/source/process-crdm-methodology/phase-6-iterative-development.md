@@ -13,7 +13,7 @@ The BA and agent work together in tight iterations:
                 │   Agent                        BA        │
                 │   ┌─────────┐    PR + demo    ┌──────┐  │
                 │   │Implement├───────────────►│Review │  │
-                │   │ (bean)  │                │ + test│  │
+                │   │ (item)  │                │ + test│  │
                 │   │         │◄───────────────┤       │  │
                 │   └─────────┘   feedback      └──────┘  │
                 │                                          │
@@ -52,7 +52,7 @@ testing**, they bring stakeholders in:
    │        ▼                                                     │
    │   Translate findings into                                    │
    │   agent-actionable feedback                                  │
-   │   (new beans or bean updates)                                │
+   │   (new or updated work items)                                │
    │        │                                                     │
    │        ▼                                                     │
    │   Re-enter inner loop                                        │

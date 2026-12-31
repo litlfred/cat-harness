@@ -155,8 +155,8 @@ skill.
 
 ## Work-plan priming (cross-harness)
 
-The work-plan is stored in `beans` and surfaced three ways so any harness is
-primed identically:
+The work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem),
+stored in `beans/`) is surfaced three ways so any harness is primed identically:
 
 1. **`AGENTS.md`** — static discipline, read natively by every agent.
 2. **`SessionStart` hook** — each harness runs the shared

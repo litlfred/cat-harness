@@ -25,11 +25,16 @@ bun run cat lint      # eslint
 bun run cat test:e2e      # e2e (test:e2e)
 ```
 
-## Work-plan with `beans`
+## Work plan (work items)
 
-This project uses [`beans`](https://github.com/hmans/beans) as the single
-todo/work-plan mechanism (the `todo-manager` skill). Do **not** stand up a separate todo
-store.
+This project tracks work as [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+in the single work-plan graph (`beans/`, managed under the hood by the
+[`beans`](https://github.com/hmans/beans) CLI and the `todo-manager` skill).
+When you direct an agent to take on a task, it creates or claims the work item
+automatically. Do **not** stand up a separate todo store.
+
+<details markdown="1">
+<summary><strong>Do it yourself — work-plan CLI commands</strong></summary>
 
 ```sh
 cat-harness-tools/scripts/install-beans.sh && export PATH="$HOME/.local/bin:$PATH"
@@ -38,7 +43,9 @@ beans create "<title>"
 bun run cat beans:claim <id>      # claim before you work
 ```
 
-`beans ≠ sidecars`: never `beans create` bulk machine-generated queues (QA,
+</details>
+
+Work items ≠ sidecars: never `beans create` bulk machine-generated queues (QA,
 witness, watcher) — those stay as bulk JSON.
 
 ## Agent guidance

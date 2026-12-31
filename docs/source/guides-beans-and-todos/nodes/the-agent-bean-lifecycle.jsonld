@@ -12,7 +12,7 @@
   ],
   "label": "the-agent-bean-lifecycle",
   "provenance": "authored",
-  "title": "The agent bean lifecycle",
+  "title": "The agent work item lifecycle",
   "text": "the-agent-bean-lifecycle.md",
   "meta": {
     "sourceDir": "docs/source/guides-beans-and-todos"

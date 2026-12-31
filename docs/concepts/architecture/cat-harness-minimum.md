@@ -22,7 +22,7 @@ Content rendering lives outside the harness, and each layer has a Tools sibling:
 
 ```mermaid
 flowchart TD
-    AH["<b>cat-harness</b><br/>workflow state · guardrails<br/><i>documents itself · renders no content type</i><br/>one tool: beans"]
+    AH["<b>cat-harness</b><br/>workflow state · guardrails<br/><i>documents itself · renders no content type</i><br/>one tool: work items (beans)"]
     AHT["<b>tools layer</b><br/>beans CLI Tool node"]
     C["<b>content core</b><br/>justthedocs pipeline · webpage<br/><i>self-documenting</i>"]
     CT["<b>folio-assistant-core-tools</b><br/>BPMN/DMN/Todo renderers"]
@@ -77,7 +77,7 @@ The harness owns the vocabulary of *work*, not of *content*.
 | `Actor` / `Role` | who may do what — RBAC |
 | `Process` (BPMN) / `Decision` (DMN) | the deterministic workflow itself |
 | `Todo` | user/agent workflow state |
-| `Bean` | the agent work plan; a workflow-state format with no schema cannot be validated, carry a QA sidecar, or be a KG node |
+| [`WorkItem`](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) (`bean/1.0.0`) | the agent work plan; a workflow-state format with no schema cannot be validated, carry a QA sidecar, or be a KG node |
 | `CatHarness` declaration | which directories a layer scans, and each one's graph typology |
 | `Content` (abstract) | the *base* only: identity, label, provenance. No block kinds, no profiles. |
 
@@ -304,7 +304,7 @@ A `--check` mode in CI (as `gen-skill-docs.ts --check` uses) enforces it.
    work-plan state; a Todo note is a user-authored sticky. Proposal: one schema
    with an `audience` discriminator (`agent` | `human`), and the work item store a
    serialisation of it — two schemas give two answers to "what is outstanding".
-2. **Hierarchy**: child Todos and sub-beans for parallel work need
+2. **Hierarchy**: child Todos and sub-work items for parallel work need
    `parent?: string` plus an ordering key.
 3. **Timed blocking**: `blockedOn?: { what, since, expires, handoff }`, so an
    expired block becomes a *signal* and a second agent knows what it inherits.

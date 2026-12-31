@@ -39,11 +39,21 @@ somebody can disagree with later.
 
 ## Running it
 
+Ask your agent to run a detanglement scan on the graph or a specific candidate
+group (for example, *"Check whether `cat-harness/processes` separates cleanly"*).
+The agent runs the scanner and presents the role, directionality, and cross-group
+edges for adjudication.
+
+<details markdown="1">
+<summary><strong>Do it yourself — run <code>kg:detangle</code> from the CLI</strong></summary>
+
 ```sh
 bun run cat kg:detangle
 bun run cat kg:detangle --group cat-harness/processes
 bun run cat kg:detangle --json
 ```
+
+</details>
 
 ## Four roles, because "one way" does not mean "inward"
 
