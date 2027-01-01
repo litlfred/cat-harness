@@ -24,6 +24,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
     "seeAlso": {
       "@id": "rdfs:seeAlso",
       "@type": "@id"
@@ -173,14 +177,30 @@
         "skos:Concept"
       ],
       "label": "Requirement",
-      "comment": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the bean that plans the work.",
+      "comment": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the work item that plans the work.",
       "prefLabel": "Requirement",
-      "definition": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the bean that plans the work.",
+      "definition": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the work item that plans the work.",
       "notation": "cat-harness:Requirement",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness",
       "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/process/crdm-methodology.html"
+    },
+    {
+      "@id": "cat-harness:WorkItem",
+      "@type": [
+        "rdfs:Class",
+        "skos:Concept"
+      ],
+      "label": "Work item",
+      "comment": "One tracked unit of agent or project work in the work-plan graph — carrying status, type, priority, parent and blocking relations — stored as a `bean/1.0.0` Markdown file in `beans/` (the legacy storage directory read by the `beans` CLI). Claimed before starting and closed or scrapped with reasons rather than deleted.",
+      "prefLabel": "Work item",
+      "definition": "One tracked unit of agent or project work in the work-plan graph — carrying status, type, priority, parent and blocking relations — stored as a `bean/1.0.0` Markdown file in `beans/` (the legacy storage directory read by the `beans` CLI). Claimed before starting and closed or scrapped with reasons rather than deleted.",
+      "notation": "cat-harness:WorkItem",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness",
+      "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/guides/beans-and-todos.html"
     },
     {
       "@id": "cat-harness:TranslationSource",
@@ -1128,6 +1148,21 @@
       "prefLabel": "library",
       "definition": "L1 source content — one `<bib-slug>/` per ingested document, holding `sections/*.md`, `structure.json` and, where the source was scanned, `ocr/page-NNN.txt`. Every knowledge-graph reference to a source resolves through here, never to a loose path or a bare URL.",
       "notation": "cat-harness:graphTypology/library",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
+      "@id": "cat-harness:graphTypology/linked-classification",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "linked-classification",
+      "comment": "A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.",
+      "prefLabel": "linked-classification",
+      "definition": "A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.",
+      "notation": "cat-harness:graphTypology/linked-classification",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness"
@@ -2362,13 +2397,15 @@
         "skos:Concept"
       ],
       "label": "bean",
-      "comment": "The work-plan item a node was written under, where there is one.",
+      "comment": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
       "prefLabel": "bean",
-      "definition": "The work-plan item a node was written under, where there is one.",
+      "definition": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
       "notation": "cat-harness:bean",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
-      "layer": "harness"
+      "layer": "harness",
+      "range": "cat-harness:WorkItem",
+      "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/guides/beans-and-todos.html"
     },
     {
       "@id": "cat-harness:data",
@@ -4593,7 +4630,8 @@
 <li id="Convention"><a href="Convention/"><code>cat-harness:Convention</code></a> Convention — A standing rule an actor must hold while performing a task, bound to a process, a lane or an activity rather than loaded unconditionally. Resolution is first-binding-wins along that order, not a merge, so a reader asking why a rule applies here gets one answer.</li>
 <li id="QaAttestation"><a href="QaAttestation/"><code>cat-harness:QaAttestation</code></a> QaAttestation — One subject's QA judgements — pair attestations, voice reviews, agent and human verdicts, bibliography verifications — kept as one `qa-attestations/v1` file in a layer's attestations store, each judgement pinned to the hash it attested so a stale one is detectable. The judgement half of a QA verdict: unlike a derived result, it cannot be regenerated.</li>
 <li id="Voice"><a href="Voice/"><code>cat-harness:Voice</code></a> Voice — A named editorial voice: a `folio-voice/v1` set of writing rules, each citing the passage of an ingested source or the knowledge-graph node it was read from. Opt-in per folio: shipping a voice does not apply it.</li>
-<li id="Requirement"><a href="Requirement/"><code>cat-harness:Requirement</code></a> Requirement — A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the bean that plans the work.</li>
+<li id="Requirement"><a href="Requirement/"><code>cat-harness:Requirement</code></a> Requirement — A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the work item that plans the work.</li>
+<li id="WorkItem"><a href="WorkItem/"><code>cat-harness:WorkItem</code></a> Work item — One tracked unit of agent or project work in the work-plan graph — carrying status, type, priority, parent and blocking relations — stored as a `bean/1.0.0` Markdown file in `beans/` (the legacy storage directory read by the `beans` CLI). Claimed before starting and closed or scrapped with reasons rather than deleted.</li>
 <li id="TranslationSource"><a href="TranslationSource/"><code>cat-harness:TranslationSource</code></a> TranslationSource — One gettext source of a layer's translations: a `.po` catalogue of one locale's translated strings, or the `.pot` template it is made from. The input to injection; the rendered output declares its own `lang`.</li>
 <li id="Lane"><a href="Lane/"><code>cat-harness:Lane</code></a> Lane — A swimlane of one BPMN process: part of that process, naming the Role its tasks are performed in (`bindsRole`, BPMN's `partitionElementRef`). Not itself a role — a role is a registry node, and many lanes in many processes name it (#1168, B9b; owner, 2026-10-16).</li>
 <li id="LaneUsage"><a href="LaneUsage/"><code>cat-harness:LaneUsage</code></a> LaneUsage — One appearance of a glossary concept as a swimlane in one BPMN process — the process it is in, the label that process gave the lane, and that lane's own documentation. A usage is an occurrence, not a term: it is regenerated wholesale and never retired, while a concept is a term somebody may have cited.</li>
@@ -4657,6 +4695,7 @@
 <li id="graphTypology/lake-cache"><a href="graphTypology/lake-cache/"><code>cat-harness:graphTypology/lake-cache</code></a> lake-cache — Prebuilt Lake artefacts for a Lean package, one branch per package and toolchain on the Lean folio's own repository, restored so a build starts warm. Declared by the folio that builds the Lean package; this harness owns the kind and the tool.</li>
 <li id="graphTypology/lean"><a href="graphTypology/lean/"><code>cat-harness:graphTypology/lean</code></a> lean — A folio's Lean 4 formalisation and its render: the Lake packages stay in the folio's tree; the render, the Lean knowledge-graph viewer, is kept on a branch store the folio declares with this kind and mounts. This harness owns the kind, the Lean tools and the publishing (the KG viewer wrapped in the harness rail).</li>
 <li id="graphTypology/library"><a href="graphTypology/library/"><code>cat-harness:graphTypology/library</code></a> library — L1 source content — one `&lt;bib-slug&gt;/` per ingested document, holding `sections/*.md`, `structure.json` and, where the source was scanned, `ocr/page-NNN.txt`. Every knowledge-graph reference to a source resolves through here, never to a loose path or a bare URL.</li>
+<li id="graphTypology/linked-classification"><a href="graphTypology/linked-classification/"><code>cat-harness:graphTypology/linked-classification</code></a> linked-classification — A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.</li>
 <li id="graphTypology/memory"><a href="graphTypology/memory/"><code>cat-harness:graphTypology/memory</code></a> memory — Durable facts an agent carries between sessions. Read during a process, never written by one.</li>
 <li id="graphTypology/merge-queue"><a href="graphTypology/merge-queue/"><code>cat-harness:graphTypology/merge-queue</code></a> merge-queue — A merge steward's DECISIONS about an open pull request — priority, rank or override with its reason, a hold with its expiry, the train it joined, an ejection with its evidence. Never a fact GitHub owns: CI, mergeability, labels and the head SHA are read live and refused by name here.</li>
 <li id="graphTypology/merge-reviews"><a href="graphTypology/merge-reviews/"><code>cat-harness:graphTypology/merge-reviews</code></a> merge-reviews — The adversarial review verdict on a pull request's head, one file per head sha.</li>
@@ -4738,7 +4777,7 @@
 <li id="movedOn"><a href="movedOn/"><code>cat-harness:movedOn</code></a> movedOn — When a node was moved into the trashcan.</li>
 <li id="movedFrom"><a href="movedFrom/"><code>cat-harness:movedFrom</code></a> movedFrom — Where a node in the trashcan used to live.</li>
 <li id="issue"><a href="issue/"><code>cat-harness:issue</code></a> issue — The issue that superseded this node, or that it was written for.</li>
-<li id="bean"><a href="bean/"><code>cat-harness:bean</code></a> bean — The work-plan item a node was written under, where there is one.</li>
+<li id="bean"><a href="bean/"><code>cat-harness:bean</code></a> bean — The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.</li>
 <li id="data"><a href="data/"><code>cat-harness:data</code></a> data — A trashcan node's kind-specific fields, kept whole as JSON because a node's kind is open.</li>
 <li id="nodeCount"><a href="nodeCount/"><code>cat-harness:nodeCount</code></a> nodeCount — How many nodes a graph or directory yielded.</li>
 <li id="layer"><a href="layer/"><code>cat-harness:layer</code></a> layer — Which layer of the platform mints a term — bootstrap, harness or core. Declared so a JSON-LD processor keeps it: undeclared, it was silently dropped from all 159 vocabulary terms (bean vigi).</li>
