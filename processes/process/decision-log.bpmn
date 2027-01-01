@@ -208,4 +208,72 @@ WHERE IT IS READ. The three read points are drawn as their own start events, bec
     <bpmn:sequenceFlow id="fc1" sourceRef="Start_PrCites" targetRef="Task_CheckCitations"/>
     <bpmn:sequenceFlow id="fc2" sourceRef="Task_CheckCitations" targetRef="End_PrChecked"/>
   </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_DecisionLog">
+    <bpmndi:BPMNPlane id="Plane_Process_DecisionLog" bpmnElement="Collaboration_Process_DecisionLog">
+      <bpmndi:BPMNShape id="Shape_Participant_Process_DecisionLog" bpmnElement="Participant_Process_DecisionLog" isHorizontal="true"><dc:Bounds x="160" y="80" width="1670" height="900" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Raiser" bpmnElement="Lane_Raiser" isHorizontal="true"><dc:Bounds x="190" y="80" width="1640" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Triager" bpmnElement="Lane_Triager" isHorizontal="true"><dc:Bounds x="190" y="230" width="1640" height="270" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Recommender" bpmnElement="Lane_Recommender" isHorizontal="true"><dc:Bounds x="190" y="500" width="1640" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Decider" bpmnElement="Lane_Decider" isHorizontal="true"><dc:Bounds x="190" y="650" width="1640" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Enactor" bpmnElement="Lane_Enactor" isHorizontal="true"><dc:Bounds x="190" y="800" width="1640" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Raised" bpmnElement="Start_Raised"><dc:Bounds x="232" y="107" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Taken" bpmnElement="Start_Taken"><dc:Bounds x="232" y="172" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Raise" bpmnElement="Task_Raise"><dc:Bounds x="300" y="95" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_Withdraw" bpmnElement="Start_Withdraw"><dc:Bounds x="862" y="137" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Withdraw" bpmnElement="Task_Withdraw"><dc:Bounds x="930" y="95" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Withdrawn" bpmnElement="End_Withdrawn"><dc:Bounds x="1082" y="137" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Triage" bpmnElement="Task_Triage"><dc:Bounds x="460" y="245" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Triage" bpmnElement="GW_Triage" isMarkerVisible="true"><dc:Bounds x="615" y="280" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Duplicate" bpmnElement="End_Duplicate"><dc:Bounds x="722" y="287" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Clean" bpmnElement="Task_Clean"><dc:Bounds x="1080" y="245" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_ReadNewThread" bpmnElement="Start_ReadNewThread"><dc:Bounds x="232" y="417" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReadForThread" bpmnElement="Task_ReadForThread"><dc:Bounds x="300" y="375" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_ThreadBriefed" bpmnElement="End_ThreadBriefed"><dc:Bounds x="452" y="417" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_ReadPublication" bpmnElement="Start_ReadPublication"><dc:Bounds x="782" y="417" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReadForPublication" bpmnElement="Task_ReadForPublication"><dc:Bounds x="850" y="375" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_PublicationReviewed" bpmnElement="End_PublicationReviewed"><dc:Bounds x="1002" y="417" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Recommend" bpmnElement="Task_Recommend"><dc:Bounds x="700" y="515" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Disagree" bpmnElement="GW_Disagree" isMarkerVisible="true"><dc:Bounds x="855" y="550" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Call_Adjudicate" bpmnElement="Call_Adjudicate"><dc:Bounds x="940" y="515" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Decide" bpmnElement="Task_Decide"><dc:Bounds x="940" y="665" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Changes" bpmnElement="GW_Changes" isMarkerVisible="true"><dc:Bounds x="1235" y="700" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_DecidedNoChange" bpmnElement="End_DecidedNoChange"><dc:Bounds x="1342" y="707" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_PrCites" bpmnElement="Start_PrCites"><dc:Bounds x="232" y="857" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CheckCitations" bpmnElement="Task_CheckCitations"><dc:Bounds x="300" y="815" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_PrChecked" bpmnElement="End_PrChecked"><dc:Bounds x="452" y="857" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Enact" bpmnElement="Task_Enact"><dc:Bounds x="1200" y="815" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Review" bpmnElement="Task_Review"><dc:Bounds x="1340" y="815" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_QaPassed" bpmnElement="GW_QaPassed" isMarkerVisible="true"><dc:Bounds x="1495" y="850" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Incorporate" bpmnElement="Task_Incorporate"><dc:Bounds x="1580" y="815" width="120" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Closed" bpmnElement="End_Closed"><dc:Bounds x="1742" y="857" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1"><di:waypoint x="268" y="125" /><di:waypoint x="300" y="125" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f1b" bpmnElement="f1b"><di:waypoint x="268" y="190" /><di:waypoint x="300" y="190" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2"><di:waypoint x="420" y="155" /><di:waypoint x="520" y="155" /><di:waypoint x="520" y="245" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3"><di:waypoint x="580" y="305" /><di:waypoint x="615" y="305" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4dup" bpmnElement="f4dup"><di:waypoint x="665" y="305" /><di:waypoint x="722" y="305" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4w" bpmnElement="f4w"><di:waypoint x="640" y="330" /><di:waypoint x="640" y="575" /><di:waypoint x="700" y="575" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4d" bpmnElement="f4d"><di:waypoint x="640" y="330" /><di:waypoint x="640" y="725" /><di:waypoint x="940" y="725" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5"><di:waypoint x="820" y="575" /><di:waypoint x="855" y="575" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5y" bpmnElement="f5y"><di:waypoint x="905" y="575" /><di:waypoint x="940" y="575" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5n" bpmnElement="f5n"><di:waypoint x="880" y="600" /><di:waypoint x="880" y="725" /><di:waypoint x="940" y="725" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5a" bpmnElement="f5a"><di:waypoint x="1000" y="635" /><di:waypoint x="1000" y="665" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6"><di:waypoint x="1060" y="725" /><di:waypoint x="1140" y="725" /><di:waypoint x="1140" y="365" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7"><di:waypoint x="1200" y="305" /><di:waypoint x="1260" y="305" /><di:waypoint x="1260" y="700" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8no" bpmnElement="f8no"><di:waypoint x="1285" y="725" /><di:waypoint x="1342" y="725" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8yes" bpmnElement="f8yes"><di:waypoint x="1260" y="750" /><di:waypoint x="1260" y="815" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9"><di:waypoint x="1320" y="875" /><di:waypoint x="1340" y="875" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10"><di:waypoint x="1460" y="875" /><di:waypoint x="1495" y="875" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10f" bpmnElement="f10f"><di:waypoint x="1520" y="900" /><di:waypoint x="1520" y="960" /><di:waypoint x="1260" y="960" /><di:waypoint x="1260" y="935" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10p" bpmnElement="f10p"><di:waypoint x="1545" y="875" /><di:waypoint x="1580" y="875" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11"><di:waypoint x="1700" y="875" /><di:waypoint x="1742" y="875" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fw1" bpmnElement="fw1"><di:waypoint x="898" y="155" /><di:waypoint x="930" y="155" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fw2" bpmnElement="fw2"><di:waypoint x="1050" y="155" /><di:waypoint x="1082" y="155" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fr1" bpmnElement="fr1"><di:waypoint x="268" y="435" /><di:waypoint x="300" y="435" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fr2" bpmnElement="fr2"><di:waypoint x="420" y="435" /><di:waypoint x="452" y="435" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fp1" bpmnElement="fp1"><di:waypoint x="818" y="435" /><di:waypoint x="850" y="435" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fp2" bpmnElement="fp2"><di:waypoint x="970" y="435" /><di:waypoint x="1002" y="435" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fc1" bpmnElement="fc1"><di:waypoint x="268" y="875" /><di:waypoint x="300" y="875" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_fc2" bpmnElement="fc2"><di:waypoint x="420" y="875" /><di:waypoint x="452" y="875" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
 </bpmn:definitions>
