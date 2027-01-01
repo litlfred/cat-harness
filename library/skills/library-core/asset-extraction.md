@@ -160,6 +160,7 @@ file's `localPath`, which exists only once somebody asked for it.
 
 ## Related
 
+- [`ingestion-depth`](ingestion-depth.md) — an index alone is a light ingestion.
 - [`library-ingestion`](library-ingestion.md) — the other way in. A container
   read this way has not been ingested; it has been *described*.
 - `schemas/content/extraction.ts` in this harness — the record, and why each

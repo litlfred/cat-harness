@@ -37,11 +37,16 @@ flow, executable:
    [`upload-naming`](upload-naming.md); arrival noticed by
    [`uploads-watch`](uploads-watch.md)).
 2. **Extract metadata into the KG** — [`asset-extraction`](asset-extraction.md):
-   a container's INDEX goes in, its contents do not unless asked for.
+   a container's INDEX goes in, its contents do not unless asked for. This is
+   the **light** ingestion, and it is complete on its own.
 3. **Materialized?** — the state vocabulary is `schemas/kg/materialization-state.ts`:
    `referenced`, `materialized` or `unknown`, with no default.
 4. **Place in `library/<slug>/`** — this skill. A `referenced` asset is still
    catalogued: its record says where the bytes are and that we hold none.
+
+Bringing the source's **content** into the graph through a schema is a **deep**
+ingestion, and it is a refinement's work. [`ingestion-depth`](ingestion-depth.md)
+defines the two for every kind of source and says when to go deep.
 
 The flow **calls no subprocess and decides nothing about content type.** Which
 reader a PDF needs, what a complete L1 entry holds, how images or datasets are
@@ -162,6 +167,7 @@ owns which, and its skill says how.
 
 ## Related
 
+- [`ingestion-depth`](ingestion-depth.md) — light or deep, for a paper, a data set, a terminology or anything else
 - [`directory-conventions`](../../../skills/kg/kg-core/directory-conventions.md) — the graph typologies and who declares them; `uploads` and `library` are both declared by this layer
 - [`content-acquisition`](content-acquisition.md) — accepting an offered resource, or asking for one, before this flow starts
 - `library/processes/document-ingestion.bpmn` — the flow above, as `Process_Ingestion`
