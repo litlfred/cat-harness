@@ -446,7 +446,7 @@ page disagree, **the Skill wins and this page is wrong**.
 | How a layer declares its directories, and every graph typology | [`directory-conventions`]({{ site.baseurl }}/reference/skill-instructions/directory-conventions.html) |
 | What `content`, `context`, `state` and `derived` each promise a consumer | [`content-context-and-state-graphs`]({{ site.baseurl }}/reference/skill-instructions/content-context-and-state-graphs.html) |
 | Actors, Roles, Permissions, and why a Role is a swimlane | [`role-model`]({{ site.baseurl }}/reference/skill-instructions/role-model.html) |
-| Authoring a Workflow activity, and what a bean-marked step performs | [`bpmn-processes`]({{ site.baseurl }}/reference/skill-instructions/bpmn-processes.html) |
+| Authoring a Workflow activity, and what a work-plan-marked step (`<cat-harness.processes:bean op>`) performs | [`bpmn-processes`]({{ site.baseurl }}/reference/skill-instructions/bpmn-processes.html) |
 | Which store answers which question about a running Workflow | [`workflow-state`]({{ site.baseurl }}/reference/skill-instructions/workflow-state.html) |
 | Why a Skill states a capability and a Tool the mechanism | [`skills-and-tools`]({{ site.baseurl }}/reference/skill-instructions/skills-and-tools.html) |
 | Context Overlays, and the several ways context is generated | [Managing agent context](../guides/managing-agent-context.html) |

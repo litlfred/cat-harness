@@ -34,7 +34,7 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_RW" name="Work started or changed in chat"/>
-    <bpmn:task id="A_SearchBeans" name="Search beans for relevance">
+    <bpmn:task id="A_SearchBeans" name="Search work items for relevance">
       <bpmn:documentation>beans list --json / beans query over titles AND bodies, open and recently completed. A completed bean is evidence of a decision already made.</bpmn:documentation>
       <bpmn:extensionElements>
         <cat-harness.processes:no-skill reason="Searching beans is taught by the opt-in sdlc skill related-work-coordination and the work-plan skills, which an always-on diagram may not name (owner card Q-CORE-SKILLS A, 2026-11-12)."/>

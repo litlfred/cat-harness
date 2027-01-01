@@ -325,15 +325,15 @@ Example: a user uploads a public consultation feedback Excel spreadsheet. The
 agent does not try to ingest it as folio content; it reads the feedback items
 and synthesises them into requirements for the review triage tool.
 
-## Issue and bean discipline
+## Issue and work item discipline
 {: #issue-and-bean-discipline data-fa-label="sec:harness-issue_and_bean_discipline" }
 
 [✎ Edit](https://github.com/litlfred/cat-harness/edit/main/docs/source/concepts-agentic-harness/issue-and-bean-discipline.md){: .fa-node-edit title="Edit docs/source/concepts-agentic-harness/issue-and-bean-discipline.md" data-fa-link="edit" data-src="docs/source/concepts-agentic-harness/issue-and-bean-discipline.md" data-repo="litlfred/cat-harness" } <span class="fa-qa-badges"><button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-block" lang="en" dir="ltr" data-qa-family="block" data-qa-key="issue-and-bean-discipline.block" data-qa-label="Content QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/concepts-agentic-harness/issue-and-bean-discipline.block.json' | relative_url }}" data-qa-index="{{ '/assets/qa/concepts-agentic-harness/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Content QA: loading the verdict…" aria-label="Content QA: loading the verdict…"><span class="fa-qa-tag">QA</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button> <button type="button" class="fa-qa-badge fa-qa-pending fa-qa-fam-translation" lang="en" dir="ltr" data-qa-family="translation" data-qa-key="issue-and-bean-discipline.translation" data-qa-label="Translation QA" data-qa-noun="block" data-qa-src="{{ '/assets/qa/concepts-agentic-harness/issue-and-bean-discipline.translation.json' | relative_url }}" data-qa-index="{{ '/assets/qa/concepts-agentic-harness/qa-index.json' | relative_url }}" aria-expanded="false" aria-busy="true" title="Translation QA: loading the verdict…" aria-label="Translation QA: loading the verdict…"><span class="fa-qa-tag">TR</span><span class="fa-qa-glyph" aria-hidden="true">…</span></button></span>
 
-Feature work must be linked to a GitHub issue. Content work uses work items. The
+Feature work must be linked to a GitHub issue. Content work uses [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem). The
 two are related but not synonymous.
 
-### Issues vs beans
+### Issues vs work items
 
 | | GitHub issue | Work item |
 |---|---|---|
@@ -370,7 +370,7 @@ two are related but not synonymous.
 6. **Requirements may span multiple issues.** The agent should link to all
    relevant issues and note the relationships.
 
-7. **Work items are not issues.** `beans create` is for work-plan items. Issues are
+7. **Work items are not issues.** `beans create` records [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) in the work plan. Issues are
    for stakeholder-facing requirements. Do not conflate them.
 
 ## Consolidated skill references

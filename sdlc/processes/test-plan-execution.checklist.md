@@ -10,17 +10,17 @@ Executing a `test-plan/v1` against a system under test and taking the result to 
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_TestPlanExecution"` and the subject this run is about; keep the instance id it returns.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
-### 1. Open the bean (`Call_BeanOpen`)
+### 1. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Requester / system under test` lane (role `test-requester`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
@@ -101,7 +101,7 @@ Executing a `test-plan/v1` against a system under test and taking the result to 
 - Skill: `test-plan-execution`.
 - What: A complete, trusted run in which a case failed.
 - Record it: `workflow_complete` with `node: "A_RecordRefusal"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
 ### 10. Record why it could not be decided (`A_RecordUndetermined`)
 
@@ -109,7 +109,7 @@ Executing a `test-plan/v1` against a system under test and taking the result to 
 - Skill: `test-plan-execution`.
 - What: The third state: which fact kept the table from deciding — a run not finished, an unknown data hash, an unexecuted case, a checker that disagreed or could not run, or nothing passed.
 - Record it: `workflow_complete` with `node: "A_RecordUndetermined"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
 ### 11. Sign the certification (`Call_Sign`)
 
@@ -119,7 +119,7 @@ Executing a `test-plan/v1` against a system under test and taking the result to 
 - A subprocess (`Process_QaReportSigning`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
 - next: → `A_FileCertification` (File the signed certification)
 
-### 12. Close the bean (`Call_BeanClose`)
+### 12. Close the work item (`Call_BeanClose`)
 
 - Who: the `Attestation service` lane (role `attestation-service`).
 - Skill: `todo-manager`.
@@ -133,7 +133,7 @@ Executing a `test-plan/v1` against a system under test and taking the result to 
 - Skill: `test-plan-execution`.
 - What: The signed certification goes under the declared `attestations` graph on main (owner ruling D2 (a), D5 default), pointing at the report it certifies.
 - Record it: `workflow_complete` with `node: "A_FileCertification"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
 ### Decide — How did it end? (`GW_BeanClosedHow`)
 

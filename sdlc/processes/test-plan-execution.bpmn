@@ -238,13 +238,13 @@ The run, the report and the certification are three records, and they point back
       <bpmn:incoming>SF_Bean_6</bpmn:incoming>
     </bpmn:endEvent>
 
-    <bpmn:callActivity id="Call_BeanOpen" name="Open the bean" calledElement="Process_BeanOpen">
+    <bpmn:callActivity id="Call_BeanOpen" name="Open the work item" calledElement="Process_BeanOpen">
       <bpmn:documentation>Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's. The one place a claim is drawn (bean m8gz, owner 2026-10-24); the gateway after this reads which end it reached.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="bean-coordination"/></bpmn:extensionElements>
       <bpmn:incoming>F01</bpmn:incoming>
       <bpmn:outgoing>SF_Bean_2</bpmn:outgoing>
     </bpmn:callActivity>
-    <bpmn:exclusiveGateway id="GW_BeanYours" name="Bean claimed?">
+    <bpmn:exclusiveGateway id="GW_BeanYours" name="Claimed?">
       <bpmn:documentation>Reads which end Process_BeanOpen reached. `claimed`: the bean is in progress and this process works it. `not yours`: a sibling session or a human holds it, nothing was written to it, and this process stops here rather than work a bean it does not own (bean-coordination).</bpmn:documentation>
       <bpmn:outgoing>SF_Bean_1</bpmn:outgoing>
       <bpmn:incoming>SF_Bean_2</bpmn:incoming>
@@ -254,7 +254,7 @@ The run, the report and the certification are three records, and they point back
       <bpmn:documentation>Someone else holds the bean; this run stops without touching it.</bpmn:documentation>
       <bpmn:incoming>SF_Bean_3</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:callActivity id="Call_BeanClose" name="Close the bean" calledElement="Process_BeanClose">
+    <bpmn:callActivity id="Call_BeanClose" name="Close the work item" calledElement="Process_BeanClose">
       <bpmn:documentation>Process_BeanClose: end the bean in a state that says why — complete and archive it, scrap it with its reasons and archive it, or record the blocker and hand it back. The one place resolve and archive are drawn (bean m8gz, owner 2026-10-24); placed straight before the end so the engine's resolve sees nothing left but the archive step.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="todo-manager"/></bpmn:extensionElements>
     </bpmn:callActivity>

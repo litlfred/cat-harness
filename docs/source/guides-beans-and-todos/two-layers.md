@@ -11,7 +11,7 @@ say-so.
 **The agent** does everything else with the `beans` CLI: creating, scrapping,
 retitling, setting a blocker. The engine has no operation for any of these.
 
-**When you add a bean-marked step,** use one of the three operations the
+**When you add a work-plan-marked step (`<cat-harness.processes:bean op="…"/>`),** use one of the three operations the
 engine implements, and say in the step's documentation which parts are the
 agent's own CLI calls. `bun run cat check:workflow-refs` will catch a skill
 reference that does not resolve; it cannot catch a plausible attribute the

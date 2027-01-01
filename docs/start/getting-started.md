@@ -174,15 +174,21 @@ tools appear only when the matching adapter is active.
 
 ## 6. Converting a repository you already have
 
-On the `overlay` branch the agent looks before it touches anything:
+If you already have a repository with drafts or source material, tell your agent
+*"Add folio-assistant to this repository"*. On the `overlay` branch the agent
+runs a read-only scan before it touches anything, sorting what it finds into
+**three** buckets — `library` (source material somebody else wrote), `content`
+(prose authored here), and `unclassified`.
+
+<details markdown="1">
+<summary><strong>Do it yourself — run the repository scan directly</strong></summary>
 
 ```sh
 bun run cat scan:repo            # read-only report
 bun run cat scan:repo -- --json  # the same, as facts
 ```
 
-It sorts what it finds into **three** buckets — `library` (source material
-somebody else wrote), `content` (prose authored here), and `unclassified`.
+</details>
 
 `unclassified` lists what it could not place, for you to decide, because a
 classifier forced into two buckets has an accuracy nobody can assess and
@@ -206,16 +212,20 @@ Full discipline: the
 
 ## 7. Seeing it published
 
-Creating a folio should end with a link. Immediately after scaffolding:
+Creating a folio should end with a link. Immediately after scaffolding, your
+agent derives the site address from `harness.config.json` or the `origin`
+remote, finds publish workflows by what they *do* rather than what they are
+named, and reports one of three things:
+
+<details markdown="1">
+<summary><strong>Do it yourself — probe GitHub Pages from the CLI</strong></summary>
 
 ```sh
 bun run cat pages:bootstrap            # derive the address, report, no probe
 bun run cat pages:bootstrap -- --wait  # probe until the site answers (bounded)
 ```
 
-It derives the address from `harness.config.json` or the `origin` remote, finds
-publish workflows by what they *do* rather than what they are named, and reports
-one of three things:
+</details>
 
 | | means |
 |---|---|
@@ -237,7 +247,13 @@ script and the table cannot drift.
 Your site's home page opens with your layer's **own** description, drawn
 inside your **own** backdrop. Both come from one file — `<name>.json` at
 the repository root — and nothing about the platform's grumpy cat is written
-into the template. Change the file; the page follows.
+into the template. Tell your agent what description or backdrop image you want
+(for example, *"Update the landing description to … and use `my-backdrop.webp`"*);
+it edits `<name>.json`, checks safe text regions, and refreshes the generated
+site data.
+
+<details markdown="1">
+<summary><strong>Do it yourself — edit <code>&lt;name&gt;.json</code> and regenerate</strong></summary>
 
 ### The markdown node you edit
 
@@ -287,6 +303,8 @@ bun run cat docs:harness         # push the declaration into docs/_data/
 bun run cat docs:harness -- --check   # ...and fail if stale (for CI)
 ```
 
+</details>
+
 ### Three things it will not do
 
 | you declare | the page does |
@@ -303,27 +321,36 @@ If you declare a `mobile` variant, a phone gets that file; otherwise it gets the
 widest one you have. That fallback is reported, because the wide crop's region
 is wrong for a narrow screen, so a renderer can decline to overlay.
 
-## 9. Track the work with `beans`
+## 9. How work items track progress
 
-folio-assistant uses [`beans`](https://github.com/hmans/beans) as the single
-work-plan mechanism — durable across sessions, shared between agents, committed
-to the repository.
+When you ask your agent to draft a chapter, fix a bug, or run an audit, it
+tracks that work as [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem)
+in the repository's committed work-plan graph (`beans/`, managed under the hood
+with the [`beans`](https://github.com/hmans/beans) CLI) — durable across
+sessions and shared between agents.
+
+The `SessionStart` hook surfaces open work items at the start of every session,
+and the `work_plan_prime` MCP tool exposes the same surface to any connected
+agent. You can ask your agent *"what work items are open?"* or browse the
+published work-plan board.
+
+<details markdown="1">
+<summary><strong>Do it yourself — work-plan CLI commands (what the agent runs under the hood)</strong></summary>
 
 ```sh
 cat-harness-tools/scripts/install-beans.sh  # install the CLI if missing
 beans prime                       # emit work-plan priming for agents
-beans list                        # current open items
-beans create "draft chapter 1"    # open an item
-bun run cat beans:claim <id>      # claim an item
+beans list                        # current open work items
+beans create "draft chapter 1"    # open a work item
+bun run cat beans:claim <id>      # claim a work item
 ```
 
 > **Check before you create.** `beans create` mints a fresh id on every call and
-> dedupes on nothing, so check for an existing item first: re-entering a scripted
+> dedupes on nothing, so check for an existing work item first: re-entering a scripted
 > step without the check floods the store with duplicates. The check is in the
 > [`todo-manager`]({{ '/reference/skill-instructions/todo-manager.html' | relative_url }}) skill.
 
-The `SessionStart` hook surfaces the plan at the start of every session, and the
-`work_plan_prime` MCP tool exposes the same surface to any connected agent.
+</details>
 
 ## Next steps
 

@@ -1,6 +1,6 @@
 # Folio-assistant agent infrastructure
 
-folio-assistant owns the generic agent infrastructure: the work items work plan, the
+folio-assistant owns the generic agent infrastructure: the [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) work plan, the
 MCP server and the session-start harness. Content repositories hold only their
 content and the tooling specific to it.
 
@@ -13,14 +13,15 @@ content and the tooling specific to it.
 
 ---
 
-## §1 What beans are
+## §1 What work items (`beans`) are
 
-[`hmans/beans`](https://github.com/hmans/beans) is a Go flat-file issue tracker
-storing issues as markdown under `beans/`. It is the one todo mechanism for
-agent work, session-local and cross-session alike. Discipline:
-**`beans ≠ sidecars`** — never `beans create` a QA/witness/watcher queue; those
-stay as bulk JSON read by their own `.ts` tooling. See
-`work-plan/skills/work-plan/todo-manager.md`.
+[Work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) are stored as
+markdown files (`$schema: bean/1.0.0`) under `beans/` and managed under the hood
+by [`hmans/beans`](https://github.com/hmans/beans), a Go flat-file tracker. It is
+the single work-plan mechanism for agent work, session-local and cross-session
+alike. Discipline: **work items ≠ sidecars** — never `beans create` a
+QA/witness/watcher queue; those stay as bulk JSON read by their own `.ts`
+tooling. See `work-plan/skills/work-plan/todo-manager.md`.
 
 ## §2 Move wiring and script together
 

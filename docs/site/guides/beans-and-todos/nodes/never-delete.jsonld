@@ -12,7 +12,7 @@
   ],
   "label": "never-delete",
   "provenance": "authored",
-  "title": "A bean is never deleted",
+  "title": "A work item is never deleted",
   "text": "never-delete.md",
   "meta": {
     "sourceDir": "docs/source/guides-beans-and-todos"

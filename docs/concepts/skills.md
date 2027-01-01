@@ -142,7 +142,7 @@ model, not alternatives to choose between.
 |-------|---------|
 | `prepare-merge` | Take a branch to clean/green/mergeable (see also `watch`) |
 | `bean-coordination` | Multi-agent claim/coordination discipline |
-| `todo-manager` | beans-as-todos discipline |
+| `todo-manager` | [Work-item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) work-plan discipline |
 
 ### Platform skill bundles (`skills/tools/folio-core`, the content core's `skills/content/folio-document-adapter`, the science layer's `skills/content/folio-paper-adapter`)
 

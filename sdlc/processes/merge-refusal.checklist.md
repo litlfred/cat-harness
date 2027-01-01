@@ -10,36 +10,36 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_MergeRefusal"` and the subject this run is about; keep the instance id it returns.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
-### 1. Open the bean (`Call_BeanOpen`)
+### 1. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Work item claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
-  - «claimed» → `Task_Record` (Record the refusal on the bean)
+  - «claimed» → `Task_Record` (Record the refusal on the work item)
   - «not yours» → `End_BeanNotYours` (Not yours — left alone)
 
-### 2. Record the refusal on the bean (`Task_Record`)
+### 2. Record the refusal on the work item (`Task_Record`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `merge-conflict-patterns`.
 - What: The PR, the head sha the train used, the train and its other members, each refused path or failing gate and why.
 - Record it: `workflow_complete` with `node: "Task_Record"`.
-- next: → `Task_Comment` (Comment on the PR once, linking the bean)
+- next: → `Task_Comment` (Comment on the PR once, linking the item)
 
 ## Done — Not yours — left alone (`End_BeanNotYours`)
 
 - The instance completes here: Someone else holds the bean; this run stops without touching it. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-### 3. Comment on the PR once, linking the bean (`Task_Comment`)
+### 3. Comment on the PR once, linking the item (`Task_Comment`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `merge-conflict-patterns`.
@@ -52,7 +52,7 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 - `no` when the session is archived, failed, or unknown to `get_session`, or the PR names none.
 - Call `workflow_complete` with `node: "GW_Owner"` and `outcome` set to the label that holds:
   - «yes» → `Task_HandBack` (Hand back, with a fail condition)
-  - «no» → `Task_Dispatch` (Dispatch one agent, recorded on the bean)
+  - «no» → `Task_Dispatch` (Dispatch one agent, recorded on the item)
 
 ### 4. Hand back, with a fail condition (`Task_HandBack`)
 
@@ -62,7 +62,7 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 - Record it: `workflow_complete` with `node: "Task_HandBack"`.
 - next: → `Task_Fix` (Fix the PR, report on the PR)
 
-### 5. Dispatch one agent, recorded on the bean (`Task_Dispatch`)
+### 5. Dispatch one agent, recorded on the item (`Task_Dispatch`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `dispatch-agent`.
@@ -90,7 +90,7 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 
 - Call `workflow_complete` with `node: "GW_FailCond"` and `outcome` set to the label that holds:
   - «yes» → `Task_Retrain` (Re-enter a train on the new head)
-  - «no» → `Task_Dispatch` (Dispatch one agent, recorded on the bean)
+  - «no» → `Task_Dispatch` (Dispatch one agent, recorded on the item)
 
 ### Decide — Needs an authored choice? (`GW_Authored`)
 
@@ -112,16 +112,16 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 - Who: the `Dispatched agent` lane (role `authoring-agent`).
 - Skill: `interaction-modality`.
 - Record it: `workflow_complete` with `node: "Task_AskOwner"`.
-- next: → `Call_BeanClose_2` (Close the bean)
+- next: → `Call_BeanClose_2` (Close the work item)
 
 ### Decide — The PR's fate? (`GW_Fate`)
 
 - Call `workflow_complete` with `node: "GW_Fate"` and `outcome` set to the label that holds:
   - «landed» → `Task_Close` (Record the merge commit as evidence)
-  - «refused again» → `Task_Record` (Record the refusal on the bean)
-  - «closed unmerged» → `Task_Scrap` (Scrap the bean, with the reason)
+  - «refused again» → `Task_Record` (Record the refusal on the work item)
+  - «closed unmerged» → `Task_Scrap` (Scrap the work item, with the reason)
 
-### 10. Close the bean (`Call_BeanClose_2`)
+### 10. Close the work item (`Call_BeanClose_2`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `todo-manager`.
@@ -134,15 +134,15 @@ What a merge steward does with a PR it dropped from a merge train: its merge (`m
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `bean-coordination`.
 - Record it: `workflow_complete` with `node: "Task_Close"`.
-- next: → `Call_BeanClose_2` (Close the bean)
+- next: → `Call_BeanClose_2` (Close the work item)
 
-### 12. Scrap the bean, with the reason (`Task_Scrap`)
+### 12. Scrap the work item, with the reason (`Task_Scrap`)
 
 - Who: the `Merge steward` lane (role `session-coordinator`).
 - Skill: `bean-coordination`.
 - What: The agent's own `beans update --status scrapped`; never deleted.
 - Record it: `workflow_complete` with `node: "Task_Scrap"`.
-- next: → `Call_BeanClose_2` (Close the bean)
+- next: → `Call_BeanClose_2` (Close the work item)
 
 ### Decide — How did it end? (`GW_BeanClosedHow`)
 

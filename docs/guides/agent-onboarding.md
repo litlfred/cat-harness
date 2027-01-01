@@ -126,11 +126,13 @@ bun run content/pipeline/content-graph.ts content/<paper>
 Auditing whether `uses[]` is well used is its own skill:
 `uses-editorial-review`, plus the mechanical `uses` QA axis.
 
-## 6. Track work in beans, not in your head
+## 6. Track work as work items, not in your head
 
-`beans` is the **single** todo mechanism — session-local *and*
-cross-agent. `beans/` is kept on a state branch and mounted at session start
-(`bun run cat state:mount`), so a plan survives a resume in a fresh container.
+The work plan ([work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem),
+stored in `beans/` and managed via the `beans` CLI) is the **single** agent
+work-tracking mechanism — session-local *and* cross-agent. `beans/` is kept on a
+state branch and mounted at session start (`bun run cat state:mount`), so a plan
+survives a resume in a fresh container.
 
 ```sh
 beans list

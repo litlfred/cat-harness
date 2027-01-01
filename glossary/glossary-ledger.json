@@ -892,7 +892,10 @@
       "retiredOn": null
     },
     "role/work-plan": {
-      "prefLabel": "Work plan (beans)",
+      "prefLabel": "Work plan (work items)",
+      "formerLabels": [
+        "Work plan (beans)"
+      ],
       "firstSeen": "2026-09-21",
       "retiredOn": null
     }

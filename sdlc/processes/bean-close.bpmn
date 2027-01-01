@@ -32,7 +32,7 @@
        engine's rule and not a defect here.
        ═══════════════════════════════════════════════════════════ -->
 
-  <bpmn:process id="Process_BeanClose" name="Close the bean" isExecutable="false">
+  <bpmn:process id="Process_BeanClose" name="Close the work item" isExecutable="false">
     <bpmn:documentation>The closing half of every bean's life: end it in a state that says why. Done work is completed and archived; unwanted work is scrapped with its reasons — never deleted — and archived; blocked work records what it waits on and goes back to `todo` for whoever can act. Called, never run on its own, straight before an end event of a process that called Process_BeanOpen.
 
 A bean is never deleted. A scrapped bean stops the next agent re-entering a dead end; a deleted one leaves a sibling unable to tell abandonment from accident.</bpmn:documentation>
@@ -94,7 +94,7 @@ the next agent free to re-open the same dead end.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="todo-manager"/></bpmn:extensionElements>
     </bpmn:task>
 
-    <bpmn:task id="Close_Archive" name="Archive the bean&#10;(completed or scrapped)">
+    <bpmn:task id="Close_Archive" name="Archive the work item&#10;(completed or scrapped)">
       <bpmn:documentation>Move the bean, now completed or scrapped, into the archive, with a line saying which process closed it. A bean still open stays where it is with a note saying why: only a completed or scrapped bean may be archived (check:bean-archive), and only once the calling process has finished. The periodic sweep (`beans archive`) still archives anything this step leaves — it stays the floor, this op the exception (`todo-manager` § Archiving). The owner's 2026-10-20 ruling keeps archive a per-activity op; this is that activity, shared by both terminal outcomes and by every caller.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="todo-manager"/>

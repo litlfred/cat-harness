@@ -227,7 +227,7 @@ NOT MERGED IS A NORMAL ENDING. Hand-back, not-yet, could-not-determine, held and
       <bpmn:incoming>m21b</bpmn:incoming>
       <bpmn:outgoing>m22</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Task_Report" name="Note the bean,&#10;summarise on&#10;the issue">
+    <bpmn:task id="Task_Report" name="Note the item,&#10;summarise on&#10;the issue">
       <bpmn:documentation>The merge SHA and the authorisation block on the bean; a round summary on the issue (issue-working). The issue is not closed here: in CRDM, crdm-close closes it after this process returns, on the BA's authorisation.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="merge-to-main"/>

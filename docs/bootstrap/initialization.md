@@ -77,9 +77,9 @@ you want a folio layer, and `bun run cat init-folio` is the tool for it.
 
 Two consequences worth knowing before you write the declaration:
 
-- **The work plan is `beans/`**, kept on a state branch and mounted at session
+- **The work plan (`beans/`)** holds [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem), kept on a state branch and mounted at session
   start (`bun run cat state:mount`), so it survives a resume in a fresh
-  container. Install `beans` before any durable work.
+  container. Install the `beans` CLI before any durable work.
 - **Skills are knowledge-graph content**, resolved through the declaration
   rather than from a memorised path — which is why step 1 is the declaration
   and not a directory listing.

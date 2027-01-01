@@ -19,7 +19,7 @@ nav_order: 13
 ## What a swarm is here
 
 Several agents working one goal in parallel, each against a disjoint slice of
-the corpus, rolling up into one parent work item. It is the most expensive tool the
+the corpus, rolling up into one parent [work item](https://litlfred.github.io/cat-harness/v0/ns/WorkItem). It is the most expensive tool the
 harness offers.
 
 ## The rule that matters most
@@ -38,7 +38,7 @@ level, and the rough cost** relative to doing the work serially.
 | one file at a time | serial — a swarm cannot make one edit faster |
 | the parts share state | serial — parallel writers to one file is a self-inflicted merge |
 | not yet decomposed | **decompose first** — N agents will otherwise discover the same thing N times |
-| two or three independent parts | **sub-beans, run in order** |
+| two or three independent parts | **sub-work items, run in order** |
 | many independent parts, disjoint inputs | a swarm is justified |
 
 **The decomposition is the work.** If you cannot write down N units with
@@ -70,7 +70,7 @@ This page and its skill are **written ahead of the tooling**:
   discipline rather than a mechanism.
 - **No cost estimate** can be shown to the author at the moment of asking, so
   the ask is qualitative.
-- **No sub-bean hierarchy.** `TodoItem` has `related[]` but no `parent`, so the
+- **No sub-work-item hierarchy.** `TodoItem` has `related[]` but no `parent`, so the
   roll-up this page assumes is done by convention. See the
   [minimum cat-harness analysis](../concepts/architecture/cat-harness-minimum.html)
   §"User todo management".

@@ -10,9 +10,9 @@ Before new work takes shape, find the work it touches.
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_RelatedWork"` and the subject this run is about; keep the instance id it returns.
-- next: → `A_SearchBeans` (Search beans for relevance)
+- next: → `A_SearchBeans` (Search work items for relevance)
 
-### 1. Search beans for relevance (`A_SearchBeans`)
+### 1. Search work items for relevance (`A_SearchBeans`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - What: beans list --json / beans query over titles AND bodies, open and recently completed.

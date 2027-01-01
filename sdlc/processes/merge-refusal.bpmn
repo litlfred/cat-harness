@@ -58,7 +58,7 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
     <bpmn:startEvent id="Start_Refused" name="Member dropped&#10;from a train">
       <bpmn:outgoing>r1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Task_Record" name="Record the refusal&#10;on the bean">
+    <bpmn:task id="Task_Record" name="Record the refusal&#10;on the work item">
       <bpmn:documentation>The PR, the head sha the train used, the train and its other members, each refused path or failing gate and why. A repeat refusal goes under `## Attempts` with `--body-append`.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="merge-conflict-patterns"/>
@@ -68,7 +68,7 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
       <bpmn:outgoing>r2</bpmn:outgoing>
       <bpmn:incoming>SF_Bean_1</bpmn:incoming>
     </bpmn:task>
-    <bpmn:task id="Task_Comment" name="Comment on the PR&#10;once, linking the bean">
+    <bpmn:task id="Task_Comment" name="Comment on the PR&#10;once, linking the item">
       <bpmn:documentation>One comment per refused PR, edited in place on every later event.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="merge-conflict-patterns"/></bpmn:extensionElements>
       <bpmn:incoming>r2</bpmn:incoming>
@@ -100,7 +100,7 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
       <bpmn:outgoing>r8</bpmn:outgoing>
       <bpmn:outgoing>r9</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Task_Dispatch" name="Dispatch one agent,&#10;recorded on the bean">
+    <bpmn:task id="Task_Dispatch" name="Dispatch one agent,&#10;recorded on the item">
       <bpmn:documentation>Before the agent starts: the date, why the fail condition fired, the agent's id, its budget. Never while the first writer may still be live. Two failed attempts with the same cause go to the owner instead.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="dispatch-agent"/>
@@ -153,7 +153,7 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
     <bpmn:endEvent id="End_Closed" name="Landed">
       <bpmn:incoming>SF_Bean_5</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Task_Scrap" name="Scrap the bean,&#10;with the reason">
+    <bpmn:task id="Task_Scrap" name="Scrap the work item,&#10;with the reason">
       <bpmn:documentation>The agent's own `beans update --status scrapped`; never deleted.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="bean-coordination"/></bpmn:extensionElements>
       <bpmn:incoming>r18</bpmn:incoming>
@@ -162,13 +162,13 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
     <bpmn:endEvent id="End_Scrapped" name="PR closed&#10;unmerged">
       <bpmn:incoming>SF_Bean_6</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:callActivity id="Call_BeanOpen" name="Open the bean" calledElement="Process_BeanOpen">
+    <bpmn:callActivity id="Call_BeanOpen" name="Open the work item" calledElement="Process_BeanOpen">
       <bpmn:documentation>Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's. The one place a claim is drawn (bean m8gz, owner 2026-10-24); the gateway after this reads which end it reached.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="bean-coordination"/></bpmn:extensionElements>
       <bpmn:incoming>r1</bpmn:incoming>
       <bpmn:outgoing>SF_Bean_2</bpmn:outgoing>
     </bpmn:callActivity>
-    <bpmn:exclusiveGateway id="GW_BeanYours" name="Bean claimed?">
+    <bpmn:exclusiveGateway id="GW_BeanYours" name="Work item claimed?">
       <bpmn:documentation>Reads which end Process_BeanOpen reached. `claimed`: the bean is in progress and this process works it. `not yours`: a sibling session or a human holds it, nothing was written to it, and this process stops here rather than work a bean it does not own (bean-coordination).</bpmn:documentation>
       <bpmn:outgoing>SF_Bean_1</bpmn:outgoing>
       <bpmn:incoming>SF_Bean_2</bpmn:incoming>
@@ -178,7 +178,7 @@ ONE INSTANCE PER REFUSED PR, started with `bean:` set to the refusal bean. The s
       <bpmn:documentation>Someone else holds the bean; this run stops without touching it.</bpmn:documentation>
       <bpmn:incoming>SF_Bean_3</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:callActivity id="Call_BeanClose_2" name="Close the bean" calledElement="Process_BeanClose">
+    <bpmn:callActivity id="Call_BeanClose_2" name="Close the work item" calledElement="Process_BeanClose">
       <bpmn:documentation>Process_BeanClose: end the bean in a state that says why — complete and archive it, scrap it with its reasons and archive it, or record the blocker and hand it back. The one place resolve and archive are drawn (bean m8gz, owner 2026-10-24); placed straight before the end so the engine's resolve sees nothing left but the archive step.</bpmn:documentation>
       <bpmn:extensionElements><bootstrap.processes:skill ref="todo-manager"/></bpmn:extensionElements>
     </bpmn:callActivity>

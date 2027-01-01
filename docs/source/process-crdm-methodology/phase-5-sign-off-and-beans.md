@@ -21,7 +21,8 @@ requirements and implementation.
    thread records each iteration.
 
 4. **Create work items** — once the requirements are agreed, the agent creates
-   `beans` for each unit of implementation work. Each work item:
+   [work items](https://litlfred.github.io/cat-harness/v0/ns/WorkItem) (via the
+   `beans` CLI) for each unit of implementation work. Each work item:
    - References the parent issue
    - Has a clear title describing the deliverable
    - Is scoped to a single PR-sized unit of work
@@ -33,4 +34,4 @@ requirements and implementation.
    decision record. It states what was agreed, what was deferred, and links to
    the work items that will implement it.
 
-**Deliverable:** a sign-off comment on the issue, plus work items for each work item.
+**Deliverable:** a sign-off comment on the issue, plus a work item for each unit of implementation work.
