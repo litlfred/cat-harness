@@ -24,6 +24,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
     "seeAlso": {
       "@id": "rdfs:seeAlso",
       "@type": "@id"
@@ -56,20 +60,22 @@
     "skos:Concept"
   ],
   "label": "bean",
-  "comment": "The work-plan item a node was written under, where there is one.",
+  "comment": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
   "prefLabel": "bean",
-  "definition": "The work-plan item a node was written under, where there is one.",
+  "definition": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
   "notation": "cat-harness:bean",
   "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
   "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
-  "layer": "harness"
+  "layer": "harness",
+  "range": "cat-harness:WorkItem",
+  "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/guides/beans-and-todos.html"
 }
 </script>
 </head>
 <body>
 <h1>bean</h1>
 <p><code>https://litlfred.github.io/cat-harness/v0/ns/bean</code></p>
-<p>The work-plan item a node was written under, where there is one.</p>
+<p>The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.</p>
 <p>Defined by <a href="https://litlfred.github.io/cat-harness/v0/ns/">https://litlfred.github.io/cat-harness/v0/ns/</a>.</p>
 <p>A term of the <a href="../">cat-harness vocabulary</a> (<code>https://litlfred.github.io/cat-harness/v0/ns/</code>; machine-readable: <a href="../index.jsonld">index.jsonld</a>).</p>
 </body>
