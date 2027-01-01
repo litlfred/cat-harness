@@ -10,17 +10,17 @@ A REUSABLE SUBPROCESS, entered once per pinned upstream dependency that has fall
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_UpstreamAdoption"` and the subject this run is about; keep the instance id it returns.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
-### 1. Open the bean (`Call_BeanOpen`)
+### 1. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Work item claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
@@ -114,7 +114,7 @@ A REUSABLE SUBPROCESS, entered once per pinned upstream dependency that has fall
 - Skill: `prepare-merge`.
 - What: The pin literal moves in the one file `upstream-pins.json` declares, and the PR body says what the version range changed in RENDERED output — the evidence, not just the verdict.
 - Record it: `workflow_complete` with `node: "A_ApplyPin"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
 ### 11. Record the hold or the decline (`A_RecordOutcome`)
 
@@ -122,9 +122,9 @@ A REUSABLE SUBPROCESS, entered once per pinned upstream dependency that has fall
 - Skill: `upstream-version-adoption`.
 - What: A HOLD is a block with an expiry and a revisit trigger: a hold with neither cannot be told from abandoned work, and the next watcher run re-raises the same pin with no memory of why it was left.
 - Record it: `workflow_complete` with `node: "A_RecordOutcome"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
-### 12. Close the bean (`Call_BeanClose`)
+### 12. Close the work item (`Call_BeanClose`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - Skill: `todo-manager`.

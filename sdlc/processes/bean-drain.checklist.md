@@ -1,12 +1,12 @@
 <!-- GENERATED from cat-harness/sdlc/processes/bean-drain.bpmn by cat-harness-tools/scripts/bpmn-checklist.ts. Do not edit: change the diagram and regenerate (bun run cat bpmn:checklist). -->
 
-# Checklist — Drain the beans
+# Checklist — Drain the work items
 
 > **Generated, and not the authority.** This is `cat-harness/sdlc/processes/bean-drain.bpmn` (process `Process_BeanDrain`) walked as a state machine. The diagram and the workflow engine decide; this list only reads them. Follow the `next:` line of each step rather than the order on the page, and record each step with the call it names, so the engine's committed state — not this list — says which edge was taken.
 
 Draining open beans with several agents at once, as part of the SDLC: build one queue grouped by owner, then take a bean, open it, work it, close it, and take the next — refilling from the deepest queue when a drainer's list runs dry, until nothing drainable is left.
 
-## Begin — Asked to drain beans (`Drain_Start`)
+## Begin — Asked to drain work items (`Drain_Start`)
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_BeanDrain"` and the subject this run is about; keep the instance id it returns.
@@ -23,22 +23,22 @@ Draining open beans with several agents at once, as part of the SDLC: build one 
 ### Merge — `Drain_Next`
 
 - Nothing to do or decide: the paths meet here and the engine passes through.
-- next: → `Drain_More` (A bean left on your list?)
+- next: → `Drain_More` (A work item left on your list?)
 
-### Decide — A bean left on your list? (`Drain_More`)
+### Decide — A work item left on your list? (`Drain_More`)
 
 - Read off the drainer's own list in the queue file.
 - Call `workflow_complete` with `node: "Drain_More"` and `outcome` set to the label that holds:
-  - «yes» → `Drain_TakeNext` (Take the next bean)
+  - «yes» → `Drain_TakeNext` (Take the next work item)
   - «list empty» → `Drain_Refill` (Refill from the deepest queue)
 
-### 2. Take the next bean (`Drain_TakeNext`)
+### 2. Take the next work item (`Drain_TakeNext`)
 
 - Who: the `Drainer` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: The highest-priority bean on this drainer's list that is not marked skip.
 - Record it: `workflow_complete` with `node: "Drain_TakeNext"`.
-- next: → `Drain_Open` (Open the bean)
+- next: → `Drain_Open` (Open the work item)
 
 ### 3. Refill from the deepest queue (`Drain_Refill`)
 
@@ -48,39 +48,39 @@ Draining open beans with several agents at once, as part of the SDLC: build one 
 - Record it: `workflow_complete` with `node: "Drain_Refill"`.
 - next: → `Drain_Refilled` (Anything left to drain?)
 
-### 4. Open the bean (`Drain_Open`)
+### 4. Open the work item (`Drain_Open`)
 
 - Who: the `Drainer` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen on the bean just taken: check it, find out whose it is, and claim it — or leave it alone when another agent holds it.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `Drain_Claimed` (Bean claimed?)
+- next: → `Drain_Claimed` (Work item claimed?)
 
 ### Decide — Anything left to drain? (`Drain_Refilled`)
 
 - Answered by the refreshed queue.
 - Call `workflow_complete` with `node: "Drain_Refilled"` and `outcome` set to the label that holds:
-  - «refilled» → `Drain_TakeNext` (Take the next bean)
+  - «refilled» → `Drain_TakeNext` (Take the next work item)
   - «queue empty» → `Drain_Drained` (Queue drained)
 
-### Decide — Bean claimed? (`Drain_Claimed`)
+### Decide — Work item claimed? (`Drain_Claimed`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "Drain_Claimed"` and `outcome` set to the label that holds:
-  - «claimed» → `Drain_Work` (Work the bean (PR at the first commit))
+  - «claimed» → `Drain_Work` (Work the item (PR at the first commit))
   - «not yours» → `Drain_Skip` (Mark it skip on the queue)
 
 ## Done — Queue drained (`Drain_Drained`)
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-### 5. Work the bean (PR at the first commit) (`Drain_Work`)
+### 5. Work the item (PR at the first commit) (`Drain_Work`)
 
 - Who: the `Drainer` lane (role `authoring-agent`).
 - Skill: `continual-progress`.
 - What: Work only the bean OPEN claimed.
 - Record it: `workflow_complete` with `node: "Drain_Work"`.
-- next: → `Drain_Close` (Close the bean)
+- next: → `Drain_Close` (Close the work item)
 
 ### 6. Mark it skip on the queue (`Drain_Skip`)
 
@@ -90,7 +90,7 @@ Draining open beans with several agents at once, as part of the SDLC: build one 
 - Record it: `workflow_complete` with `node: "Drain_Skip"`.
 - next: → `Drain_Next`
 
-### 7. Close the bean (`Drain_Close`)
+### 7. Close the work item (`Drain_Close`)
 
 - Who: the `Drainer` lane (role `authoring-agent`).
 - Skill: `todo-manager`.

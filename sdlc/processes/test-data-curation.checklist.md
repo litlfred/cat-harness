@@ -10,17 +10,17 @@ General curation process for fixed (`test-data-fixed/1.0.0`) and generated (`tes
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_TestDataCuration"` and the subject this run is about; keep the instance id it returns.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
-### 1. Open the bean (`Call_BeanOpen`)
+### 1. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Work item claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
@@ -109,9 +109,9 @@ General curation process for fixed (`test-data-fixed/1.0.0`) and generated (`tes
 - Skill: `test-data-sets`.
 - What: Parse the file with `discriminateTestDataSet` (`schemas/sdlc/test-data.ts`) to confirm a consumer can tell fixed from generated from the file content alone (never the path), verify `verifyGeneratedSetDigest` on generated sets, and bind the resulting `TestDataRef` (`toTestDataRef`) into the `test-pla
 - Record it: `workflow_complete` with `node: "Task_VerifySelfIdentifying"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
-### 9. Close the bean (`Call_BeanClose`)
+### 9. Close the work item (`Call_BeanClose`)
 
 - Who: the `Tester` lane (role `tester`).
 - Skill: `todo-manager`.

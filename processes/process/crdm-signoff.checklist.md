@@ -1,6 +1,6 @@
 <!-- GENERATED from cat-harness/processes/process/crdm-signoff.bpmn by cat-harness-tools/scripts/bpmn-checklist.ts. Do not edit: change the diagram and regenerate (bun run cat bpmn:checklist). -->
 
-# Checklist — CRDM Phase 5 — beans and sign-off
+# Checklist — CRDM Phase 5 — work items and sign-off
 
 > **Generated, and not the authority.** This is `cat-harness/processes/process/crdm-signoff.bpmn` (process `Process_CRDM_Signoff`) walked as a state machine. The diagram and the workflow engine decide; this list only reads them. Follow the `next:` line of each step rather than the order on the page, and record each step with the call it names, so the engine's committed state — not this list — says which edge was taken.
 
@@ -10,9 +10,9 @@ The approved requirements become work-plan items, the BA signs off, and the bran
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_CRDM_Signoff"` and the subject this run is about; keep the instance id it returns.
-- next: → `A_CreateBeans` (Phase 5: Create beans)
+- next: → `A_CreateBeans` (Phase 5: Create work items)
 
-### 1. Phase 5: Create beans (`A_CreateBeans`)
+### 1. Phase 5: Create work items (`A_CreateBeans`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - What: The agent mints the implementation beans itself with `beans create`, running the exact-title existence check first.
@@ -68,11 +68,11 @@ The approved requirements become work-plan items, the BA signs off, and the bran
 
 - Drawn as a branch rather than folded into the task above, because `none` being a real outcome is the property worth being able to see.
 - Call `workflow_complete` with `node: "GW_KgChosen"` and `outcome` set to the label that holds:
-  - «a graph» → `A_RecordKg` (Run placement, file a bean)
+  - «a graph» → `A_RecordKg` (Run placement, file a work item)
   - «none — recorded
 as an answer» → `A_AnnounceBranch` (Announce the branch on the issue)
 
-### 6. Run placement, file a bean (`A_RecordKg`)
+### 6. Run placement, file a work item (`A_RecordKg`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - Skill: `placement`.

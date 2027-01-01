@@ -10,17 +10,17 @@ Getting a change to the PLATFORM from "this is needed" to merged: claim the work
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_CodeChangeReview"` and the subject this run is about; keep the instance id it returns.
-- next: → `Task_ClaimBean` (Open the bean)
+- next: → `Task_ClaimBean` (Open the work item)
 
-### 1. Open the bean (`Task_ClaimBean`)
+### 1. Open the work item (`Task_ClaimBean`)
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Work item claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
@@ -122,9 +122,9 @@ Getting a change to the PLATFORM from "this is needed" to merged: claim the work
 - Skill: `todo-manager`.
 - What: A closed work item is read later by somebody deciding whether to reopen the subject, so "completed" with nothing behind it cannot be audited.
 - Record it: `workflow_complete` with `node: "Task_CloseBean"`.
-- next: → `Task_ArchiveBean` (Close the bean)
+- next: → `Task_ArchiveBean` (Close the work item)
 
-### 12. Close the bean (`Task_ArchiveBean`)
+### 12. Close the work item (`Task_ArchiveBean`)
 
 - Who: the `Authoring agent` lane (role `authoring-agent`).
 - Skill: `todo-manager`.

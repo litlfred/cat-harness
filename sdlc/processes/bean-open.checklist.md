@@ -1,6 +1,6 @@
 <!-- GENERATED from cat-harness/sdlc/processes/bean-open.bpmn by cat-harness-tools/scripts/bpmn-checklist.ts. Do not edit: change the diagram and regenerate (bun run cat bpmn:checklist). -->
 
-# Checklist — Open the bean
+# Checklist — Open the work item
 
 > **Generated, and not the authority.** This is `cat-harness/sdlc/processes/bean-open.bpmn` (process `Process_BeanOpen`) walked as a state machine. The diagram and the workflow engine decide; this list only reads them. Follow the `next:` line of each step rather than the order on the page, and record each step with the call it names, so the engine's committed state — not this list — says which edge was taken.
 
@@ -24,10 +24,10 @@ The opening half of every bean's life: check before you create, find out whose i
 
 - Answered by the exact-title check before it (`todo-manager` §'Check before you create'): `beans list --json --search` followed by an exact comparison of titles, since `--search` is fuzzy.
 - Call `workflow_complete` with `node: "Open_Exists"` and `outcome` set to the label that holds:
-  - «no» → `Open_Create` (Create the bean (agent CLI, not an engine op))
-  - «yes» → `Open_Owner` (Whose bean?)
+  - «no» → `Open_Create` (Create the work item (agent CLI, not an engine op))
+  - «yes» → `Open_Owner` (Whose work item?)
 
-### 2. Create the bean (agent CLI, not an engine op) (`Open_Create`)
+### 2. Create the work item (agent CLI, not an engine op) (`Open_Create`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.
@@ -35,7 +35,7 @@ The opening half of every bean's life: check before you create, find out whose i
 - Record it: `workflow_complete` with `node: "Open_Create"`.
 - next: → `Open_Claim` (Claim it (status: in-progress))
 
-### Decide — Whose bean? (`Open_Owner`)
+### Decide — Whose work item? (`Open_Owner`)
 
 - Answered from the existing bean and its surroundings (`bean-coordination`).
 - Call `workflow_complete` with `node: "Open_Owner"` and `outcome` set to the label that holds:

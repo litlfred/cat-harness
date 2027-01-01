@@ -1,6 +1,6 @@
 <!-- GENERATED from cat-harness/sdlc/processes/bean-close.bpmn by cat-harness-tools/scripts/bpmn-checklist.ts. Do not edit: change the diagram and regenerate (bun run cat bpmn:checklist). -->
 
-# Checklist — Close the bean
+# Checklist — Close the work item
 
 > **Generated, and not the authority.** This is `cat-harness/sdlc/processes/bean-close.bpmn` (process `Process_BeanClose`) walked as a state machine. The diagram and the workflow engine decide; this list only reads them. Follow the `next:` line of each step rather than the order on the page, and record each step with the call it names, so the engine's committed state — not this list — says which edge was taken.
 
@@ -34,7 +34,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Skill: `todo-manager`.
 - What: Only once nothing is unchecked, and with a summary of what changed.
 - Record it: `workflow_complete` with `node: "Close_Complete"`.
-- next: → `Close_Archive` (Archive the bean (completed or scrapped))
+- next: → `Close_Archive` (Archive the work item (completed or scrapped))
 
 ### 3. Scrap with reasons NEVER delete (`Close_Scrap`)
 
@@ -42,7 +42,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Skill: `todo-manager`.
 - What: `status: scrapped`, plus a "Reasons for Scrapping" section.
 - Record it: `workflow_complete` with `node: "Close_Scrap"`.
-- next: → `Close_Archive` (Archive the bean (completed or scrapped))
+- next: → `Close_Archive` (Archive the work item (completed or scrapped))
 
 ### 4. Record the blocker and hand back (`Close_RecordBlocker`)
 
@@ -52,7 +52,7 @@ The closing half of every bean's life: end it in a state that says why.
 - Record it: `workflow_complete` with `node: "Close_RecordBlocker"`.
 - next: → `Close_HandedBack` (Blocked — handed back)
 
-### 5. Archive the bean (completed or scrapped) (`Close_Archive`)
+### 5. Archive the work item (completed or scrapped) (`Close_Archive`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.

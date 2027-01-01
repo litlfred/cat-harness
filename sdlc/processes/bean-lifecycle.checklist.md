@@ -1,6 +1,6 @@
 <!-- GENERATED from cat-harness/sdlc/processes/bean-lifecycle.bpmn by cat-harness-tools/scripts/bpmn-checklist.ts. Do not edit: change the diagram and regenerate (bun run cat bpmn:checklist). -->
 
-# Checklist — Agent bean lifecycle
+# Checklist — Agent work item lifecycle
 
 > **Generated, and not the authority.** This is `cat-harness/sdlc/processes/bean-lifecycle.bpmn` (process `Process_BeanLifecycle`) walked as a state machine. The diagram and the workflow engine decide; this list only reads them. Follow the `next:` line of each step rather than the order on the page, and record each step with the call it names, so the engine's committed state — not this list — says which edge was taken.
 
@@ -10,17 +10,17 @@ The whole life of a work-plan item, drawn the way every bean-touching process no
 
 - Begin here.
 - Call `workflow_start` with `process: "Process_BeanLifecycle"` and the subject this run is about; keep the instance id it returns.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
-### 1. Open the bean (`Call_BeanOpen`)
+### 1. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Check before you create (exact-title search), create the bean when none exists, find out whose it is, and claim it — or leave it alone when a sibling holds it.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_Yours` (Bean claimed?)
+- next: → `GW_Yours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_Yours`)
+### Decide — Work item claimed? (`GW_Yours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_Yours"` and `outcome` set to the label that holds:
@@ -37,9 +37,9 @@ The whole life of a work-plan item, drawn the way every bean-touching process no
 - Skill: `todo-manager`.
 - What: Editing a bean is not a separate ceremony: check off todo items as they happen, append measurements with the command and date that produced them, and record what you now know that the next agent does not.
 - Record it: `workflow_complete` with `node: "Task_Work"`.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
-### 3. Close the bean (`Call_BeanClose`)
+### 3. Close the work item (`Call_BeanClose`)
 
 - Who: the `Agent (this session)` lane (role `authoring-agent`).
 - Skill: `todo-manager`.

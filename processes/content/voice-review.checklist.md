@@ -51,10 +51,10 @@ The voice axis: load whichever editorial voices are active, run each rule's mech
 
 - Answered by opening the rule's citation: does the quoted source support the rule?
 - Call `workflow_complete` with `node: "GW_QuoteSupports"` and `outcome` set to the label that holds:
-  - «no» → `Task_RuleIsWrong` (The RULE is the defect — bean it)
+  - «no» → `Task_RuleIsWrong` (The RULE is the defect — file a work item)
   - «yes» → `Task_Adjudicate` (Adjudicate: prose, scope, or exception)
 
-### 4. The RULE is the defect — bean it (`Task_RuleIsWrong`)
+### 4. The RULE is the defect — file a work item (`Task_RuleIsWrong`)
 
 - Who: the `Narrative reviewer` lane (role `narrative-reviewer`).
 - Skill: `voice-overlay-review`.

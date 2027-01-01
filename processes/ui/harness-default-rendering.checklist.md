@@ -42,9 +42,9 @@ Renders a harness layer as its default interface: its left-hand nav and docs on 
 - Skill: `kg-viewer`.
 - What: The Tool `node-view-coverage` (`bun run cat node-views:report -- --site <built site>`) counts, per layer, folder and kind, which nodes have an IRI, a `.jsonld`, a page and a row on their folder page, and which folder links are dead or point at the raw repository.
 - Record it: `workflow_complete` with `node: "A_NodeViews"`.
-- next: → `A_Board` (Draw the board of todos and beans)
+- next: → `A_Board` (Draw the board of todos and work items)
 
-### 5. Draw the board of todos and beans (`A_Board`)
+### 5. Draw the board of todos and work items (`A_Board`)
 
 - Who: the `Board renderer` lane (role `board-renderer`).
 - Skill: `board-windows`.

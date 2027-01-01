@@ -60,21 +60,21 @@ Has a pinned upstream dependency fallen behind a release: check each pin, keep o
 - Skill: `upstream-version-adoption`.
 - What: One issue, edited in place.
 - Record it: `workflow_complete` with `node: "Task_TrackIssue"`.
-- next: → `Call_BeanOpen` (Open the bean)
+- next: → `Call_BeanOpen` (Open the work item)
 
 ## Done — Every pin current (`End_Current`)
 
 - The instance completes here. `workflow_next` then reports nothing enabled — that, not this line, is the record of completion.
 
-### 5. Open the bean (`Call_BeanOpen`)
+### 5. Open the work item (`Call_BeanOpen`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - Skill: `bean-coordination`.
 - What: Process_BeanOpen: check before you create, find out whose the bean is, and claim it — or leave it alone when it is someone else's.
 - A subprocess (`Process_BeanOpen`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `GW_BeanYours` (Bean claimed?)
+- next: → `GW_BeanYours` (Work item claimed?)
 
-### Decide — Bean claimed? (`GW_BeanYours`)
+### Decide — Work item claimed? (`GW_BeanYours`)
 
 - Reads which end Process_BeanOpen reached.
 - Call `workflow_complete` with `node: "GW_BeanYours"` and `outcome` set to the label that holds:
@@ -99,9 +99,9 @@ Has a pinned upstream dependency fallen behind a release: check each pin, keep o
 - Skill: `upstream-version-adoption`.
 - What: The reusable subprocess.
 - A subprocess (`Process_UpstreamAdoption`): `workflow_next` reports its own steps; complete those — this call activity itself is not completable.
-- next: → `Call_BeanClose` (Close the bean)
+- next: → `Call_BeanClose` (Close the work item)
 
-### 8. Close the bean (`Call_BeanClose`)
+### 8. Close the work item (`Call_BeanClose`)
 
 - Who: the `Agent` lane (role `authoring-agent`).
 - Skill: `todo-manager`.
