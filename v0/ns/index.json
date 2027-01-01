@@ -16,6 +16,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
     "seeAlso": {
       "@id": "rdfs:seeAlso",
       "@type": "@id"
@@ -165,14 +169,30 @@
         "skos:Concept"
       ],
       "label": "Requirement",
-      "comment": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the bean that plans the work.",
+      "comment": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the work item that plans the work.",
       "prefLabel": "Requirement",
-      "definition": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the bean that plans the work.",
+      "definition": "A stated need a change must satisfy, elicited and signed off in the CRDM process before implementation begins. Distinct from the issue that tracks it and the work item that plans the work.",
       "notation": "cat-harness:Requirement",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness",
       "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/process/crdm-methodology.html"
+    },
+    {
+      "@id": "cat-harness:WorkItem",
+      "@type": [
+        "rdfs:Class",
+        "skos:Concept"
+      ],
+      "label": "Work item",
+      "comment": "One tracked unit of agent or project work in the work-plan graph — carrying status, type, priority, parent and blocking relations — stored as a `bean/1.0.0` Markdown file in `beans/` (the legacy storage directory read by the `beans` CLI). Claimed before starting and closed or scrapped with reasons rather than deleted.",
+      "prefLabel": "Work item",
+      "definition": "One tracked unit of agent or project work in the work-plan graph — carrying status, type, priority, parent and blocking relations — stored as a `bean/1.0.0` Markdown file in `beans/` (the legacy storage directory read by the `beans` CLI). Claimed before starting and closed or scrapped with reasons rather than deleted.",
+      "notation": "cat-harness:WorkItem",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness",
+      "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/guides/beans-and-todos.html"
     },
     {
       "@id": "cat-harness:TranslationSource",
@@ -1120,6 +1140,21 @@
       "prefLabel": "library",
       "definition": "L1 source content — one `<bib-slug>/` per ingested document, holding `sections/*.md`, `structure.json` and, where the source was scanned, `ocr/page-NNN.txt`. Every knowledge-graph reference to a source resolves through here, never to a loose path or a bare URL.",
       "notation": "cat-harness:graphTypology/library",
+      "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
+      "layer": "harness"
+    },
+    {
+      "@id": "cat-harness:graphTypology/linked-classification",
+      "@type": [
+        "bootstrap:GraphTypology",
+        "skos:Concept"
+      ],
+      "label": "linked-classification",
+      "comment": "A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.",
+      "prefLabel": "linked-classification",
+      "definition": "A published classification read from its authority's own linked-data service (LCC from id.loc.gov, MSC2020 from zbMATH Open), kept as a harnessed copy in sync with the authority, each concept keyed by the authority's IRI.",
+      "notation": "cat-harness:graphTypology/linked-classification",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
       "layer": "harness"
@@ -2354,13 +2389,15 @@
         "skos:Concept"
       ],
       "label": "bean",
-      "comment": "The work-plan item a node was written under, where there is one.",
+      "comment": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
       "prefLabel": "bean",
-      "definition": "The work-plan item a node was written under, where there is one.",
+      "definition": "The work item (`cat-harness:WorkItem`) a node was written under, where there is one. Legacy property IRI retained for backward compatibility with `bean/1.0.0` data.",
       "notation": "cat-harness:bean",
       "inScheme": "https://litlfred.github.io/cat-harness/v0/ns/",
       "isDefinedBy": "https://litlfred.github.io/cat-harness/v0/ns/",
-      "layer": "harness"
+      "layer": "harness",
+      "range": "cat-harness:WorkItem",
+      "seeAlso": "https://litlfred.github.io/folio-assistant/ns/docs/cat-harness/guides/beans-and-todos.html"
     },
     {
       "@id": "cat-harness:data",
