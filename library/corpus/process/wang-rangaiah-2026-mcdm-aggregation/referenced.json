@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Multi-Criteria Decision-Making: Aggregation-Type Methods",
+    "version": "1",
+    "document_number": "arXiv:2509.06388v1",
+    "date": "2025-09-08",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "wang-rangaiah-2026-mcdm-aggregation.pdf",
+    "sha256": "48123c8812890b1716bb7ea3c404d4c93604a1b70e1beab4c1dff4fe318c0c87",
+    "bytes": 1114562,
+    "mtime": "2026-09-29T22:16:34Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2509.06388v1"
+      }
+    },
+    "note": "Text withheld by licence. The full text ingested earlier (from the bytes identified by source.sha256, held in litlfred/qou-private uploads/2509.06388v1.pdf) was moved to the Recycle Bin on 2026-12-19; nothing was deleted."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv's non-exclusive distribution licence 1.0 (https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html) grants no rights to third parties. The owner asked for a reference-only record on 2026-12-19 and chose to move the held text to the Recycle Bin (fsh-guts/retired/agent-papers-distribution-only-fulltext.md on branch cat/cat-harness/fsh-guts)."
+  }
+}
