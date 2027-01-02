@@ -173,7 +173,7 @@
     </bpmn:exclusiveGateway>
 
     <bpmn:task id="Mon_Refill" name="Refill slots and re-arm timer">
-      <bpmn:documentation>Claim the next unblocked child work items in the shared beans store (pushing updated queue and handover state to the branch store), dispatch fresh isolated-worktree workers into freed slots with the mandatory role-specific Process &amp; Skill Launch Block and progress contract, and re-arm the 2-to-4-minute one-shot fallback timer before ending the turn.</bpmn:documentation>
+      <bpmn:documentation>Claim the next unblocked child work items in the shared beans store (pushing updated queue and handover state to the branch store), dispatch fresh isolated-worktree workers into freed slots with the mandatory role-specific Process &amp; Skill Launch Block and progress contract, and re-arm the 2-to-4-minute one-shot fallback timer before ending the turn. On a drain or backlog swarm (owner, 2026-12-27): restart a child idle for about 15 minutes on its next bean, top up any child holding fewer than two queued beans, and when every bean left to a child waits on the owner, raise one decision card at a time and give the child other work meanwhile (swarm-monitor §5).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="swarm-monitor"/>
         <cat-harness.processes:bean op="note"/>

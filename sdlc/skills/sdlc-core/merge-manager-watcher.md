@@ -130,6 +130,237 @@ repin so you can handle trains and CI".
    its date, goes in the re-pin PR's body and in `trust.consent`'s evidence
    in `index.config.json` (`remote-mount` §"Trust").
 
+## Paired merge managers: one per swarm manager, one active (STRICT, owner 2026-12-27)
+
+Owner, 2026-12-27: *"Each swarm manager should have an associated merge
+manager that they can communicate with. That merge manager may not
+necessarily be doing active merging, only one merge manager can be active
+on the merging. However, all merge managers should keep track of incoming
+PRs that are marked as ready for review or draft or merged so that they can
+pass that back to the swarm manager to see what the results are and if it
+impacts any of the swarm manager's current children's work"*, and *"Your
+merge manager still stays paused on doing active [merging]. But it should
+do the monitoring"*.
+
+1. **Every swarm manager has a paired merge manager.** When a swarm manager
+   binds its Swarm Work Item ([`swarm-monitor`](swarm-monitor.md) §1), it
+   names its merge manager in the epic's holder note as
+   `merge manager: <session id> (paired with <swarm manager session id>,
+   active|paused)`. It reuses the merge manager it already has, or starts
+   one. Each merge manager serves one swarm manager; a swarm manager talks
+   to its own merge manager and to no other.
+2. **One merge manager is active; the rest are paused.** On each repository
+   exactly one merge manager merges (§"Am I the active merge manager?").
+   Every other paired merge manager is **paused**. A paused merge manager
+   does not merge, enable auto-merge, re-pin, add `ready-to-merge` or
+   `merge-train` labels, raise batch cards, dispatch publish runs or relieve
+   runners. Starting a new swarm does not change which merge manager is
+   active: a new pairing starts paused unless no merge manager is active,
+   in which case the election rule below runs.
+3. **A paused merge manager forwards merge requests.** A merge request that
+   reaches a paused merge manager (from its swarm manager or a sibling) is
+   sent on to the active merge manager unchanged, with the six lines and the
+   handoff envelope ([`agent-handoff`](agent-handoff.md) §0), and the sender
+   is told where it went. The `landed:` or `back:` answer is passed back the
+   same way.
+4. **Every merge manager monitors, active or paused.** Each one watches the
+   open and recent PRs of the repositories its swarm touches: it subscribes
+   to PR activity on them, and its sweep (§"The sweep" step 1, reading
+   only) covers the same repositories. It tracks three transitions:
+   - a PR marked **ready for review**;
+   - a PR opened as, or returned to, **draft**;
+   - a PR **merged** (and a PR closed without merging).
+   The paused merge manager's cadence is the same as the sweep's
+   (§"What wakes it"): a PR event wakes it, with a 30-minute timer as the
+   backstop.
+5. **It reports them to its swarm manager, as a PR digest.** For each
+   transition since its last report, one line:
+   `pr: <owner/repo>#<n> <ready|draft|merged|closed> <head or merge sha> —
+   <what it changes, one sentence> — touches: <child work items or
+   branches> — suggested: <action>`. To fill `touches`, it compares the
+   PR's changed paths with the paths of the swarm manager's active and
+   queued children (from the Swarm Work Item's queues; `merge:overlap` on
+   `authoredPaths` where present), and reads the PR's result: a new number,
+   a negative, a closed gap, a changed interface. `suggested` is one of:
+   `none`, `rebase` (a merged PR changed files a child is editing),
+   `re-test` (a merged PR changed a number, gate or input a child relies
+   on), `reuse` (the PR already does part of a child's work, or gives a
+   result the child needs), `stop duplicate` (the PR does the child's work).
+   A ready PR's line also carries its QA verdict and preview
+   (§"A PR marked ready: start its QA and its preview").
+   A transition that touches nothing in the swarm still goes in the digest,
+   marked `touches: none`, so the swarm manager sees the results.
+6. **The swarm manager decides and tells its children.** The merge manager
+   never messages the swarm manager's children itself: workers go through
+   their own manager ([`swarm-monitor`](swarm-monitor.md) §1 "Find the swarm
+   manager"). The swarm manager passes each `rebase`, `re-test`, `reuse` or
+   `stop duplicate` to the child it concerns, and records it in the child's
+   work item.
+7. **The digest is not a merge path.** Monitoring never merges, labels or
+   approves, and a `ready` transition seen by monitoring is not a merge
+   request. A paused merge manager that sees a green PR with no merge
+   request does nothing but report it.
+8. **Stalls and hand-over.** When the active merge manager stalls
+   (§"Liveness and stalls"), the election rule below runs among the live
+   merge managers, paused ones included; the winner announces itself as
+   active, and every swarm manager updates its holder note. A swarm manager
+   whose paired merge manager stalls starts or pairs a new one, which starts
+   paused unless the lane is vacant.
+
+## A PR marked ready: start its QA and its preview (STRICT, owner 2026-12-27)
+
+Owner, 2026-12-27: *"once they see a PR is marked ready, they should start
+the CI -QA checks and gh-pages for the feature branch preview staging
+builds on gh-pages. careful on GitHub action resource over-utilization -
+agents run locally where they can. focus on the diff/preview builds."*
+
+1. **The trigger.** A PR moves from draft to ready for review, or a ready
+   PR gets a new head. A draft starts nothing. The latest head is the only
+   one worth building: a newer push replaces any QA or preview still
+   waiting for an older head of the same PR.
+2. **QA, locally first.** The merge manager runs the repository's checks on
+   the PR's diff in its own checkout, at the PR's head SHA: the gate set
+   (`bun run cat gates` in a layer, the folio's own pre-merge checks in a
+   folio), narrowed to what the diff touches where the gate allows it. It
+   posts one comment on the PR naming the head SHA, what ran, and each
+   failure with its file and the command to reproduce it. A check that
+   cannot run locally (it needs a runner, a secret, or a toolchain the
+   container lacks) is left to the PR's own CI. It is never dispatched
+   twice, and a re-run follows the re-run policy (§"Red mains and failing
+   runs").
+3. **The preview: the diff, on `gh-pages`.** The merge manager starts the
+   feature-branch staging build under `gh-pages/branches/<slug>/`
+   ([`feature-staging`](../../../skills/ui/ui-core/feature-staging.md)).
+   That build pushes only the pages that differ from main. Where the
+   repository declares `site.agentRun`, it builds locally with
+   `stage-local.ts` and pushes the result, which spends no runner. Elsewhere
+   it makes one staging run through the publication queue
+   ([`publication-engine`](publication-engine.md)), after adding the
+   repository's preview label where it gates previews by label. Each preview
+   comes with the list of changed pages and their before and after
+   ([`before-after-preview`](before-after-preview.md),
+   [`visual-diff`](visual-diff.md)). A change with no rendered output gets
+   `no preview: <reason>` instead of a build.
+4. **Runner budget.** Local work comes first. The merge manager dispatches
+   no workflow run that a local run could replace. It never dispatches in a
+   batch. It holds a preview run while the repository has more than about 10
+   queued runs (§"When is a merge manager needed?"), and cancels a queued
+   preview made stale by a newer head of the same PR. It never cancels a
+   main push run.
+5. **Who does it.** The active merge manager does all of it. A paused merge
+   manager (§"Paired merge managers") does the local QA for its own swarm's
+   PRs, because that spends no runner. It sends the preview to the active
+   merge manager as a `publish:` request and dispatches nothing itself.
+6. **Where the results go.** The QA verdict and the preview URL go back to
+   the PR's session, so that lines 4 and 6 of its merge request
+   (§"The merge request: six lines") are already filled. They also go into
+   the PR digest to the swarm manager, as
+   `qa: <pass|fail: n> preview: <url|queued|none>` on the PR's line.
+
+## Keep the PR board current (STRICT, owner 2026-12-27)
+
+Owner, verbatim: *"and make sure merge manager keeps that updated. how
+ensure dynamic as possible"*. "That" is the folio's PR board: the
+`branches/` page on its gh-pages, which lists every open pull request
+with its state, checks, QA verdict and preview. The board's build command
+is named by the folio; this rule says when it runs and who runs it.
+
+For qou (litlfred/qou PR 20879), from the repository root, with a `gh`
+token that can write:
+
+```sh
+bash scripts/preview-index-publish.sh --by "<merge manager name>" --session "<session or thread url>"
+```
+
+It takes about 1 to 2 minutes and about 170 `gh api` calls, pushes only
+the changed `branches/` files on gh-pages as a fast-forward with retry,
+and runs no Actions. Add `--no-checks` for the quick per-event refresh of
+rule 2: it keeps the check badges of PRs whose head did not move. Use the
+full run on the sweep. Pass `--session` on every refresh, not only the
+first: the script keeps `activeSince` while the same URL refreshes and
+resets it when a different URL appears, so that is how rule 6's claim is
+written (`--active-since <ISO time>` sets the start by hand). A run
+without `--session` leaves the existing claim unchanged. The active
+manager also passes `--train <file>` (qou PR 20936): a file in the
+`qou-merge-train/v1` shape (`schemas/merge-train/merge-train.schema.json`,
+worked example `schemas/merge-train/example.json`) that lists its planned
+merge order across repositories, each entry with `dependsOn`
+(`owner/name#n`) and `blockers` (kind `owner-tap`, `red-gate`, `repin`,
+`conflict`, `waiting` or `other`). It writes the train it is actually
+working, refreshed whenever the order or a blocker changes, so the board
+shows what lands next and what holds each PR. The full refresh is
+`... --session "<url>" --train <file>`; a run without `--train` keeps the
+train already on the board. The claim is
+also stored in `branches/prs.json` as `mergeManager`, and the board warns
+when it has not been refreshed for more than 6 hours.
+
+1. **Only the active merge manager refreshes it.** Owner, verbatim:
+   *"the active merge manager only handles refresh so no conflict"*. A
+   paused manager does not build or push the board; the active one sees
+   every PR event through its own subscriptions and sweep. With one
+   writer, two refreshes cannot collide. On an election, the new active
+   manager takes over the board with the lane.
+2. **Rebuild on the event, not only on the timer.** Each PR transition the
+   manager sees (opened, draft, ready, new head, check finished, QA or
+   preview result, merged, closed) triggers a rebuild of that PR's row
+   within the same wake. The sweep and the 30-minute backstop rebuild the
+   whole board, which catches anything an event missed.
+3. **Build locally, push only the difference.** The board is generated by
+   the manager's own process from the GitHub API; no GitHub Actions run is
+   dispatched to refresh it. Push only when the generated files changed.
+4. **Never force-push.** Push with the gh-pages tip it built on as the
+   expected head; on a refusal (another writer, such as a preview build),
+   re-fetch, rebuild on the new tip and push again.
+5. **Say how fresh it is.** The board shows the time it was generated and
+   which merge manager generated it, so a stale board is visible as stale.
+6. **Claim the board when you become active.** Owner, verbatim: *"active
+   merge manager should claim when they started being active/record
+   session in the Drafts page."* The moment a merge manager becomes
+   active (by claim, hand-over or election), it refreshes the board with
+   a header line naming it: `active merge manager: <session or thread
+   link>, active since <UTC time>`. Every later refresh keeps that line
+   unchanged until another manager becomes active and replaces it. A
+   paused manager never writes it. The line is the visible half of the
+   claim; the liveness record in §Am I the active merge manager? stays
+   the authority, and where the two disagree the board is rebuilt.
+7. **Paused managers watch the claim, and take over a stale one.** Owner,
+   verbatim: *"and make sure non-active merge managers check that... if
+   calimed actived is inactive, then they can take over"*. On every wake,
+   a paused merge manager reads the claim (`mergeManager` in the board's
+   data, for qou `branches/prs.json`: `session`, `activeSince`,
+   `lastRefresh`). The claim is **stale** when both hold:
+   - `lastRefresh` is more than **60 minutes** old. A live active manager
+     refreshes on every PR event and on the 30-minute backstop, so 60
+     minutes is two missed backstops. The board's 6-hour warning is for a
+     person; the takeover threshold is shorter;
+   - the claimed session is inactive (`get_session` / `list_sessions`), or
+     it has not acknowledged a message sent to it within 10 minutes.
+
+   A paused manager takes over only through these steps, so two cannot
+   both take it:
+   1. **Check who is first.** Among the paused managers that are live, the
+      election order of §"Am I the active merge manager?" decides: the
+      owner of a P0 PR first, else the earliest-created session. A paused
+      manager that is not first waits one more wake, then checks again.
+   2. **Re-read just before claiming.** Fetch the gh-pages tip and read the
+      claim again. If it changed since step 1 (the old manager came back,
+      or another took over), stop.
+   3. **Claim by refreshing.** Run the board command with its own
+      `--session` (qou: `bash scripts/preview-index-publish.sh --by
+      "<name>" --session "<url>"`). The push is a fast-forward on the tip
+      read in step 2. If it is refused, re-read: a newer claim by someone
+      else wins, and this manager stays paused.
+   4. **Announce.** Tell every swarm manager, the old holder and the owner
+      `merge manager: <session id> (took over from <old id>, claim stale
+      since <UTC>)`, and pick up the queue from the parent Swarm Work
+      Item's handover runbook, as in §"Liveness and stalls".
+
+   An old holder that comes back and finds a newer claim is paused; it
+   does not reclaim.
+8. **The board is a view, not a record.** The PR, its checks and the
+   merge request stay the source of truth; a wrong row is fixed by
+   rebuilding, never by editing the page.
+
 ## The sibling's side: find the merge manager first
 
 A coding agent whose PR is ready to merge does not know whether a merge
