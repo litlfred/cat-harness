@@ -30,8 +30,8 @@ public-comment work rather than inventing a new one.
 
 ## One lifecycle, abstracted from public comment
 
-`Process_PublicComment` (folio-assistant-core) already adjudicates thousands
-of comments: ingest, triage by a review coordinator, recommendation by a
+`Process_PublicComment`, which a content layer above this one runs, already
+adjudicates thousands of comments: ingest, triage by a review coordinator, recommendation by a
 committee, decision by an editor, the edit by an author, review of the
 change-set. Strip the subject and that is every decision:
 
