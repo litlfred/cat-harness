@@ -24,6 +24,24 @@ It is not a **change log** of commit titles turned into bullets ("fix
 fsh-index path", "one file per key"): every line is true, and only the author
 can read it.
 
+## The first line: where the work came from
+
+Before section 1, the body links the **thread that asked for the work**. This
+is the `origin` field of the output contract
+([`change-set`](../../../schemas/skills/shared/change-set.schema.json)), and it
+is required whenever the change set names a pull request.
+
+- **Your session gave you an attribution line: paste it unchanged.** Do not
+  reword it, and do not replace the link with the thread's title in plain
+  text. Text with no link cannot be followed, and it is the most common way
+  this goes wrong.
+- **There is no project thread** (a session started outside the project):
+  write `<!-- no-project-thread -->` and one sentence saying so. That way the
+  absence is stated rather than forgotten.
+
+Measured 2026-12-27 on one folio: 16 of the 31 newest pull requests had
+neither. Requirement `pr-names-origin-thread` in `req:agent-workflow`.
+
 ## The sections, in order
 
 | # | section | answers | test |
